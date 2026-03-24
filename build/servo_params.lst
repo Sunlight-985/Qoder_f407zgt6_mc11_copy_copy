@@ -1,0 +1,583 @@
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccfnDxBn.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"servo_params.c"
+  16              		.text
+  17              	.Ltext0:
+  18              		.cfi_sections	.debug_frame
+  19              		.file 1 "Core/Src/servo_params.c"
+  20              		.section	.rodata.Servo_FindModel.str1.4,"aMS",%progbits,1
+  21              		.align	2
+  22              	.LC0:
+  23 0000 45533038 		.ascii	"ES08A\000"
+  23      4100
+  24 0006 0000     		.align	2
+  25              	.LC1:
+  26 0008 53473930 		.ascii	"SG90\000"
+  26      00
+  27 000d 000000   		.align	2
+  28              	.LC2:
+  29 0010 4D473939 		.ascii	"MG996R\000"
+  29      365200
+  30 0017 00       		.align	2
+  31              	.LC3:
+  32 0018 48532D34 		.ascii	"HS-422\000"
+  32      323200
+  33 001f 00       		.align	2
+  34              	.LC4:
+  35 0020 53333030 		.ascii	"S3003\000"
+  35      3300
+  36              		.section	.text.Servo_FindModel,"ax",%progbits
+  37              		.align	1
+  38              		.global	Servo_FindModel
+  39              		.syntax unified
+  40              		.thumb
+  41              		.thumb_func
+  43              	Servo_FindModel:
+  44              	.LVL0:
+  45              	.LFB134:
+   1:Core/Src/servo_params.c **** /* USER CODE BEGIN Header */
+   2:Core/Src/servo_params.c **** /**
+   3:Core/Src/servo_params.c ****   ******************************************************************************
+   4:Core/Src/servo_params.c ****   * @file    servo_params.c
+   5:Core/Src/servo_params.c ****   * @brief   Servo Parameters Database
+   6:Core/Src/servo_params.c ****   * @version 1.0
+   7:Core/Src/servo_params.c ****   * @date    2026-03-24
+   8:Core/Src/servo_params.c ****   ******************************************************************************
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccfnDxBn.s 			page 2
+
+
+   9:Core/Src/servo_params.c ****   * @attention
+  10:Core/Src/servo_params.c ****   *
+  11:Core/Src/servo_params.c ****   * This file provides pre-defined servo parameters for common servo models.
+  12:Core/Src/servo_params.c ****   *
+  13:Core/Src/servo_params.c ****   ******************************************************************************
+  14:Core/Src/servo_params.c ****   */
+  15:Core/Src/servo_params.c **** /* USER CODE END Header */
+  16:Core/Src/servo_params.c **** 
+  17:Core/Src/servo_params.c **** /* Includes ------------------------------------------------------------------*/
+  18:Core/Src/servo_params.c **** #include "servo_params.h"
+  19:Core/Src/servo_params.c **** #include <string.h>
+  20:Core/Src/servo_params.c **** 
+  21:Core/Src/servo_params.c **** /* USER CODE BEGIN Includes */
+  22:Core/Src/servo_params.c **** 
+  23:Core/Src/servo_params.c **** /* USER CODE END Includes */
+  24:Core/Src/servo_params.c **** 
+  25:Core/Src/servo_params.c **** /* Private typedef -----------------------------------------------------------*/
+  26:Core/Src/servo_params.c **** 
+  27:Core/Src/servo_params.c **** /* USER CODE BEGIN PTD */
+  28:Core/Src/servo_params.c **** 
+  29:Core/Src/servo_params.c **** /* USER CODE END PTD */
+  30:Core/Src/servo_params.c **** 
+  31:Core/Src/servo_params.c **** /* Private define ------------------------------------------------------------*/
+  32:Core/Src/servo_params.c **** 
+  33:Core/Src/servo_params.c **** /* USER CODE BEGIN PD */
+  34:Core/Src/servo_params.c **** 
+  35:Core/Src/servo_params.c **** /* USER CODE END PD */
+  36:Core/Src/servo_params.c **** 
+  37:Core/Src/servo_params.c **** /* Private macro -------------------------------------------------------------*/
+  38:Core/Src/servo_params.c **** 
+  39:Core/Src/servo_params.c **** /* USER CODE BEGIN PM */
+  40:Core/Src/servo_params.c **** 
+  41:Core/Src/servo_params.c **** /* USER CODE END PM */
+  42:Core/Src/servo_params.c **** 
+  43:Core/Src/servo_params.c **** /* Private variables ---------------------------------------------------------*/
+  44:Core/Src/servo_params.c **** 
+  45:Core/Src/servo_params.c **** /* USER CODE BEGIN PV */
+  46:Core/Src/servo_params.c **** 
+  47:Core/Src/servo_params.c **** /* USER CODE END PV */
+  48:Core/Src/servo_params.c **** 
+  49:Core/Src/servo_params.c **** /* Private function prototypes -----------------------------------------------*/
+  50:Core/Src/servo_params.c **** 
+  51:Core/Src/servo_params.c **** /* USER CODE BEGIN PFP */
+  52:Core/Src/servo_params.c **** 
+  53:Core/Src/servo_params.c **** /* USER CODE END PFP */
+  54:Core/Src/servo_params.c **** 
+  55:Core/Src/servo_params.c **** /* Private user code ---------------------------------------------------------*/
+  56:Core/Src/servo_params.c **** 
+  57:Core/Src/servo_params.c **** /* USER CODE BEGIN 0 */
+  58:Core/Src/servo_params.c **** 
+  59:Core/Src/servo_params.c **** /* USER CODE END 0 */
+  60:Core/Src/servo_params.c **** 
+  61:Core/Src/servo_params.c **** /* Exported functions --------------------------------------------------------*/
+  62:Core/Src/servo_params.c **** 
+  63:Core/Src/servo_params.c **** /* Pre-defined Servo Parameters */
+  64:Core/Src/servo_params.c **** Servo_Params_t SERVO_ES08A = {
+  65:Core/Src/servo_params.c ****     .model = "ES08A",
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccfnDxBn.s 			page 3
+
+
+  66:Core/Src/servo_params.c ****     .min_pulse_us = 500,
+  67:Core/Src/servo_params.c ****     .max_pulse_us = 2500,
+  68:Core/Src/servo_params.c ****     .neutral_pulse_us = 1500,
+  69:Core/Src/servo_params.c ****     .min_angle = 0,
+  70:Core/Src/servo_params.c ****     .max_angle = 180,
+  71:Core/Src/servo_params.c ****     .speed_deg_per_sec = 100,
+  72:Core/Src/servo_params.c ****     .move_delay_ms = 20
+  73:Core/Src/servo_params.c **** };
+  74:Core/Src/servo_params.c **** 
+  75:Core/Src/servo_params.c **** Servo_Params_t SERVO_SG90 = {
+  76:Core/Src/servo_params.c ****     .model = "SG90",
+  77:Core/Src/servo_params.c ****     .min_pulse_us = 500,
+  78:Core/Src/servo_params.c ****     .max_pulse_us = 2400,
+  79:Core/Src/servo_params.c ****     .neutral_pulse_us = 1500,
+  80:Core/Src/servo_params.c ****     .min_angle = 0,
+  81:Core/Src/servo_params.c ****     .max_angle = 180,
+  82:Core/Src/servo_params.c ****     .speed_deg_per_sec = 60,
+  83:Core/Src/servo_params.c ****     .move_delay_ms = 20
+  84:Core/Src/servo_params.c **** };
+  85:Core/Src/servo_params.c **** 
+  86:Core/Src/servo_params.c **** Servo_Params_t SERVO_MG996R = {
+  87:Core/Src/servo_params.c ****     .model = "MG996R",
+  88:Core/Src/servo_params.c ****     .min_pulse_us = 500,
+  89:Core/Src/servo_params.c ****     .max_pulse_us = 2500,
+  90:Core/Src/servo_params.c ****     .neutral_pulse_us = 1500,
+  91:Core/Src/servo_params.c ****     .min_angle = 0,
+  92:Core/Src/servo_params.c ****     .max_angle = 180,
+  93:Core/Src/servo_params.c ****     .speed_deg_per_sec = 120,
+  94:Core/Src/servo_params.c ****     .move_delay_ms = 20
+  95:Core/Src/servo_params.c **** };
+  96:Core/Src/servo_params.c **** 
+  97:Core/Src/servo_params.c **** Servo_Params_t SERVO_HS422 = {
+  98:Core/Src/servo_params.c ****     .model = "HS-422",
+  99:Core/Src/servo_params.c ****     .min_pulse_us = 600,
+ 100:Core/Src/servo_params.c ****     .max_pulse_us = 2400,
+ 101:Core/Src/servo_params.c ****     .neutral_pulse_us = 1500,
+ 102:Core/Src/servo_params.c ****     .min_angle = 0,
+ 103:Core/Src/servo_params.c ****     .max_angle = 180,
+ 104:Core/Src/servo_params.c ****     .speed_deg_per_sec = 60,
+ 105:Core/Src/servo_params.c ****     .move_delay_ms = 20
+ 106:Core/Src/servo_params.c **** };
+ 107:Core/Src/servo_params.c **** 
+ 108:Core/Src/servo_params.c **** Servo_Params_t SERVO_S3003 = {
+ 109:Core/Src/servo_params.c ****     .model = "S3003",
+ 110:Core/Src/servo_params.c ****     .min_pulse_us = 500,
+ 111:Core/Src/servo_params.c ****     .max_pulse_us = 2500,
+ 112:Core/Src/servo_params.c ****     .neutral_pulse_us = 1500,
+ 113:Core/Src/servo_params.c ****     .min_angle = 0,
+ 114:Core/Src/servo_params.c ****     .max_angle = 180,
+ 115:Core/Src/servo_params.c ****     .speed_deg_per_sec = 60,
+ 116:Core/Src/servo_params.c ****     .move_delay_ms = 20
+ 117:Core/Src/servo_params.c **** };
+ 118:Core/Src/servo_params.c **** 
+ 119:Core/Src/servo_params.c **** /**
+ 120:Core/Src/servo_params.c ****  * @brief Find servo parameters by model name
+ 121:Core/Src/servo_params.c ****  */
+ 122:Core/Src/servo_params.c **** Servo_Params_t* Servo_FindModel(const char *model_name)
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccfnDxBn.s 			page 4
+
+
+ 123:Core/Src/servo_params.c **** {
+  46              		.loc 1 123 1 view -0
+  47              		.cfi_startproc
+  48              		@ args = 0, pretend = 0, frame = 0
+  49              		@ frame_needed = 0, uses_anonymous_args = 0
+  50              		.loc 1 123 1 is_stmt 0 view .LVU1
+  51 0000 10B5     		push	{r4, lr}
+  52              	.LCFI0:
+  53              		.cfi_def_cfa_offset 8
+  54              		.cfi_offset 4, -8
+  55              		.cfi_offset 14, -4
+ 124:Core/Src/servo_params.c ****     if (!model_name) {
+  56              		.loc 1 124 5 is_stmt 1 view .LVU2
+  57              		.loc 1 124 8 is_stmt 0 view .LVU3
+  58 0002 0446     		mov	r4, r0
+  59 0004 E0B1     		cbz	r0, .L1
+ 125:Core/Src/servo_params.c ****         return NULL;
+ 126:Core/Src/servo_params.c ****     }
+ 127:Core/Src/servo_params.c **** 
+ 128:Core/Src/servo_params.c ****     if (strcmp(model_name, "ES08A") == 0) {
+  60              		.loc 1 128 5 is_stmt 1 view .LVU4
+  61              		.loc 1 128 9 is_stmt 0 view .LVU5
+  62 0006 1249     		ldr	r1, .L11
+  63 0008 FFF7FEFF 		bl	strcmp
+  64              	.LVL1:
+  65              		.loc 1 128 8 discriminator 1 view .LVU6
+  66 000c B8B1     		cbz	r0, .L4
+ 129:Core/Src/servo_params.c ****         return &SERVO_ES08A;
+ 130:Core/Src/servo_params.c ****     } else if (strcmp(model_name, "SG90") == 0) {
+  67              		.loc 1 130 12 is_stmt 1 view .LVU7
+  68              		.loc 1 130 16 is_stmt 0 view .LVU8
+  69 000e 1149     		ldr	r1, .L11+4
+  70 0010 2046     		mov	r0, r4
+  71 0012 FFF7FEFF 		bl	strcmp
+  72              	.LVL2:
+  73              		.loc 1 130 15 discriminator 1 view .LVU9
+  74 0016 A0B1     		cbz	r0, .L5
+ 131:Core/Src/servo_params.c ****         return &SERVO_SG90;
+ 132:Core/Src/servo_params.c ****     } else if (strcmp(model_name, "MG996R") == 0) {
+  75              		.loc 1 132 12 is_stmt 1 view .LVU10
+  76              		.loc 1 132 16 is_stmt 0 view .LVU11
+  77 0018 0F49     		ldr	r1, .L11+8
+  78 001a 2046     		mov	r0, r4
+  79 001c FFF7FEFF 		bl	strcmp
+  80              	.LVL3:
+  81              		.loc 1 132 15 discriminator 1 view .LVU12
+  82 0020 88B1     		cbz	r0, .L6
+ 133:Core/Src/servo_params.c ****         return &SERVO_MG996R;
+ 134:Core/Src/servo_params.c ****     } else if (strcmp(model_name, "HS-422") == 0) {
+  83              		.loc 1 134 12 is_stmt 1 view .LVU13
+  84              		.loc 1 134 16 is_stmt 0 view .LVU14
+  85 0022 0E49     		ldr	r1, .L11+12
+  86 0024 2046     		mov	r0, r4
+  87 0026 FFF7FEFF 		bl	strcmp
+  88              	.LVL4:
+  89              		.loc 1 134 15 discriminator 1 view .LVU15
+  90 002a 70B1     		cbz	r0, .L7
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccfnDxBn.s 			page 5
+
+
+ 135:Core/Src/servo_params.c ****         return &SERVO_HS422;
+ 136:Core/Src/servo_params.c ****     } else if (strcmp(model_name, "S3003") == 0) {
+  91              		.loc 1 136 12 is_stmt 1 view .LVU16
+  92              		.loc 1 136 16 is_stmt 0 view .LVU17
+  93 002c 0C49     		ldr	r1, .L11+16
+  94 002e 2046     		mov	r0, r4
+  95 0030 FFF7FEFF 		bl	strcmp
+  96              	.LVL5:
+  97              		.loc 1 136 15 discriminator 1 view .LVU18
+  98 0034 08B9     		cbnz	r0, .L10
+ 137:Core/Src/servo_params.c ****         return &SERVO_S3003;
+  99              		.loc 1 137 16 view .LVU19
+ 100 0036 0B48     		ldr	r0, .L11+20
+ 101 0038 02E0     		b	.L1
+ 102              	.L10:
+ 138:Core/Src/servo_params.c ****     }
+ 139:Core/Src/servo_params.c **** 
+ 140:Core/Src/servo_params.c ****     return NULL;
+ 103              		.loc 1 140 12 view .LVU20
+ 104 003a 0020     		movs	r0, #0
+ 105 003c 00E0     		b	.L1
+ 106              	.L4:
+ 129:Core/Src/servo_params.c ****     } else if (strcmp(model_name, "SG90") == 0) {
+ 107              		.loc 1 129 16 view .LVU21
+ 108 003e 0A48     		ldr	r0, .L11+24
+ 109              	.L1:
+ 141:Core/Src/servo_params.c **** }
+ 110              		.loc 1 141 1 view .LVU22
+ 111 0040 10BD     		pop	{r4, pc}
+ 112              	.LVL6:
+ 113              	.L5:
+ 131:Core/Src/servo_params.c ****     } else if (strcmp(model_name, "MG996R") == 0) {
+ 114              		.loc 1 131 16 view .LVU23
+ 115 0042 0A48     		ldr	r0, .L11+28
+ 116 0044 FCE7     		b	.L1
+ 117              	.L6:
+ 133:Core/Src/servo_params.c ****     } else if (strcmp(model_name, "HS-422") == 0) {
+ 118              		.loc 1 133 16 view .LVU24
+ 119 0046 0A48     		ldr	r0, .L11+32
+ 120 0048 FAE7     		b	.L1
+ 121              	.L7:
+ 135:Core/Src/servo_params.c ****     } else if (strcmp(model_name, "S3003") == 0) {
+ 122              		.loc 1 135 16 view .LVU25
+ 123 004a 0A48     		ldr	r0, .L11+36
+ 124 004c F8E7     		b	.L1
+ 125              	.L12:
+ 126 004e 00BF     		.align	2
+ 127              	.L11:
+ 128 0050 00000000 		.word	.LC0
+ 129 0054 08000000 		.word	.LC1
+ 130 0058 10000000 		.word	.LC2
+ 131 005c 18000000 		.word	.LC3
+ 132 0060 20000000 		.word	.LC4
+ 133 0064 00000000 		.word	SERVO_S3003
+ 134 0068 00000000 		.word	SERVO_ES08A
+ 135 006c 00000000 		.word	SERVO_SG90
+ 136 0070 00000000 		.word	SERVO_MG996R
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccfnDxBn.s 			page 6
+
+
+ 137 0074 00000000 		.word	SERVO_HS422
+ 138              		.cfi_endproc
+ 139              	.LFE134:
+ 141              		.section	.text.Servo_ValidateParams,"ax",%progbits
+ 142              		.align	1
+ 143              		.global	Servo_ValidateParams
+ 144              		.syntax unified
+ 145              		.thumb
+ 146              		.thumb_func
+ 148              	Servo_ValidateParams:
+ 149              	.LVL7:
+ 150              	.LFB135:
+ 142:Core/Src/servo_params.c **** 
+ 143:Core/Src/servo_params.c **** /**
+ 144:Core/Src/servo_params.c ****  * @brief Validate servo parameters
+ 145:Core/Src/servo_params.c ****  */
+ 146:Core/Src/servo_params.c **** uint8_t Servo_ValidateParams(Servo_Params_t *params)
+ 147:Core/Src/servo_params.c **** {
+ 151              		.loc 1 147 1 is_stmt 1 view -0
+ 152              		.cfi_startproc
+ 153              		@ args = 0, pretend = 0, frame = 0
+ 154              		@ frame_needed = 0, uses_anonymous_args = 0
+ 155              		@ link register save eliminated.
+ 148:Core/Src/servo_params.c ****     if (!params) {
+ 156              		.loc 1 148 5 view .LVU27
+ 157              		.loc 1 148 8 is_stmt 0 view .LVU28
+ 158 0000 0346     		mov	r3, r0
+ 159 0002 70B3     		cbz	r0, .L14
+ 149:Core/Src/servo_params.c ****         return 0;
+ 150:Core/Src/servo_params.c ****     }
+ 151:Core/Src/servo_params.c **** 
+ 152:Core/Src/servo_params.c ****     /* Check pulse width range */
+ 153:Core/Src/servo_params.c ****     if (params->min_pulse_us >= params->max_pulse_us) {
+ 160              		.loc 1 153 5 is_stmt 1 view .LVU29
+ 161              		.loc 1 153 15 is_stmt 0 view .LVU30
+ 162 0004 8288     		ldrh	r2, [r0, #4]
+ 163              		.loc 1 153 39 view .LVU31
+ 164 0006 C188     		ldrh	r1, [r0, #6]
+ 165              		.loc 1 153 8 view .LVU32
+ 166 0008 8A42     		cmp	r2, r1
+ 167 000a 19D2     		bcs	.L16
+ 154:Core/Src/servo_params.c ****         return 0;
+ 155:Core/Src/servo_params.c ****     }
+ 156:Core/Src/servo_params.c ****     if (params->min_pulse_us < 400 || params->max_pulse_us > 2600) {
+ 168              		.loc 1 156 5 is_stmt 1 view .LVU33
+ 169              		.loc 1 156 8 is_stmt 0 view .LVU34
+ 170 000c B2F5C87F 		cmp	r2, #400
+ 171 0010 18D3     		bcc	.L17
+ 172              		.loc 1 156 36 discriminator 1 view .LVU35
+ 173 0012 40F62820 		movw	r0, #2600
+ 174              	.LVL8:
+ 175              		.loc 1 156 36 discriminator 1 view .LVU36
+ 176 0016 8142     		cmp	r1, r0
+ 177 0018 16D8     		bhi	.L18
+ 157:Core/Src/servo_params.c ****         return 0;
+ 158:Core/Src/servo_params.c ****     }
+ 159:Core/Src/servo_params.c **** 
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccfnDxBn.s 			page 7
+
+
+ 160:Core/Src/servo_params.c ****     /* Check angle range */
+ 161:Core/Src/servo_params.c ****     if (params->min_angle >= params->max_angle) {
+ 178              		.loc 1 161 5 is_stmt 1 view .LVU37
+ 179              		.loc 1 161 15 is_stmt 0 view .LVU38
+ 180 001a B3F80AC0 		ldrh	ip, [r3, #10]
+ 181              		.loc 1 161 36 view .LVU39
+ 182 001e 9889     		ldrh	r0, [r3, #12]
+ 183              		.loc 1 161 8 view .LVU40
+ 184 0020 8445     		cmp	ip, r0
+ 185 0022 13D2     		bcs	.L19
+ 162:Core/Src/servo_params.c ****         return 0;
+ 163:Core/Src/servo_params.c ****     }
+ 164:Core/Src/servo_params.c ****     if (params->max_angle > 270) {
+ 186              		.loc 1 164 5 is_stmt 1 view .LVU41
+ 187              		.loc 1 164 8 is_stmt 0 view .LVU42
+ 188 0024 B0F5877F 		cmp	r0, #270
+ 189 0028 12D8     		bhi	.L20
+ 165:Core/Src/servo_params.c ****         return 0;
+ 166:Core/Src/servo_params.c ****     }
+ 167:Core/Src/servo_params.c **** 
+ 168:Core/Src/servo_params.c ****     /* Check neutral pulse width */
+ 169:Core/Src/servo_params.c ****     if (params->neutral_pulse_us <= params->min_pulse_us ||
+ 190              		.loc 1 169 5 is_stmt 1 view .LVU43
+ 191              		.loc 1 169 15 is_stmt 0 view .LVU44
+ 192 002a 1889     		ldrh	r0, [r3, #8]
+ 193              		.loc 1 169 8 view .LVU45
+ 194 002c 8242     		cmp	r2, r0
+ 195 002e 11D2     		bcs	.L21
+ 196              		.loc 1 169 58 discriminator 1 view .LVU46
+ 197 0030 8142     		cmp	r1, r0
+ 198 0032 11D9     		bls	.L22
+ 170:Core/Src/servo_params.c ****         params->neutral_pulse_us >= params->max_pulse_us) {
+ 171:Core/Src/servo_params.c ****         return 0;
+ 172:Core/Src/servo_params.c ****     }
+ 173:Core/Src/servo_params.c **** 
+ 174:Core/Src/servo_params.c ****     /* Check speed */
+ 175:Core/Src/servo_params.c ****     if (params->speed_deg_per_sec == 0) {
+ 199              		.loc 1 175 5 is_stmt 1 view .LVU47
+ 200              		.loc 1 175 15 is_stmt 0 view .LVU48
+ 201 0034 DA89     		ldrh	r2, [r3, #14]
+ 202              		.loc 1 175 8 view .LVU49
+ 203 0036 8AB1     		cbz	r2, .L23
+ 176:Core/Src/servo_params.c ****         return 0;
+ 177:Core/Src/servo_params.c ****     }
+ 178:Core/Src/servo_params.c **** 
+ 179:Core/Src/servo_params.c ****     /* Check move delay */
+ 180:Core/Src/servo_params.c ****     if (params->move_delay_ms == 0) {
+ 204              		.loc 1 180 5 is_stmt 1 view .LVU50
+ 205              		.loc 1 180 15 is_stmt 0 view .LVU51
+ 206 0038 1B8A     		ldrh	r3, [r3, #16]
+ 207              	.LVL9:
+ 208              		.loc 1 180 8 view .LVU52
+ 209 003a 8BB1     		cbz	r3, .L24
+ 181:Core/Src/servo_params.c ****         return 0;
+ 182:Core/Src/servo_params.c ****     }
+ 183:Core/Src/servo_params.c **** 
+ 184:Core/Src/servo_params.c ****     return 1;
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccfnDxBn.s 			page 8
+
+
+ 210              		.loc 1 184 12 view .LVU53
+ 211 003c 0120     		movs	r0, #1
+ 212 003e 7047     		bx	lr
+ 213              	.LVL10:
+ 214              	.L16:
+ 154:Core/Src/servo_params.c ****     }
+ 215              		.loc 1 154 16 view .LVU54
+ 216 0040 0020     		movs	r0, #0
+ 217              	.LVL11:
+ 154:Core/Src/servo_params.c ****     }
+ 218              		.loc 1 154 16 view .LVU55
+ 219 0042 7047     		bx	lr
+ 220              	.LVL12:
+ 221              	.L17:
+ 157:Core/Src/servo_params.c ****     }
+ 222              		.loc 1 157 16 view .LVU56
+ 223 0044 0020     		movs	r0, #0
+ 224              	.LVL13:
+ 157:Core/Src/servo_params.c ****     }
+ 225              		.loc 1 157 16 view .LVU57
+ 226 0046 7047     		bx	lr
+ 227              	.L18:
+ 228 0048 0020     		movs	r0, #0
+ 229 004a 7047     		bx	lr
+ 230              	.L19:
+ 162:Core/Src/servo_params.c ****     }
+ 231              		.loc 1 162 16 view .LVU58
+ 232 004c 0020     		movs	r0, #0
+ 233 004e 7047     		bx	lr
+ 234              	.L20:
+ 165:Core/Src/servo_params.c ****     }
+ 235              		.loc 1 165 16 view .LVU59
+ 236 0050 0020     		movs	r0, #0
+ 237 0052 7047     		bx	lr
+ 238              	.L21:
+ 171:Core/Src/servo_params.c ****     }
+ 239              		.loc 1 171 16 view .LVU60
+ 240 0054 0020     		movs	r0, #0
+ 241 0056 7047     		bx	lr
+ 242              	.L22:
+ 243 0058 0020     		movs	r0, #0
+ 244 005a 7047     		bx	lr
+ 245              	.L23:
+ 176:Core/Src/servo_params.c ****     }
+ 246              		.loc 1 176 16 view .LVU61
+ 247 005c 1046     		mov	r0, r2
+ 248 005e 7047     		bx	lr
+ 249              	.LVL14:
+ 250              	.L24:
+ 181:Core/Src/servo_params.c ****     }
+ 251              		.loc 1 181 16 view .LVU62
+ 252 0060 1846     		mov	r0, r3
+ 253              	.L14:
+ 185:Core/Src/servo_params.c **** }
+ 254              		.loc 1 185 1 view .LVU63
+ 255 0062 7047     		bx	lr
+ 256              		.cfi_endproc
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccfnDxBn.s 			page 9
+
+
+ 257              	.LFE135:
+ 259              		.global	SERVO_S3003
+ 260              		.section	.data.SERVO_S3003,"aw"
+ 261              		.align	2
+ 264              	SERVO_S3003:
+ 265 0000 20000000 		.word	.LC4
+ 266 0004 F401     		.short	500
+ 267 0006 C409     		.short	2500
+ 268 0008 DC05     		.short	1500
+ 269 000a 0000     		.short	0
+ 270 000c B400     		.short	180
+ 271 000e 3C00     		.short	60
+ 272 0010 1400     		.short	20
+ 273 0012 0000     		.space	2
+ 274              		.global	SERVO_HS422
+ 275              		.section	.data.SERVO_HS422,"aw"
+ 276              		.align	2
+ 279              	SERVO_HS422:
+ 280 0000 18000000 		.word	.LC3
+ 281 0004 5802     		.short	600
+ 282 0006 6009     		.short	2400
+ 283 0008 DC05     		.short	1500
+ 284 000a 0000     		.short	0
+ 285 000c B400     		.short	180
+ 286 000e 3C00     		.short	60
+ 287 0010 1400     		.short	20
+ 288 0012 0000     		.space	2
+ 289              		.global	SERVO_MG996R
+ 290              		.section	.data.SERVO_MG996R,"aw"
+ 291              		.align	2
+ 294              	SERVO_MG996R:
+ 295 0000 10000000 		.word	.LC2
+ 296 0004 F401     		.short	500
+ 297 0006 C409     		.short	2500
+ 298 0008 DC05     		.short	1500
+ 299 000a 0000     		.short	0
+ 300 000c B400     		.short	180
+ 301 000e 7800     		.short	120
+ 302 0010 1400     		.short	20
+ 303 0012 0000     		.space	2
+ 304              		.global	SERVO_SG90
+ 305              		.section	.data.SERVO_SG90,"aw"
+ 306              		.align	2
+ 309              	SERVO_SG90:
+ 310 0000 08000000 		.word	.LC1
+ 311 0004 F401     		.short	500
+ 312 0006 6009     		.short	2400
+ 313 0008 DC05     		.short	1500
+ 314 000a 0000     		.short	0
+ 315 000c B400     		.short	180
+ 316 000e 3C00     		.short	60
+ 317 0010 1400     		.short	20
+ 318 0012 0000     		.space	2
+ 319              		.global	SERVO_ES08A
+ 320              		.section	.data.SERVO_ES08A,"aw"
+ 321              		.align	2
+ 324              	SERVO_ES08A:
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccfnDxBn.s 			page 10
+
+
+ 325 0000 00000000 		.word	.LC0
+ 326 0004 F401     		.short	500
+ 327 0006 C409     		.short	2500
+ 328 0008 DC05     		.short	1500
+ 329 000a 0000     		.short	0
+ 330 000c B400     		.short	180
+ 331 000e 6400     		.short	100
+ 332 0010 1400     		.short	20
+ 333 0012 0000     		.space	2
+ 334              		.text
+ 335              	.Letext0:
+ 336              		.file 2 "D:/vscode-tool-chains/arm-none-eabi-gcc/arm-none-eabi/include/machine/_default_types.h"
+ 337              		.file 3 "D:/vscode-tool-chains/arm-none-eabi-gcc/arm-none-eabi/include/sys/_stdint.h"
+ 338              		.file 4 "Core/Inc/servo_ddl.h"
+ 339              		.file 5 "Core/Inc/servo_params.h"
+ 340              		.file 6 "D:/vscode-tool-chains/arm-none-eabi-gcc/arm-none-eabi/include/string.h"
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccfnDxBn.s 			page 11
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 servo_params.c
+C:\Users\xuchen\AppData\Local\Temp\ccfnDxBn.s:21     .rodata.Servo_FindModel.str1.4:00000000 $d
+C:\Users\xuchen\AppData\Local\Temp\ccfnDxBn.s:37     .text.Servo_FindModel:00000000 $t
+C:\Users\xuchen\AppData\Local\Temp\ccfnDxBn.s:43     .text.Servo_FindModel:00000000 Servo_FindModel
+C:\Users\xuchen\AppData\Local\Temp\ccfnDxBn.s:128    .text.Servo_FindModel:00000050 $d
+C:\Users\xuchen\AppData\Local\Temp\ccfnDxBn.s:264    .data.SERVO_S3003:00000000 SERVO_S3003
+C:\Users\xuchen\AppData\Local\Temp\ccfnDxBn.s:324    .data.SERVO_ES08A:00000000 SERVO_ES08A
+C:\Users\xuchen\AppData\Local\Temp\ccfnDxBn.s:309    .data.SERVO_SG90:00000000 SERVO_SG90
+C:\Users\xuchen\AppData\Local\Temp\ccfnDxBn.s:294    .data.SERVO_MG996R:00000000 SERVO_MG996R
+C:\Users\xuchen\AppData\Local\Temp\ccfnDxBn.s:279    .data.SERVO_HS422:00000000 SERVO_HS422
+C:\Users\xuchen\AppData\Local\Temp\ccfnDxBn.s:142    .text.Servo_ValidateParams:00000000 $t
+C:\Users\xuchen\AppData\Local\Temp\ccfnDxBn.s:148    .text.Servo_ValidateParams:00000000 Servo_ValidateParams
+C:\Users\xuchen\AppData\Local\Temp\ccfnDxBn.s:261    .data.SERVO_S3003:00000000 $d
+C:\Users\xuchen\AppData\Local\Temp\ccfnDxBn.s:276    .data.SERVO_HS422:00000000 $d
+C:\Users\xuchen\AppData\Local\Temp\ccfnDxBn.s:291    .data.SERVO_MG996R:00000000 $d
+C:\Users\xuchen\AppData\Local\Temp\ccfnDxBn.s:306    .data.SERVO_SG90:00000000 $d
+C:\Users\xuchen\AppData\Local\Temp\ccfnDxBn.s:321    .data.SERVO_ES08A:00000000 $d
+
+UNDEFINED SYMBOLS
+strcmp

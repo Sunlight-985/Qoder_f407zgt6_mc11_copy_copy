@@ -1,0 +1,1489 @@
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccixcanp.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"servo_ddl.c"
+  16              		.text
+  17              	.Ltext0:
+  18              		.cfi_sections	.debug_frame
+  19              		.file 1 "Core/Src/servo_ddl.c"
+  20              		.section	.text.Servo_CalculateCCR,"ax",%progbits
+  21              		.align	1
+  22              		.syntax unified
+  23              		.thumb
+  24              		.thumb_func
+  26              	Servo_CalculateCCR:
+  27              	.LVL0:
+  28              	.LFB137:
+   1:Core/Src/servo_ddl.c **** /* USER CODE BEGIN Header */
+   2:Core/Src/servo_ddl.c **** /**
+   3:Core/Src/servo_ddl.c ****   ******************************************************************************
+   4:Core/Src/servo_ddl.c ****   * @file    servo_ddl.c
+   5:Core/Src/servo_ddl.c ****   * @brief   Device Driver Layer for Servo Control
+   6:Core/Src/servo_ddl.c ****   * @version 1.0
+   7:Core/Src/servo_ddl.c ****   * @date    2026-03-24
+   8:Core/Src/servo_ddl.c ****   ******************************************************************************
+   9:Core/Src/servo_ddl.c ****   * @attention
+  10:Core/Src/servo_ddl.c ****   *
+  11:Core/Src/servo_ddl.c ****   * This file provides the device driver layer for servo control.
+  12:Core/Src/servo_ddl.c ****   *
+  13:Core/Src/servo_ddl.c ****   ******************************************************************************
+  14:Core/Src/servo_ddl.c ****   */
+  15:Core/Src/servo_ddl.c **** /* USER CODE END Header */
+  16:Core/Src/servo_ddl.c **** 
+  17:Core/Src/servo_ddl.c **** /* Includes ------------------------------------------------------------------*/
+  18:Core/Src/servo_ddl.c **** #include "servo_ddl.h"
+  19:Core/Src/servo_ddl.c **** #include "servo_hal.h"
+  20:Core/Src/servo_ddl.c **** #include "system_config.h"
+  21:Core/Src/servo_ddl.c **** #include <stdio.h>
+  22:Core/Src/servo_ddl.c **** #include <string.h>
+  23:Core/Src/servo_ddl.c **** 
+  24:Core/Src/servo_ddl.c **** /* USER CODE BEGIN Includes */
+  25:Core/Src/servo_ddl.c **** 
+  26:Core/Src/servo_ddl.c **** /* USER CODE END Includes */
+  27:Core/Src/servo_ddl.c **** 
+  28:Core/Src/servo_ddl.c **** /* Private typedef -----------------------------------------------------------*/
+  29:Core/Src/servo_ddl.c **** 
+  30:Core/Src/servo_ddl.c **** /* USER CODE BEGIN PTD */
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccixcanp.s 			page 2
+
+
+  31:Core/Src/servo_ddl.c **** 
+  32:Core/Src/servo_ddl.c **** /* USER CODE END PTD */
+  33:Core/Src/servo_ddl.c **** 
+  34:Core/Src/servo_ddl.c **** /* Private define ------------------------------------------------------------*/
+  35:Core/Src/servo_ddl.c **** 
+  36:Core/Src/servo_ddl.c **** /* USER CODE BEGIN PD */
+  37:Core/Src/servo_ddl.c **** 
+  38:Core/Src/servo_ddl.c **** /* USER CODE END PD */
+  39:Core/Src/servo_ddl.c **** 
+  40:Core/Src/servo_ddl.c **** /* Private macro -------------------------------------------------------------*/
+  41:Core/Src/servo_ddl.c **** 
+  42:Core/Src/servo_ddl.c **** /* USER CODE BEGIN PM */
+  43:Core/Src/servo_ddl.c **** 
+  44:Core/Src/servo_ddl.c **** /* USER CODE END PM */
+  45:Core/Src/servo_ddl.c **** 
+  46:Core/Src/servo_ddl.c **** /* Private variables ---------------------------------------------------------*/
+  47:Core/Src/servo_ddl.c **** 
+  48:Core/Src/servo_ddl.c **** /* USER CODE BEGIN PV */
+  49:Core/Src/servo_ddl.c **** 
+  50:Core/Src/servo_ddl.c **** /* USER CODE END PV */
+  51:Core/Src/servo_ddl.c **** 
+  52:Core/Src/servo_ddl.c **** /* Private function prototypes -----------------------------------------------*/
+  53:Core/Src/servo_ddl.c **** 
+  54:Core/Src/servo_ddl.c **** /* USER CODE BEGIN PFP */
+  55:Core/Src/servo_ddl.c **** 
+  56:Core/Src/servo_ddl.c **** /**
+  57:Core/Src/servo_ddl.c ****  * @brief Calculate CCR value from angle
+  58:Core/Src/servo_ddl.c ****  * @param servo Pointer to servo structure
+  59:Core/Src/servo_ddl.c ****  * @param angle Target angle
+  60:Core/Src/servo_ddl.c ****  * @return CCR value
+  61:Core/Src/servo_ddl.c ****  */
+  62:Core/Src/servo_ddl.c **** static uint16_t Servo_CalculateCCR(Servo_t *servo, uint16_t angle);
+  63:Core/Src/servo_ddl.c **** 
+  64:Core/Src/servo_ddl.c **** /* USER CODE END PFP */
+  65:Core/Src/servo_ddl.c **** 
+  66:Core/Src/servo_ddl.c **** /* Private user code ---------------------------------------------------------*/
+  67:Core/Src/servo_ddl.c **** 
+  68:Core/Src/servo_ddl.c **** /* USER CODE BEGIN 0 */
+  69:Core/Src/servo_ddl.c **** 
+  70:Core/Src/servo_ddl.c **** /* USER CODE END 0 */
+  71:Core/Src/servo_ddl.c **** 
+  72:Core/Src/servo_ddl.c **** /* Exported functions --------------------------------------------------------*/
+  73:Core/Src/servo_ddl.c **** 
+  74:Core/Src/servo_ddl.c **** /**
+  75:Core/Src/servo_ddl.c ****  * @brief Calculate CCR value from angle
+  76:Core/Src/servo_ddl.c ****  */
+  77:Core/Src/servo_ddl.c **** static uint16_t Servo_CalculateCCR(Servo_t *servo, uint16_t angle)
+  78:Core/Src/servo_ddl.c **** {
+  29              		.loc 1 78 1 view -0
+  30              		.cfi_startproc
+  31              		@ args = 0, pretend = 0, frame = 0
+  32              		@ frame_needed = 0, uses_anonymous_args = 0
+  33              		@ link register save eliminated.
+  79:Core/Src/servo_ddl.c ****     if (!servo || !servo->params) {
+  34              		.loc 1 79 5 view .LVU1
+  35              		.loc 1 79 8 is_stmt 0 view .LVU2
+  36 0000 80B1     		cbz	r0, .L3
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccixcanp.s 			page 3
+
+
+  37              		.loc 1 79 25 discriminator 1 view .LVU3
+  38 0002 0368     		ldr	r3, [r0]
+  39              		.loc 1 79 16 discriminator 1 view .LVU4
+  40 0004 8BB1     		cbz	r3, .L4
+  80:Core/Src/servo_ddl.c ****         return SERVO_NEUTRAL_CCR;
+  81:Core/Src/servo_ddl.c ****     }
+  82:Core/Src/servo_ddl.c **** 
+  83:Core/Src/servo_ddl.c ****     uint32_t ccr_range = servo->params->max_pulse_us - servo->params->min_pulse_us;
+  41              		.loc 1 83 5 is_stmt 1 view .LVU5
+  42              		.loc 1 83 39 is_stmt 0 view .LVU6
+  43 0006 B3F806C0 		ldrh	ip, [r3, #6]
+  44              		.loc 1 83 69 view .LVU7
+  45 000a 9888     		ldrh	r0, [r3, #4]
+  46              	.LVL1:
+  47              		.loc 1 83 54 view .LVU8
+  48 000c ACEB000C 		sub	ip, ip, r0
+  49              	.LVL2:
+  84:Core/Src/servo_ddl.c ****     uint32_t angle_range = servo->params->max_angle - servo->params->min_angle;
+  50              		.loc 1 84 5 is_stmt 1 view .LVU9
+  51              		.loc 1 84 41 is_stmt 0 view .LVU10
+  52 0010 9A89     		ldrh	r2, [r3, #12]
+  53              		.loc 1 84 68 view .LVU11
+  54 0012 5B89     		ldrh	r3, [r3, #10]
+  55              		.loc 1 84 53 view .LVU12
+  56 0014 D31A     		subs	r3, r2, r3
+  57              	.LVL3:
+  85:Core/Src/servo_ddl.c **** 
+  86:Core/Src/servo_ddl.c ****     return servo->params->min_pulse_us +
+  58              		.loc 1 86 5 is_stmt 1 view .LVU13
+  87:Core/Src/servo_ddl.c ****            (angle * ccr_range / angle_range);
+  59              		.loc 1 87 19 is_stmt 0 view .LVU14
+  60 0016 0CFB01F1 		mul	r1, ip, r1
+  61              	.LVL4:
+  62              		.loc 1 87 31 view .LVU15
+  63 001a B1FBF3F1 		udiv	r1, r1, r3
+  86:Core/Src/servo_ddl.c ****            (angle * ccr_range / angle_range);
+  64              		.loc 1 86 40 view .LVU16
+  65 001e 0844     		add	r0, r0, r1
+  66 0020 80B2     		uxth	r0, r0
+  67 0022 7047     		bx	lr
+  68              	.LVL5:
+  69              	.L3:
+  80:Core/Src/servo_ddl.c ****     }
+  70              		.loc 1 80 16 view .LVU17
+  71 0024 40F2DC50 		movw	r0, #1500
+  72              	.LVL6:
+  80:Core/Src/servo_ddl.c ****     }
+  73              		.loc 1 80 16 view .LVU18
+  74 0028 7047     		bx	lr
+  75              	.LVL7:
+  76              	.L4:
+  80:Core/Src/servo_ddl.c ****     }
+  77              		.loc 1 80 16 view .LVU19
+  78 002a 40F2DC50 		movw	r0, #1500
+  79              	.LVL8:
+  88:Core/Src/servo_ddl.c **** }
+  80              		.loc 1 88 1 view .LVU20
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccixcanp.s 			page 4
+
+
+  81 002e 7047     		bx	lr
+  82              		.cfi_endproc
+  83              	.LFE137:
+  85              		.section	.text.Servo_SetAngle,"ax",%progbits
+  86              		.align	1
+  87              		.global	Servo_SetAngle
+  88              		.syntax unified
+  89              		.thumb
+  90              		.thumb_func
+  92              	Servo_SetAngle:
+  93              	.LVL9:
+  94              	.LFB139:
+  89:Core/Src/servo_ddl.c **** 
+  90:Core/Src/servo_ddl.c **** /**
+  91:Core/Src/servo_ddl.c ****  * @brief Initialize servo
+  92:Core/Src/servo_ddl.c ****  */
+  93:Core/Src/servo_ddl.c **** int Servo_Init(Servo_t *servo)
+  94:Core/Src/servo_ddl.c **** {
+  95:Core/Src/servo_ddl.c ****     if (!servo || !servo->params || !servo->timer_handle) {
+  96:Core/Src/servo_ddl.c ****         return SERVO_DDL_ERR_NULL_PTR;
+  97:Core/Src/servo_ddl.c ****     }
+  98:Core/Src/servo_ddl.c **** 
+  99:Core/Src/servo_ddl.c ****     /* Initialize PWM */
+ 100:Core/Src/servo_ddl.c ****     PWM_Config_t pwm_cfg = {
+ 101:Core/Src/servo_ddl.c ****         .timer_handle = servo->timer_handle,
+ 102:Core/Src/servo_ddl.c ****         .channel = servo->channel,
+ 103:Core/Src/servo_ddl.c ****         .frequency = PWM_FREQUENCY,
+ 104:Core/Src/servo_ddl.c ****         .resolution = PWM_RESOLUTION,
+ 105:Core/Src/servo_ddl.c ****         .initial_ccr = SERVO_NEUTRAL_CCR,
+ 106:Core/Src/servo_ddl.c ****         .prescaler = 83,
+ 107:Core/Src/servo_ddl.c ****         .period = 20000
+ 108:Core/Src/servo_ddl.c ****     };
+ 109:Core/Src/servo_ddl.c **** 
+ 110:Core/Src/servo_ddl.c ****     if (HAL_PWM_Init(&pwm_cfg) != SERVO_HAL_OK) {
+ 111:Core/Src/servo_ddl.c ****         return SERVO_DDL_ERR_HARDWARE;
+ 112:Core/Src/servo_ddl.c ****     }
+ 113:Core/Src/servo_ddl.c **** 
+ 114:Core/Src/servo_ddl.c ****     /* Start PWM */
+ 115:Core/Src/servo_ddl.c ****     if (HAL_PWM_Start(servo->timer_handle, servo->channel) != SERVO_HAL_OK) {
+ 116:Core/Src/servo_ddl.c ****         return SERVO_DDL_ERR_HARDWARE;
+ 117:Core/Src/servo_ddl.c ****     }
+ 118:Core/Src/servo_ddl.c **** 
+ 119:Core/Src/servo_ddl.c ****     /* Set to neutral position */
+ 120:Core/Src/servo_ddl.c ****     servo->current_angle = SERVO_NEUTRAL_ANGLE;
+ 121:Core/Src/servo_ddl.c ****     servo->target_angle = SERVO_NEUTRAL_ANGLE;
+ 122:Core/Src/servo_ddl.c ****     Servo_SetAngle(servo, SERVO_NEUTRAL_ANGLE);
+ 123:Core/Src/servo_ddl.c **** 
+ 124:Core/Src/servo_ddl.c ****     /* Wait for servo to reach neutral position */
+ 125:Core/Src/servo_ddl.c ****     System_Delay(500);
+ 126:Core/Src/servo_ddl.c **** 
+ 127:Core/Src/servo_ddl.c ****     servo->is_moving = 0;
+ 128:Core/Src/servo_ddl.c ****     servo->last_update_time = System_GetTick();
+ 129:Core/Src/servo_ddl.c **** 
+ 130:Core/Src/servo_ddl.c ****     return SERVO_DDL_OK;
+ 131:Core/Src/servo_ddl.c **** }
+ 132:Core/Src/servo_ddl.c **** 
+ 133:Core/Src/servo_ddl.c **** /**
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccixcanp.s 			page 5
+
+
+ 134:Core/Src/servo_ddl.c ****  * @brief Set servo angle (0-180°)
+ 135:Core/Src/servo_ddl.c ****  */
+ 136:Core/Src/servo_ddl.c **** int Servo_SetAngle(Servo_t *servo, uint16_t angle)
+ 137:Core/Src/servo_ddl.c **** {
+  95              		.loc 1 137 1 is_stmt 1 view -0
+  96              		.cfi_startproc
+  97              		@ args = 0, pretend = 0, frame = 0
+  98              		@ frame_needed = 0, uses_anonymous_args = 0
+ 138:Core/Src/servo_ddl.c ****     if (!servo || !servo->params) {
+  99              		.loc 1 138 5 view .LVU22
+ 100              		.loc 1 138 8 is_stmt 0 view .LVU23
+ 101 0000 B0B1     		cbz	r0, .L8
+ 137:Core/Src/servo_ddl.c ****     if (!servo || !servo->params) {
+ 102              		.loc 1 137 1 view .LVU24
+ 103 0002 38B5     		push	{r3, r4, r5, lr}
+ 104              	.LCFI0:
+ 105              		.cfi_def_cfa_offset 16
+ 106              		.cfi_offset 3, -16
+ 107              		.cfi_offset 4, -12
+ 108              		.cfi_offset 5, -8
+ 109              		.cfi_offset 14, -4
+ 110 0004 0446     		mov	r4, r0
+ 111              		.loc 1 138 25 discriminator 1 view .LVU25
+ 112 0006 0368     		ldr	r3, [r0]
+ 113              		.loc 1 138 16 discriminator 1 view .LVU26
+ 114 0008 ABB1     		cbz	r3, .L9
+ 139:Core/Src/servo_ddl.c ****         return SERVO_DDL_ERR_NULL_PTR;
+ 140:Core/Src/servo_ddl.c ****     }
+ 141:Core/Src/servo_ddl.c **** 
+ 142:Core/Src/servo_ddl.c ****     /* Angle clamping */
+ 143:Core/Src/servo_ddl.c ****     if (angle < servo->params->min_angle) {
+ 115              		.loc 1 143 5 is_stmt 1 view .LVU27
+ 116              		.loc 1 143 30 is_stmt 0 view .LVU28
+ 117 000a 5D89     		ldrh	r5, [r3, #10]
+ 118              		.loc 1 143 8 view .LVU29
+ 119 000c 8D42     		cmp	r5, r1
+ 120 000e 03D8     		bhi	.L7
+ 144:Core/Src/servo_ddl.c ****         angle = servo->params->min_angle;
+ 145:Core/Src/servo_ddl.c ****     } else if (angle > servo->params->max_angle) {
+ 121              		.loc 1 145 12 is_stmt 1 view .LVU30
+ 122              		.loc 1 145 37 is_stmt 0 view .LVU31
+ 123 0010 9D89     		ldrh	r5, [r3, #12]
+ 124              		.loc 1 145 15 view .LVU32
+ 125 0012 8D42     		cmp	r5, r1
+ 126 0014 00D3     		bcc	.L7
+ 127 0016 0D46     		mov	r5, r1
+ 128              	.L7:
+ 129              	.LVL10:
+ 146:Core/Src/servo_ddl.c ****         angle = servo->params->max_angle;
+ 147:Core/Src/servo_ddl.c ****     }
+ 148:Core/Src/servo_ddl.c **** 
+ 149:Core/Src/servo_ddl.c ****     /* Calculate and set CCR value */
+ 150:Core/Src/servo_ddl.c ****     uint16_t ccr = Servo_CalculateCCR(servo, angle);
+ 130              		.loc 1 150 5 is_stmt 1 view .LVU33
+ 131              		.loc 1 150 20 is_stmt 0 view .LVU34
+ 132 0018 2946     		mov	r1, r5
+ 133 001a 2046     		mov	r0, r4
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccixcanp.s 			page 6
+
+
+ 134              	.LVL11:
+ 135              		.loc 1 150 20 view .LVU35
+ 136 001c FFF7FEFF 		bl	Servo_CalculateCCR
+ 137              	.LVL12:
+ 138 0020 0246     		mov	r2, r0
+ 139              	.LVL13:
+ 151:Core/Src/servo_ddl.c ****     HAL_PWM_SetCCR(servo->timer_handle, servo->channel, ccr);
+ 140              		.loc 1 151 5 is_stmt 1 view .LVU36
+ 141 0022 A168     		ldr	r1, [r4, #8]
+ 142 0024 6068     		ldr	r0, [r4, #4]
+ 143 0026 FFF7FEFF 		bl	HAL_PWM_SetCCR
+ 144              	.LVL14:
+ 152:Core/Src/servo_ddl.c **** 
+ 153:Core/Src/servo_ddl.c ****     servo->current_angle = angle;
+ 145              		.loc 1 153 5 view .LVU37
+ 146              		.loc 1 153 26 is_stmt 0 view .LVU38
+ 147 002a A581     		strh	r5, [r4, #12]	@ movhi
+ 154:Core/Src/servo_ddl.c **** 
+ 155:Core/Src/servo_ddl.c ****     return SERVO_DDL_OK;
+ 148              		.loc 1 155 5 is_stmt 1 view .LVU39
+ 149              		.loc 1 155 12 is_stmt 0 view .LVU40
+ 150 002c 0020     		movs	r0, #0
+ 151              	.LVL15:
+ 152              	.L5:
+ 156:Core/Src/servo_ddl.c **** }
+ 153              		.loc 1 156 1 view .LVU41
+ 154 002e 38BD     		pop	{r3, r4, r5, pc}
+ 155              	.LVL16:
+ 156              	.L8:
+ 157              	.LCFI1:
+ 158              		.cfi_def_cfa_offset 0
+ 159              		.cfi_restore 3
+ 160              		.cfi_restore 4
+ 161              		.cfi_restore 5
+ 162              		.cfi_restore 14
+ 139:Core/Src/servo_ddl.c ****     }
+ 163              		.loc 1 139 16 view .LVU42
+ 164 0030 4FF0FF30 		mov	r0, #-1
+ 165              	.LVL17:
+ 166              		.loc 1 156 1 view .LVU43
+ 167 0034 7047     		bx	lr
+ 168              	.LVL18:
+ 169              	.L9:
+ 170              	.LCFI2:
+ 171              		.cfi_def_cfa_offset 16
+ 172              		.cfi_offset 3, -16
+ 173              		.cfi_offset 4, -12
+ 174              		.cfi_offset 5, -8
+ 175              		.cfi_offset 14, -4
+ 139:Core/Src/servo_ddl.c ****     }
+ 176              		.loc 1 139 16 view .LVU44
+ 177 0036 4FF0FF30 		mov	r0, #-1
+ 178              	.LVL19:
+ 139:Core/Src/servo_ddl.c ****     }
+ 179              		.loc 1 139 16 view .LVU45
+ 180 003a F8E7     		b	.L5
+ 181              		.cfi_endproc
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccixcanp.s 			page 7
+
+
+ 182              	.LFE139:
+ 184              		.section	.text.Servo_Init,"ax",%progbits
+ 185              		.align	1
+ 186              		.global	Servo_Init
+ 187              		.syntax unified
+ 188              		.thumb
+ 189              		.thumb_func
+ 191              	Servo_Init:
+ 192              	.LVL20:
+ 193              	.LFB138:
+  94:Core/Src/servo_ddl.c ****     if (!servo || !servo->params || !servo->timer_handle) {
+ 194              		.loc 1 94 1 is_stmt 1 view -0
+ 195              		.cfi_startproc
+ 196              		@ args = 0, pretend = 0, frame = 32
+ 197              		@ frame_needed = 0, uses_anonymous_args = 0
+  94:Core/Src/servo_ddl.c ****     if (!servo || !servo->params || !servo->timer_handle) {
+ 198              		.loc 1 94 1 is_stmt 0 view .LVU47
+ 199 0000 30B5     		push	{r4, r5, lr}
+ 200              	.LCFI3:
+ 201              		.cfi_def_cfa_offset 12
+ 202              		.cfi_offset 4, -12
+ 203              		.cfi_offset 5, -8
+ 204              		.cfi_offset 14, -4
+ 205 0002 89B0     		sub	sp, sp, #36
+ 206              	.LCFI4:
+ 207              		.cfi_def_cfa_offset 48
+  95:Core/Src/servo_ddl.c ****         return SERVO_DDL_ERR_NULL_PTR;
+ 208              		.loc 1 95 5 is_stmt 1 view .LVU48
+  95:Core/Src/servo_ddl.c ****         return SERVO_DDL_ERR_NULL_PTR;
+ 209              		.loc 1 95 8 is_stmt 0 view .LVU49
+ 210 0004 0028     		cmp	r0, #0
+ 211 0006 38D0     		beq	.L16
+ 212 0008 0446     		mov	r4, r0
+  95:Core/Src/servo_ddl.c ****         return SERVO_DDL_ERR_NULL_PTR;
+ 213              		.loc 1 95 25 discriminator 1 view .LVU50
+ 214 000a 0368     		ldr	r3, [r0]
+  95:Core/Src/servo_ddl.c ****         return SERVO_DDL_ERR_NULL_PTR;
+ 215              		.loc 1 95 16 discriminator 1 view .LVU51
+ 216 000c 002B     		cmp	r3, #0
+ 217 000e 37D0     		beq	.L17
+  95:Core/Src/servo_ddl.c ****         return SERVO_DDL_ERR_NULL_PTR;
+ 218              		.loc 1 95 43 discriminator 2 view .LVU52
+ 219 0010 4368     		ldr	r3, [r0, #4]
+  95:Core/Src/servo_ddl.c ****         return SERVO_DDL_ERR_NULL_PTR;
+ 220              		.loc 1 95 34 discriminator 2 view .LVU53
+ 221 0012 002B     		cmp	r3, #0
+ 222 0014 37D0     		beq	.L18
+ 100:Core/Src/servo_ddl.c ****         .timer_handle = servo->timer_handle,
+ 223              		.loc 1 100 5 is_stmt 1 view .LVU54
+ 100:Core/Src/servo_ddl.c ****         .timer_handle = servo->timer_handle,
+ 224              		.loc 1 100 18 is_stmt 0 view .LVU55
+ 225 0016 2022     		movs	r2, #32
+ 226 0018 0021     		movs	r1, #0
+ 227 001a 6846     		mov	r0, sp
+ 228              	.LVL21:
+ 100:Core/Src/servo_ddl.c ****         .timer_handle = servo->timer_handle,
+ 229              		.loc 1 100 18 view .LVU56
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccixcanp.s 			page 8
+
+
+ 230 001c FFF7FEFF 		bl	memset
+ 231              	.LVL22:
+ 101:Core/Src/servo_ddl.c ****         .channel = servo->channel,
+ 232              		.loc 1 101 30 view .LVU57
+ 233 0020 6368     		ldr	r3, [r4, #4]
+ 100:Core/Src/servo_ddl.c ****         .timer_handle = servo->timer_handle,
+ 234              		.loc 1 100 18 view .LVU58
+ 235 0022 0093     		str	r3, [sp]
+ 102:Core/Src/servo_ddl.c ****         .frequency = PWM_FREQUENCY,
+ 236              		.loc 1 102 25 view .LVU59
+ 237 0024 A368     		ldr	r3, [r4, #8]
+ 100:Core/Src/servo_ddl.c ****         .timer_handle = servo->timer_handle,
+ 238              		.loc 1 100 18 view .LVU60
+ 239 0026 0193     		str	r3, [sp, #4]
+ 240 0028 3223     		movs	r3, #50
+ 241 002a 0393     		str	r3, [sp, #12]
+ 242 002c 1023     		movs	r3, #16
+ 243 002e 0493     		str	r3, [sp, #16]
+ 244 0030 40F2DC53 		movw	r3, #1500
+ 245 0034 ADF81430 		strh	r3, [sp, #20]	@ movhi
+ 246 0038 5323     		movs	r3, #83
+ 247 003a 0693     		str	r3, [sp, #24]
+ 248 003c 44F62063 		movw	r3, #20000
+ 249 0040 0793     		str	r3, [sp, #28]
+ 110:Core/Src/servo_ddl.c ****         return SERVO_DDL_ERR_HARDWARE;
+ 250              		.loc 1 110 5 is_stmt 1 view .LVU61
+ 110:Core/Src/servo_ddl.c ****         return SERVO_DDL_ERR_HARDWARE;
+ 251              		.loc 1 110 9 is_stmt 0 view .LVU62
+ 252 0042 6846     		mov	r0, sp
+ 253 0044 FFF7FEFF 		bl	HAL_PWM_Init
+ 254              	.LVL23:
+ 110:Core/Src/servo_ddl.c ****         return SERVO_DDL_ERR_HARDWARE;
+ 255              		.loc 1 110 8 discriminator 1 view .LVU63
+ 256 0048 00BB     		cbnz	r0, .L19
+ 115:Core/Src/servo_ddl.c ****         return SERVO_DDL_ERR_HARDWARE;
+ 257              		.loc 1 115 5 is_stmt 1 view .LVU64
+ 115:Core/Src/servo_ddl.c ****         return SERVO_DDL_ERR_HARDWARE;
+ 258              		.loc 1 115 9 is_stmt 0 view .LVU65
+ 259 004a A168     		ldr	r1, [r4, #8]
+ 260 004c 6068     		ldr	r0, [r4, #4]
+ 261 004e FFF7FEFF 		bl	HAL_PWM_Start
+ 262              	.LVL24:
+ 115:Core/Src/servo_ddl.c ****         return SERVO_DDL_ERR_HARDWARE;
+ 263              		.loc 1 115 8 discriminator 1 view .LVU66
+ 264 0052 0546     		mov	r5, r0
+ 265 0054 E8B9     		cbnz	r0, .L20
+ 120:Core/Src/servo_ddl.c ****     servo->target_angle = SERVO_NEUTRAL_ANGLE;
+ 266              		.loc 1 120 5 is_stmt 1 view .LVU67
+ 120:Core/Src/servo_ddl.c ****     servo->target_angle = SERVO_NEUTRAL_ANGLE;
+ 267              		.loc 1 120 26 is_stmt 0 view .LVU68
+ 268 0056 5A21     		movs	r1, #90
+ 269 0058 A181     		strh	r1, [r4, #12]	@ movhi
+ 121:Core/Src/servo_ddl.c ****     Servo_SetAngle(servo, SERVO_NEUTRAL_ANGLE);
+ 270              		.loc 1 121 5 is_stmt 1 view .LVU69
+ 121:Core/Src/servo_ddl.c ****     Servo_SetAngle(servo, SERVO_NEUTRAL_ANGLE);
+ 271              		.loc 1 121 25 is_stmt 0 view .LVU70
+ 272 005a E181     		strh	r1, [r4, #14]	@ movhi
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccixcanp.s 			page 9
+
+
+ 122:Core/Src/servo_ddl.c **** 
+ 273              		.loc 1 122 5 is_stmt 1 view .LVU71
+ 274 005c 2046     		mov	r0, r4
+ 275 005e FFF7FEFF 		bl	Servo_SetAngle
+ 276              	.LVL25:
+ 125:Core/Src/servo_ddl.c **** 
+ 277              		.loc 1 125 5 view .LVU72
+ 278 0062 4FF4FA70 		mov	r0, #500
+ 279 0066 FFF7FEFF 		bl	System_Delay
+ 280              	.LVL26:
+ 127:Core/Src/servo_ddl.c ****     servo->last_update_time = System_GetTick();
+ 281              		.loc 1 127 5 view .LVU73
+ 127:Core/Src/servo_ddl.c ****     servo->last_update_time = System_GetTick();
+ 282              		.loc 1 127 22 is_stmt 0 view .LVU74
+ 283 006a 0023     		movs	r3, #0
+ 284 006c A374     		strb	r3, [r4, #18]
+ 128:Core/Src/servo_ddl.c **** 
+ 285              		.loc 1 128 5 is_stmt 1 view .LVU75
+ 128:Core/Src/servo_ddl.c **** 
+ 286              		.loc 1 128 31 is_stmt 0 view .LVU76
+ 287 006e FFF7FEFF 		bl	System_GetTick
+ 288              	.LVL27:
+ 128:Core/Src/servo_ddl.c **** 
+ 289              		.loc 1 128 29 discriminator 1 view .LVU77
+ 290 0072 6061     		str	r0, [r4, #20]
+ 130:Core/Src/servo_ddl.c **** }
+ 291              		.loc 1 130 5 is_stmt 1 view .LVU78
+ 292              	.LVL28:
+ 293              	.L14:
+ 131:Core/Src/servo_ddl.c **** 
+ 294              		.loc 1 131 1 is_stmt 0 view .LVU79
+ 295 0074 2846     		mov	r0, r5
+ 296 0076 09B0     		add	sp, sp, #36
+ 297              	.LCFI5:
+ 298              		.cfi_remember_state
+ 299              		.cfi_def_cfa_offset 12
+ 300              		@ sp needed
+ 301 0078 30BD     		pop	{r4, r5, pc}
+ 302              	.LVL29:
+ 303              	.L16:
+ 304              	.LCFI6:
+ 305              		.cfi_restore_state
+  96:Core/Src/servo_ddl.c ****     }
+ 306              		.loc 1 96 16 view .LVU80
+ 307 007a 4FF0FF35 		mov	r5, #-1
+ 308 007e F9E7     		b	.L14
+ 309              	.L17:
+  96:Core/Src/servo_ddl.c ****     }
+ 310              		.loc 1 96 16 view .LVU81
+ 311 0080 4FF0FF35 		mov	r5, #-1
+ 312 0084 F6E7     		b	.L14
+ 313              	.L18:
+ 314 0086 4FF0FF35 		mov	r5, #-1
+ 315 008a F3E7     		b	.L14
+ 316              	.LVL30:
+ 317              	.L19:
+ 111:Core/Src/servo_ddl.c ****     }
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccixcanp.s 			page 10
+
+
+ 318              		.loc 1 111 16 view .LVU82
+ 319 008c 6FF00205 		mvn	r5, #2
+ 320 0090 F0E7     		b	.L14
+ 321              	.L20:
+ 116:Core/Src/servo_ddl.c ****     }
+ 322              		.loc 1 116 16 view .LVU83
+ 323 0092 6FF00205 		mvn	r5, #2
+ 324 0096 EDE7     		b	.L14
+ 325              		.cfi_endproc
+ 326              	.LFE138:
+ 328              		.section	.text.Servo_SmoothMove,"ax",%progbits
+ 329              		.align	1
+ 330              		.global	Servo_SmoothMove
+ 331              		.syntax unified
+ 332              		.thumb
+ 333              		.thumb_func
+ 335              	Servo_SmoothMove:
+ 336              	.LVL31:
+ 337              	.LFB140:
+ 157:Core/Src/servo_ddl.c **** 
+ 158:Core/Src/servo_ddl.c **** /**
+ 159:Core/Src/servo_ddl.c ****  * @brief Smooth move to target angle
+ 160:Core/Src/servo_ddl.c ****  */
+ 161:Core/Src/servo_ddl.c **** int Servo_SmoothMove(Servo_t *servo, uint16_t target_angle)
+ 162:Core/Src/servo_ddl.c **** {
+ 338              		.loc 1 162 1 is_stmt 1 view -0
+ 339              		.cfi_startproc
+ 340              		@ args = 0, pretend = 0, frame = 0
+ 341              		@ frame_needed = 0, uses_anonymous_args = 0
+ 163:Core/Src/servo_ddl.c ****     if (!servo || !servo->params) {
+ 342              		.loc 1 163 5 view .LVU85
+ 343              		.loc 1 163 8 is_stmt 0 view .LVU86
+ 344 0000 08B3     		cbz	r0, .L27
+ 162:Core/Src/servo_ddl.c ****     if (!servo || !servo->params) {
+ 345              		.loc 1 162 1 view .LVU87
+ 346 0002 10B5     		push	{r4, lr}
+ 347              	.LCFI7:
+ 348              		.cfi_def_cfa_offset 8
+ 349              		.cfi_offset 4, -8
+ 350              		.cfi_offset 14, -4
+ 351 0004 0446     		mov	r4, r0
+ 352              		.loc 1 163 25 discriminator 1 view .LVU88
+ 353 0006 0368     		ldr	r3, [r0]
+ 354              		.loc 1 163 16 discriminator 1 view .LVU89
+ 355 0008 03B3     		cbz	r3, .L28
+ 164:Core/Src/servo_ddl.c ****         return SERVO_DDL_ERR_NULL_PTR;
+ 165:Core/Src/servo_ddl.c ****     }
+ 166:Core/Src/servo_ddl.c **** 
+ 167:Core/Src/servo_ddl.c ****     /* Update target angle */
+ 168:Core/Src/servo_ddl.c ****     servo->target_angle = target_angle;
+ 356              		.loc 1 168 5 is_stmt 1 view .LVU90
+ 357              		.loc 1 168 25 is_stmt 0 view .LVU91
+ 358 000a C181     		strh	r1, [r0, #14]	@ movhi
+ 169:Core/Src/servo_ddl.c **** 
+ 170:Core/Src/servo_ddl.c ****     if (servo->current_angle != servo->target_angle) {
+ 359              		.loc 1 170 5 is_stmt 1 view .LVU92
+ 360              		.loc 1 170 14 is_stmt 0 view .LVU93
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccixcanp.s 			page 11
+
+
+ 361 000c 8389     		ldrh	r3, [r0, #12]
+ 362              		.loc 1 170 8 view .LVU94
+ 363 000e 8B42     		cmp	r3, r1
+ 364 0010 16D0     		beq	.L24
+ 171:Core/Src/servo_ddl.c ****         if (servo->current_angle < servo->target_angle) {
+ 365              		.loc 1 171 9 is_stmt 1 view .LVU95
+ 366              		.loc 1 171 12 is_stmt 0 view .LVU96
+ 367 0012 0DD2     		bcs	.L25
+ 172:Core/Src/servo_ddl.c ****             servo->current_angle += servo->step_angle;
+ 368              		.loc 1 172 13 is_stmt 1 view .LVU97
+ 369              		.loc 1 172 42 is_stmt 0 view .LVU98
+ 370 0014 028A     		ldrh	r2, [r0, #16]
+ 371              		.loc 1 172 34 view .LVU99
+ 372 0016 1344     		add	r3, r3, r2
+ 373 0018 9BB2     		uxth	r3, r3
+ 374 001a 8381     		strh	r3, [r0, #12]	@ movhi
+ 173:Core/Src/servo_ddl.c ****             if (servo->current_angle > servo->target_angle) {
+ 375              		.loc 1 173 13 is_stmt 1 view .LVU100
+ 376              		.loc 1 173 16 is_stmt 0 view .LVU101
+ 377 001c 8B42     		cmp	r3, r1
+ 378 001e 00D9     		bls	.L26
+ 174:Core/Src/servo_ddl.c ****                 servo->current_angle = servo->target_angle;
+ 379              		.loc 1 174 17 is_stmt 1 view .LVU102
+ 380              		.loc 1 174 38 is_stmt 0 view .LVU103
+ 381 0020 8181     		strh	r1, [r0, #12]	@ movhi
+ 382              	.L26:
+ 175:Core/Src/servo_ddl.c ****             }
+ 176:Core/Src/servo_ddl.c ****         } else {
+ 177:Core/Src/servo_ddl.c ****             servo->current_angle -= servo->step_angle;
+ 178:Core/Src/servo_ddl.c ****             if (servo->current_angle < servo->target_angle) {
+ 179:Core/Src/servo_ddl.c ****                 servo->current_angle = servo->target_angle;
+ 180:Core/Src/servo_ddl.c ****             }
+ 181:Core/Src/servo_ddl.c ****         }
+ 182:Core/Src/servo_ddl.c **** 
+ 183:Core/Src/servo_ddl.c ****         Servo_SetAngle(servo, servo->current_angle);
+ 383              		.loc 1 183 9 is_stmt 1 view .LVU104
+ 384 0022 A189     		ldrh	r1, [r4, #12]
+ 385              	.LVL32:
+ 386              		.loc 1 183 9 is_stmt 0 view .LVU105
+ 387 0024 2046     		mov	r0, r4
+ 388              	.LVL33:
+ 389              		.loc 1 183 9 view .LVU106
+ 390 0026 FFF7FEFF 		bl	Servo_SetAngle
+ 391              	.LVL34:
+ 184:Core/Src/servo_ddl.c ****         servo->is_moving = 1;
+ 392              		.loc 1 184 9 is_stmt 1 view .LVU107
+ 393              		.loc 1 184 26 is_stmt 0 view .LVU108
+ 394 002a 0120     		movs	r0, #1
+ 395 002c A074     		strb	r0, [r4, #18]
+ 185:Core/Src/servo_ddl.c ****         return 1; /* Moving */
+ 396              		.loc 1 185 9 is_stmt 1 view .LVU109
+ 397              	.L22:
+ 186:Core/Src/servo_ddl.c ****     }
+ 187:Core/Src/servo_ddl.c **** 
+ 188:Core/Src/servo_ddl.c ****     servo->is_moving = 0;
+ 189:Core/Src/servo_ddl.c ****     return 0; /* Complete */
+ 190:Core/Src/servo_ddl.c **** }
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccixcanp.s 			page 12
+
+
+ 398              		.loc 1 190 1 is_stmt 0 view .LVU110
+ 399 002e 10BD     		pop	{r4, pc}
+ 400              	.LVL35:
+ 401              	.L25:
+ 177:Core/Src/servo_ddl.c ****             if (servo->current_angle < servo->target_angle) {
+ 402              		.loc 1 177 13 is_stmt 1 view .LVU111
+ 177:Core/Src/servo_ddl.c ****             if (servo->current_angle < servo->target_angle) {
+ 403              		.loc 1 177 42 is_stmt 0 view .LVU112
+ 404 0030 028A     		ldrh	r2, [r0, #16]
+ 177:Core/Src/servo_ddl.c ****             if (servo->current_angle < servo->target_angle) {
+ 405              		.loc 1 177 34 view .LVU113
+ 406 0032 9B1A     		subs	r3, r3, r2
+ 407 0034 9BB2     		uxth	r3, r3
+ 408 0036 8381     		strh	r3, [r0, #12]	@ movhi
+ 178:Core/Src/servo_ddl.c ****                 servo->current_angle = servo->target_angle;
+ 409              		.loc 1 178 13 is_stmt 1 view .LVU114
+ 178:Core/Src/servo_ddl.c ****                 servo->current_angle = servo->target_angle;
+ 410              		.loc 1 178 16 is_stmt 0 view .LVU115
+ 411 0038 8B42     		cmp	r3, r1
+ 412 003a F2D2     		bcs	.L26
+ 179:Core/Src/servo_ddl.c ****             }
+ 413              		.loc 1 179 17 is_stmt 1 view .LVU116
+ 179:Core/Src/servo_ddl.c ****             }
+ 414              		.loc 1 179 38 is_stmt 0 view .LVU117
+ 415 003c 8181     		strh	r1, [r0, #12]	@ movhi
+ 416 003e F0E7     		b	.L26
+ 417              	.L24:
+ 188:Core/Src/servo_ddl.c ****     return 0; /* Complete */
+ 418              		.loc 1 188 5 is_stmt 1 view .LVU118
+ 188:Core/Src/servo_ddl.c ****     return 0; /* Complete */
+ 419              		.loc 1 188 22 is_stmt 0 view .LVU119
+ 420 0040 0020     		movs	r0, #0
+ 421              	.LVL36:
+ 188:Core/Src/servo_ddl.c ****     return 0; /* Complete */
+ 422              		.loc 1 188 22 view .LVU120
+ 423 0042 A074     		strb	r0, [r4, #18]
+ 189:Core/Src/servo_ddl.c **** }
+ 424              		.loc 1 189 5 is_stmt 1 view .LVU121
+ 189:Core/Src/servo_ddl.c **** }
+ 425              		.loc 1 189 12 is_stmt 0 view .LVU122
+ 426 0044 F3E7     		b	.L22
+ 427              	.LVL37:
+ 428              	.L27:
+ 429              	.LCFI8:
+ 430              		.cfi_def_cfa_offset 0
+ 431              		.cfi_restore 4
+ 432              		.cfi_restore 14
+ 164:Core/Src/servo_ddl.c ****     }
+ 433              		.loc 1 164 16 view .LVU123
+ 434 0046 4FF0FF30 		mov	r0, #-1
+ 435              	.LVL38:
+ 436              		.loc 1 190 1 view .LVU124
+ 437 004a 7047     		bx	lr
+ 438              	.LVL39:
+ 439              	.L28:
+ 440              	.LCFI9:
+ 441              		.cfi_def_cfa_offset 8
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccixcanp.s 			page 13
+
+
+ 442              		.cfi_offset 4, -8
+ 443              		.cfi_offset 14, -4
+ 164:Core/Src/servo_ddl.c ****     }
+ 444              		.loc 1 164 16 view .LVU125
+ 445 004c 4FF0FF30 		mov	r0, #-1
+ 446              	.LVL40:
+ 164:Core/Src/servo_ddl.c ****     }
+ 447              		.loc 1 164 16 view .LVU126
+ 448 0050 EDE7     		b	.L22
+ 449              		.cfi_endproc
+ 450              	.LFE140:
+ 452              		.section	.text.Servo_AutoScan,"ax",%progbits
+ 453              		.align	1
+ 454              		.global	Servo_AutoScan
+ 455              		.syntax unified
+ 456              		.thumb
+ 457              		.thumb_func
+ 459              	Servo_AutoScan:
+ 460              	.LVL41:
+ 461              	.LFB141:
+ 191:Core/Src/servo_ddl.c **** 
+ 192:Core/Src/servo_ddl.c **** /**
+ 193:Core/Src/servo_ddl.c ****  * @brief Auto scan mode
+ 194:Core/Src/servo_ddl.c ****  */
+ 195:Core/Src/servo_ddl.c **** void Servo_AutoScan(Servo_t *servo, int8_t *direction)
+ 196:Core/Src/servo_ddl.c **** {
+ 462              		.loc 1 196 1 is_stmt 1 view -0
+ 463              		.cfi_startproc
+ 464              		@ args = 0, pretend = 0, frame = 0
+ 465              		@ frame_needed = 0, uses_anonymous_args = 0
+ 197:Core/Src/servo_ddl.c ****     if (!servo || !servo->params || !direction) {
+ 466              		.loc 1 197 5 view .LVU128
+ 467              		.loc 1 197 8 is_stmt 0 view .LVU129
+ 468 0000 30B3     		cbz	r0, .L38
+ 196:Core/Src/servo_ddl.c ****     if (!servo || !servo->params || !direction) {
+ 469              		.loc 1 196 1 view .LVU130
+ 470 0002 10B5     		push	{r4, lr}
+ 471              	.LCFI10:
+ 472              		.cfi_def_cfa_offset 8
+ 473              		.cfi_offset 4, -8
+ 474              		.cfi_offset 14, -4
+ 475 0004 0446     		mov	r4, r0
+ 476              		.loc 1 197 25 discriminator 1 view .LVU131
+ 477 0006 0268     		ldr	r2, [r0]
+ 478              		.loc 1 197 16 discriminator 1 view .LVU132
+ 479 0008 AAB1     		cbz	r2, .L33
+ 480              		.loc 1 197 34 discriminator 2 view .LVU133
+ 481 000a A1B1     		cbz	r1, .L33
+ 198:Core/Src/servo_ddl.c ****         return;
+ 199:Core/Src/servo_ddl.c ****     }
+ 200:Core/Src/servo_ddl.c **** 
+ 201:Core/Src/servo_ddl.c ****     if (*direction == 1) {
+ 482              		.loc 1 201 5 is_stmt 1 view .LVU134
+ 483              		.loc 1 201 9 is_stmt 0 view .LVU135
+ 484 000c 91F90030 		ldrsb	r3, [r1]
+ 485              		.loc 1 201 8 view .LVU136
+ 486 0010 012B     		cmp	r3, #1
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccixcanp.s 			page 14
+
+
+ 487 0012 11D0     		beq	.L41
+ 202:Core/Src/servo_ddl.c ****         servo->target_angle += servo->step_angle;
+ 203:Core/Src/servo_ddl.c ****         if (servo->target_angle >= servo->params->max_angle) {
+ 204:Core/Src/servo_ddl.c ****             servo->target_angle = servo->params->max_angle;
+ 205:Core/Src/servo_ddl.c ****             *direction = -1;
+ 206:Core/Src/servo_ddl.c ****         }
+ 207:Core/Src/servo_ddl.c ****     } else {
+ 208:Core/Src/servo_ddl.c ****         servo->target_angle -= servo->step_angle;
+ 488              		.loc 1 208 9 is_stmt 1 view .LVU137
+ 489              		.loc 1 208 14 is_stmt 0 view .LVU138
+ 490 0014 C389     		ldrh	r3, [r0, #14]
+ 491              		.loc 1 208 37 view .LVU139
+ 492 0016 008A     		ldrh	r0, [r0, #16]
+ 493              	.LVL42:
+ 494              		.loc 1 208 29 view .LVU140
+ 495 0018 1B1A     		subs	r3, r3, r0
+ 496 001a 9BB2     		uxth	r3, r3
+ 497 001c E381     		strh	r3, [r4, #14]	@ movhi
+ 209:Core/Src/servo_ddl.c ****         if (servo->target_angle <= servo->params->min_angle) {
+ 498              		.loc 1 209 9 is_stmt 1 view .LVU141
+ 499              		.loc 1 209 49 is_stmt 0 view .LVU142
+ 500 001e 5289     		ldrh	r2, [r2, #10]
+ 501              		.loc 1 209 12 view .LVU143
+ 502 0020 9342     		cmp	r3, r2
+ 503 0022 02D8     		bhi	.L36
+ 210:Core/Src/servo_ddl.c ****             servo->target_angle = servo->params->min_angle;
+ 504              		.loc 1 210 13 is_stmt 1 view .LVU144
+ 505              		.loc 1 210 33 is_stmt 0 view .LVU145
+ 506 0024 E281     		strh	r2, [r4, #14]	@ movhi
+ 211:Core/Src/servo_ddl.c ****             *direction = 1;
+ 507              		.loc 1 211 13 is_stmt 1 view .LVU146
+ 508              		.loc 1 211 24 is_stmt 0 view .LVU147
+ 509 0026 0123     		movs	r3, #1
+ 510 0028 0B70     		strb	r3, [r1]
+ 511              	.L36:
+ 212:Core/Src/servo_ddl.c ****         }
+ 213:Core/Src/servo_ddl.c ****     }
+ 214:Core/Src/servo_ddl.c **** 
+ 215:Core/Src/servo_ddl.c ****     Servo_SetAngle(servo, servo->target_angle);
+ 512              		.loc 1 215 5 is_stmt 1 view .LVU148
+ 513 002a E189     		ldrh	r1, [r4, #14]
+ 514              	.LVL43:
+ 515              		.loc 1 215 5 is_stmt 0 view .LVU149
+ 516 002c 2046     		mov	r0, r4
+ 517 002e FFF7FEFF 		bl	Servo_SetAngle
+ 518              	.LVL44:
+ 216:Core/Src/servo_ddl.c ****     servo->current_angle = servo->target_angle;
+ 519              		.loc 1 216 5 is_stmt 1 view .LVU150
+ 520              		.loc 1 216 33 is_stmt 0 view .LVU151
+ 521 0032 E389     		ldrh	r3, [r4, #14]
+ 522              		.loc 1 216 26 view .LVU152
+ 523 0034 A381     		strh	r3, [r4, #12]	@ movhi
+ 524              	.L33:
+ 217:Core/Src/servo_ddl.c **** }
+ 525              		.loc 1 217 1 view .LVU153
+ 526 0036 10BD     		pop	{r4, pc}
+ 527              	.LVL45:
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccixcanp.s 			page 15
+
+
+ 528              	.L41:
+ 202:Core/Src/servo_ddl.c ****         if (servo->target_angle >= servo->params->max_angle) {
+ 529              		.loc 1 202 9 is_stmt 1 view .LVU154
+ 202:Core/Src/servo_ddl.c ****         if (servo->target_angle >= servo->params->max_angle) {
+ 530              		.loc 1 202 14 is_stmt 0 view .LVU155
+ 531 0038 C389     		ldrh	r3, [r0, #14]
+ 202:Core/Src/servo_ddl.c ****         if (servo->target_angle >= servo->params->max_angle) {
+ 532              		.loc 1 202 37 view .LVU156
+ 533 003a 008A     		ldrh	r0, [r0, #16]
+ 534              	.LVL46:
+ 202:Core/Src/servo_ddl.c ****         if (servo->target_angle >= servo->params->max_angle) {
+ 535              		.loc 1 202 29 view .LVU157
+ 536 003c 0344     		add	r3, r3, r0
+ 537 003e 9BB2     		uxth	r3, r3
+ 538 0040 E381     		strh	r3, [r4, #14]	@ movhi
+ 203:Core/Src/servo_ddl.c ****             servo->target_angle = servo->params->max_angle;
+ 539              		.loc 1 203 9 is_stmt 1 view .LVU158
+ 203:Core/Src/servo_ddl.c ****             servo->target_angle = servo->params->max_angle;
+ 540              		.loc 1 203 49 is_stmt 0 view .LVU159
+ 541 0042 9289     		ldrh	r2, [r2, #12]
+ 203:Core/Src/servo_ddl.c ****             servo->target_angle = servo->params->max_angle;
+ 542              		.loc 1 203 12 view .LVU160
+ 543 0044 9342     		cmp	r3, r2
+ 544 0046 F0D3     		bcc	.L36
+ 204:Core/Src/servo_ddl.c ****             *direction = -1;
+ 545              		.loc 1 204 13 is_stmt 1 view .LVU161
+ 204:Core/Src/servo_ddl.c ****             *direction = -1;
+ 546              		.loc 1 204 33 is_stmt 0 view .LVU162
+ 547 0048 E281     		strh	r2, [r4, #14]	@ movhi
+ 205:Core/Src/servo_ddl.c ****         }
+ 548              		.loc 1 205 13 is_stmt 1 view .LVU163
+ 205:Core/Src/servo_ddl.c ****         }
+ 549              		.loc 1 205 24 is_stmt 0 view .LVU164
+ 550 004a FF23     		movs	r3, #255
+ 551 004c 0B70     		strb	r3, [r1]
+ 552 004e ECE7     		b	.L36
+ 553              	.LVL47:
+ 554              	.L38:
+ 555              	.LCFI11:
+ 556              		.cfi_def_cfa_offset 0
+ 557              		.cfi_restore 4
+ 558              		.cfi_restore 14
+ 205:Core/Src/servo_ddl.c ****         }
+ 559              		.loc 1 205 24 view .LVU165
+ 560 0050 7047     		bx	lr
+ 561              		.cfi_endproc
+ 562              	.LFE141:
+ 564              		.section	.text.Servo_Update,"ax",%progbits
+ 565              		.align	1
+ 566              		.global	Servo_Update
+ 567              		.syntax unified
+ 568              		.thumb
+ 569              		.thumb_func
+ 571              	Servo_Update:
+ 572              	.LVL48:
+ 573              	.LFB142:
+ 218:Core/Src/servo_ddl.c **** 
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccixcanp.s 			page 16
+
+
+ 219:Core/Src/servo_ddl.c **** /**
+ 220:Core/Src/servo_ddl.c ****  * @brief Update servo position (call in main loop or timer interrupt)
+ 221:Core/Src/servo_ddl.c ****  */
+ 222:Core/Src/servo_ddl.c **** void Servo_Update(Servo_t *servo)
+ 223:Core/Src/servo_ddl.c **** {
+ 574              		.loc 1 223 1 is_stmt 1 view -0
+ 575              		.cfi_startproc
+ 576              		@ args = 0, pretend = 0, frame = 0
+ 577              		@ frame_needed = 0, uses_anonymous_args = 0
+ 224:Core/Src/servo_ddl.c ****     if (!servo) {
+ 578              		.loc 1 224 5 view .LVU167
+ 579              		.loc 1 224 8 is_stmt 0 view .LVU168
+ 580 0000 A0B1     		cbz	r0, .L46
+ 223:Core/Src/servo_ddl.c ****     if (!servo) {
+ 581              		.loc 1 223 1 view .LVU169
+ 582 0002 38B5     		push	{r3, r4, r5, lr}
+ 583              	.LCFI12:
+ 584              		.cfi_def_cfa_offset 16
+ 585              		.cfi_offset 3, -16
+ 586              		.cfi_offset 4, -12
+ 587              		.cfi_offset 5, -8
+ 588              		.cfi_offset 14, -4
+ 589 0004 0446     		mov	r4, r0
+ 225:Core/Src/servo_ddl.c ****         return;
+ 226:Core/Src/servo_ddl.c ****     }
+ 227:Core/Src/servo_ddl.c **** 
+ 228:Core/Src/servo_ddl.c ****     uint32_t current_time = System_GetTick();
+ 590              		.loc 1 228 5 is_stmt 1 view .LVU170
+ 591              		.loc 1 228 29 is_stmt 0 view .LVU171
+ 592 0006 FFF7FEFF 		bl	System_GetTick
+ 593              	.LVL49:
+ 594              		.loc 1 228 29 view .LVU172
+ 595 000a 0546     		mov	r5, r0
+ 596              	.LVL50:
+ 229:Core/Src/servo_ddl.c **** 
+ 230:Core/Src/servo_ddl.c ****     if (current_time - servo->last_update_time >= servo->params->move_delay_ms) {
+ 597              		.loc 1 230 5 is_stmt 1 view .LVU173
+ 598              		.loc 1 230 29 is_stmt 0 view .LVU174
+ 599 000c 6369     		ldr	r3, [r4, #20]
+ 600              		.loc 1 230 22 view .LVU175
+ 601 000e C31A     		subs	r3, r0, r3
+ 602              		.loc 1 230 56 view .LVU176
+ 603 0010 2268     		ldr	r2, [r4]
+ 604              		.loc 1 230 64 view .LVU177
+ 605 0012 128A     		ldrh	r2, [r2, #16]
+ 606              		.loc 1 230 8 view .LVU178
+ 607 0014 9342     		cmp	r3, r2
+ 608 0016 04D3     		bcc	.L42
+ 231:Core/Src/servo_ddl.c ****         if (servo->current_angle != servo->target_angle) {
+ 609              		.loc 1 231 9 is_stmt 1 view .LVU179
+ 610              		.loc 1 231 18 is_stmt 0 view .LVU180
+ 611 0018 A389     		ldrh	r3, [r4, #12]
+ 612              		.loc 1 231 42 view .LVU181
+ 613 001a E189     		ldrh	r1, [r4, #14]
+ 614              		.loc 1 231 12 view .LVU182
+ 615 001c 8B42     		cmp	r3, r1
+ 616 001e 01D1     		bne	.L49
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccixcanp.s 			page 17
+
+
+ 617              	.LVL51:
+ 618              	.L44:
+ 232:Core/Src/servo_ddl.c ****             Servo_SmoothMove(servo, servo->target_angle);
+ 233:Core/Src/servo_ddl.c ****         }
+ 234:Core/Src/servo_ddl.c ****         servo->last_update_time = current_time;
+ 619              		.loc 1 234 9 is_stmt 1 view .LVU183
+ 620              		.loc 1 234 33 is_stmt 0 view .LVU184
+ 621 0020 6561     		str	r5, [r4, #20]
+ 622              	.L42:
+ 235:Core/Src/servo_ddl.c ****     }
+ 236:Core/Src/servo_ddl.c **** }
+ 623              		.loc 1 236 1 view .LVU185
+ 624 0022 38BD     		pop	{r3, r4, r5, pc}
+ 625              	.LVL52:
+ 626              	.L49:
+ 232:Core/Src/servo_ddl.c ****             Servo_SmoothMove(servo, servo->target_angle);
+ 627              		.loc 1 232 13 is_stmt 1 view .LVU186
+ 628 0024 2046     		mov	r0, r4
+ 629              	.LVL53:
+ 232:Core/Src/servo_ddl.c ****             Servo_SmoothMove(servo, servo->target_angle);
+ 630              		.loc 1 232 13 is_stmt 0 view .LVU187
+ 631 0026 FFF7FEFF 		bl	Servo_SmoothMove
+ 632              	.LVL54:
+ 633 002a F9E7     		b	.L44
+ 634              	.LVL55:
+ 635              	.L46:
+ 636              	.LCFI13:
+ 637              		.cfi_def_cfa_offset 0
+ 638              		.cfi_restore 3
+ 639              		.cfi_restore 4
+ 640              		.cfi_restore 5
+ 641              		.cfi_restore 14
+ 232:Core/Src/servo_ddl.c ****             Servo_SmoothMove(servo, servo->target_angle);
+ 642              		.loc 1 232 13 view .LVU188
+ 643 002c 7047     		bx	lr
+ 644              		.cfi_endproc
+ 645              	.LFE142:
+ 647              		.section	.text.Servo_GetAngle,"ax",%progbits
+ 648              		.align	1
+ 649              		.global	Servo_GetAngle
+ 650              		.syntax unified
+ 651              		.thumb
+ 652              		.thumb_func
+ 654              	Servo_GetAngle:
+ 655              	.LVL56:
+ 656              	.LFB143:
+ 237:Core/Src/servo_ddl.c **** 
+ 238:Core/Src/servo_ddl.c **** /**
+ 239:Core/Src/servo_ddl.c ****  * @brief Get current servo angle
+ 240:Core/Src/servo_ddl.c ****  */
+ 241:Core/Src/servo_ddl.c **** uint16_t Servo_GetAngle(Servo_t *servo)
+ 242:Core/Src/servo_ddl.c **** {
+ 657              		.loc 1 242 1 is_stmt 1 view -0
+ 658              		.cfi_startproc
+ 659              		@ args = 0, pretend = 0, frame = 0
+ 660              		@ frame_needed = 0, uses_anonymous_args = 0
+ 661              		@ link register save eliminated.
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccixcanp.s 			page 18
+
+
+ 243:Core/Src/servo_ddl.c ****     if (!servo) {
+ 662              		.loc 1 243 5 view .LVU190
+ 663              		.loc 1 243 8 is_stmt 0 view .LVU191
+ 664 0000 00B1     		cbz	r0, .L51
+ 244:Core/Src/servo_ddl.c ****         return 0;
+ 245:Core/Src/servo_ddl.c ****     }
+ 246:Core/Src/servo_ddl.c ****     return servo->current_angle;
+ 665              		.loc 1 246 5 is_stmt 1 view .LVU192
+ 666              		.loc 1 246 17 is_stmt 0 view .LVU193
+ 667 0002 8089     		ldrh	r0, [r0, #12]
+ 668              	.LVL57:
+ 669              	.L51:
+ 247:Core/Src/servo_ddl.c **** }
+ 670              		.loc 1 247 1 view .LVU194
+ 671 0004 7047     		bx	lr
+ 672              		.cfi_endproc
+ 673              	.LFE143:
+ 675              		.section	.text.Servo_GetTargetAngle,"ax",%progbits
+ 676              		.align	1
+ 677              		.global	Servo_GetTargetAngle
+ 678              		.syntax unified
+ 679              		.thumb
+ 680              		.thumb_func
+ 682              	Servo_GetTargetAngle:
+ 683              	.LVL58:
+ 684              	.LFB144:
+ 248:Core/Src/servo_ddl.c **** 
+ 249:Core/Src/servo_ddl.c **** /**
+ 250:Core/Src/servo_ddl.c ****  * @brief Get target servo angle
+ 251:Core/Src/servo_ddl.c ****  */
+ 252:Core/Src/servo_ddl.c **** uint16_t Servo_GetTargetAngle(Servo_t *servo)
+ 253:Core/Src/servo_ddl.c **** {
+ 685              		.loc 1 253 1 is_stmt 1 view -0
+ 686              		.cfi_startproc
+ 687              		@ args = 0, pretend = 0, frame = 0
+ 688              		@ frame_needed = 0, uses_anonymous_args = 0
+ 689              		@ link register save eliminated.
+ 254:Core/Src/servo_ddl.c ****     if (!servo) {
+ 690              		.loc 1 254 5 view .LVU196
+ 691              		.loc 1 254 8 is_stmt 0 view .LVU197
+ 692 0000 00B1     		cbz	r0, .L54
+ 255:Core/Src/servo_ddl.c ****         return 0;
+ 256:Core/Src/servo_ddl.c ****     }
+ 257:Core/Src/servo_ddl.c ****     return servo->target_angle;
+ 693              		.loc 1 257 5 is_stmt 1 view .LVU198
+ 694              		.loc 1 257 17 is_stmt 0 view .LVU199
+ 695 0002 C089     		ldrh	r0, [r0, #14]
+ 696              	.LVL59:
+ 697              	.L54:
+ 258:Core/Src/servo_ddl.c **** }
+ 698              		.loc 1 258 1 view .LVU200
+ 699 0004 7047     		bx	lr
+ 700              		.cfi_endproc
+ 701              	.LFE144:
+ 703              		.section	.text.Servo_IsMoving,"ax",%progbits
+ 704              		.align	1
+ 705              		.global	Servo_IsMoving
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccixcanp.s 			page 19
+
+
+ 706              		.syntax unified
+ 707              		.thumb
+ 708              		.thumb_func
+ 710              	Servo_IsMoving:
+ 711              	.LVL60:
+ 712              	.LFB145:
+ 259:Core/Src/servo_ddl.c **** 
+ 260:Core/Src/servo_ddl.c **** /**
+ 261:Core/Src/servo_ddl.c ****  * @brief Check if servo is moving
+ 262:Core/Src/servo_ddl.c ****  */
+ 263:Core/Src/servo_ddl.c **** uint8_t Servo_IsMoving(Servo_t *servo)
+ 264:Core/Src/servo_ddl.c **** {
+ 713              		.loc 1 264 1 is_stmt 1 view -0
+ 714              		.cfi_startproc
+ 715              		@ args = 0, pretend = 0, frame = 0
+ 716              		@ frame_needed = 0, uses_anonymous_args = 0
+ 717              		@ link register save eliminated.
+ 265:Core/Src/servo_ddl.c ****     if (!servo) {
+ 718              		.loc 1 265 5 view .LVU202
+ 719              		.loc 1 265 8 is_stmt 0 view .LVU203
+ 720 0000 00B1     		cbz	r0, .L57
+ 266:Core/Src/servo_ddl.c ****         return 0;
+ 267:Core/Src/servo_ddl.c ****     }
+ 268:Core/Src/servo_ddl.c ****     return servo->is_moving;
+ 721              		.loc 1 268 5 is_stmt 1 view .LVU204
+ 722              		.loc 1 268 17 is_stmt 0 view .LVU205
+ 723 0002 807C     		ldrb	r0, [r0, #18]	@ zero_extendqisi2
+ 724              	.LVL61:
+ 725              	.L57:
+ 269:Core/Src/servo_ddl.c **** }
+ 726              		.loc 1 269 1 view .LVU206
+ 727 0004 7047     		bx	lr
+ 728              		.cfi_endproc
+ 729              	.LFE145:
+ 731              		.section	.text.Servo_GetDiagnostics,"ax",%progbits
+ 732              		.align	1
+ 733              		.global	Servo_GetDiagnostics
+ 734              		.syntax unified
+ 735              		.thumb
+ 736              		.thumb_func
+ 738              	Servo_GetDiagnostics:
+ 739              	.LVL62:
+ 740              	.LFB146:
+ 270:Core/Src/servo_ddl.c **** 
+ 271:Core/Src/servo_ddl.c **** /**
+ 272:Core/Src/servo_ddl.c ****  * @brief Get diagnostics information
+ 273:Core/Src/servo_ddl.c ****  */
+ 274:Core/Src/servo_ddl.c **** void Servo_GetDiagnostics(Servo_t *servo, Servo_Diagnostics_t *diag)
+ 275:Core/Src/servo_ddl.c **** {
+ 741              		.loc 1 275 1 is_stmt 1 view -0
+ 742              		.cfi_startproc
+ 743              		@ args = 0, pretend = 0, frame = 0
+ 744              		@ frame_needed = 0, uses_anonymous_args = 0
+ 745              		@ link register save eliminated.
+ 276:Core/Src/servo_ddl.c ****     if (!servo || !diag) {
+ 746              		.loc 1 276 5 view .LVU208
+ 747              		.loc 1 276 8 is_stmt 0 view .LVU209
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccixcanp.s 			page 20
+
+
+ 748 0000 0346     		mov	r3, r0
+ 749 0002 58B1     		cbz	r0, .L59
+ 750              		.loc 1 276 16 discriminator 1 view .LVU210
+ 751 0004 51B1     		cbz	r1, .L59
+ 277:Core/Src/servo_ddl.c ****         return;
+ 278:Core/Src/servo_ddl.c ****     }
+ 279:Core/Src/servo_ddl.c **** 
+ 280:Core/Src/servo_ddl.c ****     /* Calculate average response time */
+ 281:Core/Src/servo_ddl.c ****     if (servo->total_moves > 0) {
+ 752              		.loc 1 281 5 is_stmt 1 view .LVU211
+ 753              		.loc 1 281 14 is_stmt 0 view .LVU212
+ 754 0006 8269     		ldr	r2, [r0, #24]
+ 755              		.loc 1 281 8 view .LVU213
+ 756 0008 1AB1     		cbz	r2, .L61
+ 282:Core/Src/servo_ddl.c ****         diag->avg_response_time = servo->total_move_time / servo->total_moves;
+ 757              		.loc 1 282 9 is_stmt 1 view .LVU214
+ 758              		.loc 1 282 40 is_stmt 0 view .LVU215
+ 759 000a C069     		ldr	r0, [r0, #28]
+ 760              	.LVL63:
+ 761              		.loc 1 282 58 view .LVU216
+ 762 000c B0FBF2F0 		udiv	r0, r0, r2
+ 763              		.loc 1 282 33 view .LVU217
+ 764 0010 C860     		str	r0, [r1, #12]
+ 765              	.L61:
+ 283:Core/Src/servo_ddl.c ****     }
+ 284:Core/Src/servo_ddl.c **** 
+ 285:Core/Src/servo_ddl.c ****     diag->total_moves = servo->total_moves;
+ 766              		.loc 1 285 5 is_stmt 1 view .LVU218
+ 767              		.loc 1 285 30 is_stmt 0 view .LVU219
+ 768 0012 9B69     		ldr	r3, [r3, #24]
+ 769              	.LVL64:
+ 770              		.loc 1 285 23 view .LVU220
+ 771 0014 0B60     		str	r3, [r1]
+ 286:Core/Src/servo_ddl.c ****     diag->error_count = 0;
+ 772              		.loc 1 286 5 is_stmt 1 view .LVU221
+ 773              		.loc 1 286 23 is_stmt 0 view .LVU222
+ 774 0016 0023     		movs	r3, #0
+ 775 0018 4B60     		str	r3, [r1, #4]
+ 287:Core/Src/servo_ddl.c ****     diag->max_response_time = 0;
+ 776              		.loc 1 287 5 is_stmt 1 view .LVU223
+ 777              		.loc 1 287 29 is_stmt 0 view .LVU224
+ 778 001a 8B60     		str	r3, [r1, #8]
+ 779              	.L59:
+ 288:Core/Src/servo_ddl.c **** }
+ 780              		.loc 1 288 1 view .LVU225
+ 781 001c 7047     		bx	lr
+ 782              		.cfi_endproc
+ 783              	.LFE146:
+ 785              		.section	.text.Servo_ResetDiagnostics,"ax",%progbits
+ 786              		.align	1
+ 787              		.global	Servo_ResetDiagnostics
+ 788              		.syntax unified
+ 789              		.thumb
+ 790              		.thumb_func
+ 792              	Servo_ResetDiagnostics:
+ 793              	.LVL65:
+ 794              	.LFB147:
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccixcanp.s 			page 21
+
+
+ 289:Core/Src/servo_ddl.c **** 
+ 290:Core/Src/servo_ddl.c **** /**
+ 291:Core/Src/servo_ddl.c ****  * @brief Reset diagnostics counters
+ 292:Core/Src/servo_ddl.c ****  */
+ 293:Core/Src/servo_ddl.c **** void Servo_ResetDiagnostics(Servo_t *servo)
+ 294:Core/Src/servo_ddl.c **** {
+ 795              		.loc 1 294 1 is_stmt 1 view -0
+ 796              		.cfi_startproc
+ 797              		@ args = 0, pretend = 0, frame = 0
+ 798              		@ frame_needed = 0, uses_anonymous_args = 0
+ 799              		@ link register save eliminated.
+ 295:Core/Src/servo_ddl.c ****     if (!servo) {
+ 800              		.loc 1 295 5 view .LVU227
+ 296:Core/Src/servo_ddl.c ****         return;
+ 801              		.loc 1 296 9 view .LVU228
+ 297:Core/Src/servo_ddl.c ****     }
+ 298:Core/Src/servo_ddl.c **** 
+ 299:Core/Src/servo_ddl.c ****     /* Reset all diagnostics counters would be stored in servo structure */
+ 300:Core/Src/servo_ddl.c ****     /* For now, this is a placeholder */
+ 301:Core/Src/servo_ddl.c **** }
+ 802              		.loc 1 301 1 is_stmt 0 view .LVU229
+ 803 0000 7047     		bx	lr
+ 804              		.cfi_endproc
+ 805              	.LFE147:
+ 807              		.section	.rodata.Servo_DebugInfo.str1.4,"aMS",%progbits,1
+ 808              		.align	2
+ 809              	.LC0:
+ 810 0000 556E6B6E 		.ascii	"Unknown\000"
+ 810      6F776E00 
+ 811              		.align	2
+ 812              	.LC1:
+ 813 0008 59657300 		.ascii	"Yes\000"
+ 814              		.align	2
+ 815              	.LC2:
+ 816 000c 4E6F00   		.ascii	"No\000"
+ 817 000f 00       		.align	2
+ 818              	.LC3:
+ 819 0010 53657276 		.ascii	"Servo Error: NULL pointer\015\000"
+ 819      6F204572 
+ 819      726F723A 
+ 819      204E554C 
+ 819      4C20706F 
+ 820 002b 00       		.align	2
+ 821              	.LC4:
+ 822 002c 3D3D3D20 		.ascii	"=== Servo Status ===\015\000"
+ 822      53657276 
+ 822      6F205374 
+ 822      61747573 
+ 822      203D3D3D 
+ 823 0042 0000     		.align	2
+ 824              	.LC5:
+ 825 0044 4D6F6465 		.ascii	"Model: %s\015\012\000"
+ 825      6C3A2025 
+ 825      730D0A00 
+ 826              		.align	2
+ 827              	.LC6:
+ 828 0050 43757272 		.ascii	"Current Angle: %d degrees\015\012\000"
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccixcanp.s 			page 22
+
+
+ 828      656E7420 
+ 828      416E676C 
+ 828      653A2025 
+ 828      64206465 
+ 829              		.align	2
+ 830              	.LC7:
+ 831 006c 54617267 		.ascii	"Target Angle: %d degrees\015\012\000"
+ 831      65742041 
+ 831      6E676C65 
+ 831      3A202564 
+ 831      20646567 
+ 832 0087 00       		.align	2
+ 833              	.LC8:
+ 834 0088 53746570 		.ascii	"Step Angle: %d degrees\015\012\000"
+ 834      20416E67 
+ 834      6C653A20 
+ 834      25642064 
+ 834      65677265 
+ 835 00a1 000000   		.align	2
+ 836              	.LC9:
+ 837 00a4 4D6F7669 		.ascii	"Moving: %s\015\012\000"
+ 837      6E673A20 
+ 837      25730D0A 
+ 837      00
+ 838 00b1 000000   		.align	2
+ 839              	.LC10:
+ 840 00b4 3D3D3D3D 		.ascii	"===================\015\000"
+ 840      3D3D3D3D 
+ 840      3D3D3D3D 
+ 840      3D3D3D3D 
+ 840      3D3D3D0D 
+ 841              		.section	.text.Servo_DebugInfo,"ax",%progbits
+ 842              		.align	1
+ 843              		.global	Servo_DebugInfo
+ 844              		.syntax unified
+ 845              		.thumb
+ 846              		.thumb_func
+ 848              	Servo_DebugInfo:
+ 849              	.LVL66:
+ 850              	.LFB148:
+ 302:Core/Src/servo_ddl.c **** 
+ 303:Core/Src/servo_ddl.c **** /**
+ 304:Core/Src/servo_ddl.c ****  * @brief Debug output servo status
+ 305:Core/Src/servo_ddl.c ****  */
+ 306:Core/Src/servo_ddl.c **** void Servo_DebugInfo(Servo_t *servo)
+ 307:Core/Src/servo_ddl.c **** {
+ 851              		.loc 1 307 1 is_stmt 1 view -0
+ 852              		.cfi_startproc
+ 853              		@ args = 0, pretend = 0, frame = 0
+ 854              		@ frame_needed = 0, uses_anonymous_args = 0
+ 855              		.loc 1 307 1 is_stmt 0 view .LVU231
+ 856 0000 10B5     		push	{r4, lr}
+ 857              	.LCFI14:
+ 858              		.cfi_def_cfa_offset 8
+ 859              		.cfi_offset 4, -8
+ 860              		.cfi_offset 14, -4
+ 308:Core/Src/servo_ddl.c **** #if DEBUG_ENABLED && DEBUG_SERVO
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccixcanp.s 			page 23
+
+
+ 309:Core/Src/servo_ddl.c ****     if (!servo) {
+ 861              		.loc 1 309 5 is_stmt 1 view .LVU232
+ 862              		.loc 1 309 8 is_stmt 0 view .LVU233
+ 863 0002 F8B1     		cbz	r0, .L71
+ 864 0004 0446     		mov	r4, r0
+ 310:Core/Src/servo_ddl.c ****         printf("Servo Error: NULL pointer\r\n");
+ 311:Core/Src/servo_ddl.c ****         return;
+ 312:Core/Src/servo_ddl.c ****     }
+ 313:Core/Src/servo_ddl.c **** 
+ 314:Core/Src/servo_ddl.c ****     printf("=== Servo Status ===\r\n");
+ 865              		.loc 1 314 5 is_stmt 1 view .LVU234
+ 866 0006 1348     		ldr	r0, .L72
+ 867              	.LVL67:
+ 868              		.loc 1 314 5 is_stmt 0 view .LVU235
+ 869 0008 FFF7FEFF 		bl	puts
+ 870              	.LVL68:
+ 315:Core/Src/servo_ddl.c ****     printf("Model: %s\r\n", servo->params ? servo->params->model : "Unknown");
+ 871              		.loc 1 315 5 is_stmt 1 view .LVU236
+ 872              		.loc 1 315 34 is_stmt 0 view .LVU237
+ 873 000c 2368     		ldr	r3, [r4]
+ 874              		.loc 1 315 5 view .LVU238
+ 875 000e EBB1     		cbz	r3, .L68
+ 876              		.loc 1 315 5 discriminator 1 view .LVU239
+ 877 0010 1968     		ldr	r1, [r3]
+ 878              	.L66:
+ 879              		.loc 1 315 5 discriminator 4 view .LVU240
+ 880 0012 1148     		ldr	r0, .L72+4
+ 881 0014 FFF7FEFF 		bl	printf
+ 882              	.LVL69:
+ 316:Core/Src/servo_ddl.c ****     printf("Current Angle: %d degrees\r\n", servo->current_angle);
+ 883              		.loc 1 316 5 is_stmt 1 view .LVU241
+ 884 0018 A189     		ldrh	r1, [r4, #12]
+ 885 001a 1048     		ldr	r0, .L72+8
+ 886 001c FFF7FEFF 		bl	printf
+ 887              	.LVL70:
+ 317:Core/Src/servo_ddl.c ****     printf("Target Angle: %d degrees\r\n", servo->target_angle);
+ 888              		.loc 1 317 5 view .LVU242
+ 889 0020 E189     		ldrh	r1, [r4, #14]
+ 890 0022 0F48     		ldr	r0, .L72+12
+ 891 0024 FFF7FEFF 		bl	printf
+ 892              	.LVL71:
+ 318:Core/Src/servo_ddl.c ****     printf("Step Angle: %d degrees\r\n", servo->step_angle);
+ 893              		.loc 1 318 5 view .LVU243
+ 894 0028 218A     		ldrh	r1, [r4, #16]
+ 895 002a 0E48     		ldr	r0, .L72+16
+ 896 002c FFF7FEFF 		bl	printf
+ 897              	.LVL72:
+ 319:Core/Src/servo_ddl.c ****     printf("Moving: %s\r\n", servo->is_moving ? "Yes" : "No");
+ 898              		.loc 1 319 5 view .LVU244
+ 899              		.loc 1 319 35 is_stmt 0 view .LVU245
+ 900 0030 A37C     		ldrb	r3, [r4, #18]	@ zero_extendqisi2
+ 901              		.loc 1 319 5 view .LVU246
+ 902 0032 6BB1     		cbz	r3, .L69
+ 903              		.loc 1 319 5 discriminator 1 view .LVU247
+ 904 0034 0C49     		ldr	r1, .L72+20
+ 905              	.L67:
+ 906              		.loc 1 319 5 discriminator 4 view .LVU248
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccixcanp.s 			page 24
+
+
+ 907 0036 0D48     		ldr	r0, .L72+24
+ 908 0038 FFF7FEFF 		bl	printf
+ 909              	.LVL73:
+ 320:Core/Src/servo_ddl.c ****     printf("===================\r\n");
+ 910              		.loc 1 320 5 is_stmt 1 view .LVU249
+ 911 003c 0C48     		ldr	r0, .L72+28
+ 912 003e FFF7FEFF 		bl	puts
+ 913              	.LVL74:
+ 914              	.L63:
+ 321:Core/Src/servo_ddl.c **** #endif
+ 322:Core/Src/servo_ddl.c **** }
+ 915              		.loc 1 322 1 is_stmt 0 view .LVU250
+ 916 0042 10BD     		pop	{r4, pc}
+ 917              	.LVL75:
+ 918              	.L71:
+ 310:Core/Src/servo_ddl.c ****         return;
+ 919              		.loc 1 310 9 is_stmt 1 view .LVU251
+ 920 0044 0B48     		ldr	r0, .L72+32
+ 921              	.LVL76:
+ 310:Core/Src/servo_ddl.c ****         return;
+ 922              		.loc 1 310 9 is_stmt 0 view .LVU252
+ 923 0046 FFF7FEFF 		bl	puts
+ 924              	.LVL77:
+ 311:Core/Src/servo_ddl.c ****     }
+ 925              		.loc 1 311 9 is_stmt 1 view .LVU253
+ 926 004a FAE7     		b	.L63
+ 927              	.LVL78:
+ 928              	.L68:
+ 315:Core/Src/servo_ddl.c ****     printf("Current Angle: %d degrees\r\n", servo->current_angle);
+ 929              		.loc 1 315 5 is_stmt 0 discriminator 2 view .LVU254
+ 930 004c 0A49     		ldr	r1, .L72+36
+ 931 004e E0E7     		b	.L66
+ 932              	.L69:
+ 319:Core/Src/servo_ddl.c ****     printf("===================\r\n");
+ 933              		.loc 1 319 5 discriminator 2 view .LVU255
+ 934 0050 0A49     		ldr	r1, .L72+40
+ 935 0052 F0E7     		b	.L67
+ 936              	.L73:
+ 937              		.align	2
+ 938              	.L72:
+ 939 0054 2C000000 		.word	.LC4
+ 940 0058 44000000 		.word	.LC5
+ 941 005c 50000000 		.word	.LC6
+ 942 0060 6C000000 		.word	.LC7
+ 943 0064 88000000 		.word	.LC8
+ 944 0068 08000000 		.word	.LC1
+ 945 006c A4000000 		.word	.LC9
+ 946 0070 B4000000 		.word	.LC10
+ 947 0074 10000000 		.word	.LC3
+ 948 0078 00000000 		.word	.LC0
+ 949 007c 0C000000 		.word	.LC2
+ 950              		.cfi_endproc
+ 951              	.LFE148:
+ 953              		.text
+ 954              	.Letext0:
+ 955              		.file 2 "D:/vscode-tool-chains/arm-none-eabi-gcc/arm-none-eabi/include/machine/_default_types.h"
+ 956              		.file 3 "D:/vscode-tool-chains/arm-none-eabi-gcc/arm-none-eabi/include/sys/_stdint.h"
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccixcanp.s 			page 25
+
+
+ 957              		.file 4 "Core/Inc/servo_hal.h"
+ 958              		.file 5 "Core/Inc/servo_ddl.h"
+ 959              		.file 6 "Core/Inc/system_config.h"
+ 960              		.file 7 "D:/vscode-tool-chains/arm-none-eabi-gcc/arm-none-eabi/include/stdio.h"
+ 961              		.file 8 "<built-in>"
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccixcanp.s 			page 26
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 servo_ddl.c
+C:\Users\xuchen\AppData\Local\Temp\ccixcanp.s:21     .text.Servo_CalculateCCR:00000000 $t
+C:\Users\xuchen\AppData\Local\Temp\ccixcanp.s:26     .text.Servo_CalculateCCR:00000000 Servo_CalculateCCR
+C:\Users\xuchen\AppData\Local\Temp\ccixcanp.s:86     .text.Servo_SetAngle:00000000 $t
+C:\Users\xuchen\AppData\Local\Temp\ccixcanp.s:92     .text.Servo_SetAngle:00000000 Servo_SetAngle
+C:\Users\xuchen\AppData\Local\Temp\ccixcanp.s:185    .text.Servo_Init:00000000 $t
+C:\Users\xuchen\AppData\Local\Temp\ccixcanp.s:191    .text.Servo_Init:00000000 Servo_Init
+C:\Users\xuchen\AppData\Local\Temp\ccixcanp.s:329    .text.Servo_SmoothMove:00000000 $t
+C:\Users\xuchen\AppData\Local\Temp\ccixcanp.s:335    .text.Servo_SmoothMove:00000000 Servo_SmoothMove
+C:\Users\xuchen\AppData\Local\Temp\ccixcanp.s:453    .text.Servo_AutoScan:00000000 $t
+C:\Users\xuchen\AppData\Local\Temp\ccixcanp.s:459    .text.Servo_AutoScan:00000000 Servo_AutoScan
+C:\Users\xuchen\AppData\Local\Temp\ccixcanp.s:565    .text.Servo_Update:00000000 $t
+C:\Users\xuchen\AppData\Local\Temp\ccixcanp.s:571    .text.Servo_Update:00000000 Servo_Update
+C:\Users\xuchen\AppData\Local\Temp\ccixcanp.s:648    .text.Servo_GetAngle:00000000 $t
+C:\Users\xuchen\AppData\Local\Temp\ccixcanp.s:654    .text.Servo_GetAngle:00000000 Servo_GetAngle
+C:\Users\xuchen\AppData\Local\Temp\ccixcanp.s:676    .text.Servo_GetTargetAngle:00000000 $t
+C:\Users\xuchen\AppData\Local\Temp\ccixcanp.s:682    .text.Servo_GetTargetAngle:00000000 Servo_GetTargetAngle
+C:\Users\xuchen\AppData\Local\Temp\ccixcanp.s:704    .text.Servo_IsMoving:00000000 $t
+C:\Users\xuchen\AppData\Local\Temp\ccixcanp.s:710    .text.Servo_IsMoving:00000000 Servo_IsMoving
+C:\Users\xuchen\AppData\Local\Temp\ccixcanp.s:732    .text.Servo_GetDiagnostics:00000000 $t
+C:\Users\xuchen\AppData\Local\Temp\ccixcanp.s:738    .text.Servo_GetDiagnostics:00000000 Servo_GetDiagnostics
+C:\Users\xuchen\AppData\Local\Temp\ccixcanp.s:786    .text.Servo_ResetDiagnostics:00000000 $t
+C:\Users\xuchen\AppData\Local\Temp\ccixcanp.s:792    .text.Servo_ResetDiagnostics:00000000 Servo_ResetDiagnostics
+C:\Users\xuchen\AppData\Local\Temp\ccixcanp.s:808    .rodata.Servo_DebugInfo.str1.4:00000000 $d
+C:\Users\xuchen\AppData\Local\Temp\ccixcanp.s:842    .text.Servo_DebugInfo:00000000 $t
+C:\Users\xuchen\AppData\Local\Temp\ccixcanp.s:848    .text.Servo_DebugInfo:00000000 Servo_DebugInfo
+C:\Users\xuchen\AppData\Local\Temp\ccixcanp.s:939    .text.Servo_DebugInfo:00000054 $d
+
+UNDEFINED SYMBOLS
+HAL_PWM_SetCCR
+memset
+HAL_PWM_Init
+HAL_PWM_Start
+System_Delay
+System_GetTick
+puts
+printf

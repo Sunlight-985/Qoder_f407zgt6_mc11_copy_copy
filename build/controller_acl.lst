@@ -1,0 +1,2041 @@
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccoMcnp8.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"controller_acl.c"
+  16              		.text
+  17              	.Ltext0:
+  18              		.cfi_sections	.debug_frame
+  19              		.file 1 "Core/Src/controller_acl.c"
+  20              		.section	.text.Controller_Init,"ax",%progbits
+  21              		.align	1
+  22              		.global	Controller_Init
+  23              		.syntax unified
+  24              		.thumb
+  25              		.thumb_func
+  27              	Controller_Init:
+  28              	.LVL0:
+  29              	.LFB137:
+   1:Core/Src/controller_acl.c **** /* USER CODE BEGIN Header */
+   2:Core/Src/controller_acl.c **** /**
+   3:Core/Src/controller_acl.c ****   ******************************************************************************
+   4:Core/Src/controller_acl.c ****   * @file    controller_acl.c
+   5:Core/Src/controller_acl.c ****   * @brief   Application Control Layer for System Control
+   6:Core/Src/controller_acl.c ****   * @version 1.0
+   7:Core/Src/controller_acl.c ****   * @date    2026-03-24
+   8:Core/Src/controller_acl.c ****   ******************************************************************************
+   9:Core/Src/controller_acl.c ****   * @attention
+  10:Core/Src/controller_acl.c ****   *
+  11:Core/Src/controller_acl.c ****   * This file provides the application control layer for the system.
+  12:Core/Src/controller_acl.c ****   *
+  13:Core/Src/controller_acl.c ****   ******************************************************************************
+  14:Core/Src/controller_acl.c ****   */
+  15:Core/Src/controller_acl.c **** /* USER CODE END Header */
+  16:Core/Src/controller_acl.c **** 
+  17:Core/Src/controller_acl.c **** /* Includes ------------------------------------------------------------------*/
+  18:Core/Src/controller_acl.c **** #include "controller_acl.h"
+  19:Core/Src/controller_acl.c **** #include "led_hal.h"
+  20:Core/Src/controller_acl.c **** #include "system_config.h"
+  21:Core/Src/controller_acl.c **** #include "servo_params.h"
+  22:Core/Src/controller_acl.c **** #include <stdio.h>
+  23:Core/Src/controller_acl.c **** #include <string.h>
+  24:Core/Src/controller_acl.c **** 
+  25:Core/Src/controller_acl.c **** /* USER CODE BEGIN Includes */
+  26:Core/Src/controller_acl.c **** 
+  27:Core/Src/controller_acl.c **** /* USER CODE END Includes */
+  28:Core/Src/controller_acl.c **** 
+  29:Core/Src/controller_acl.c **** /* Private typedef -----------------------------------------------------------*/
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccoMcnp8.s 			page 2
+
+
+  30:Core/Src/controller_acl.c **** 
+  31:Core/Src/controller_acl.c **** /* USER CODE BEGIN PTD */
+  32:Core/Src/controller_acl.c **** 
+  33:Core/Src/controller_acl.c **** /* USER CODE END PTD */
+  34:Core/Src/controller_acl.c **** 
+  35:Core/Src/controller_acl.c **** /* Private define ------------------------------------------------------------*/
+  36:Core/Src/controller_acl.c **** 
+  37:Core/Src/controller_acl.c **** /* USER CODE BEGIN PD */
+  38:Core/Src/controller_acl.c **** 
+  39:Core/Src/controller_acl.c **** /* USER CODE END PD */
+  40:Core/Src/controller_acl.c **** 
+  41:Core/Src/controller_acl.c **** /* Private macro -------------------------------------------------------------*/
+  42:Core/Src/controller_acl.c **** 
+  43:Core/Src/controller_acl.c **** /* USER CODE BEGIN PM */
+  44:Core/Src/controller_acl.c **** 
+  45:Core/Src/controller_acl.c **** /* USER CODE END PM */
+  46:Core/Src/controller_acl.c **** 
+  47:Core/Src/controller_acl.c **** /* Private variables ---------------------------------------------------------*/
+  48:Core/Src/controller_acl.c **** 
+  49:Core/Src/controller_acl.c **** /* USER CODE BEGIN PV */
+  50:Core/Src/controller_acl.c **** 
+  51:Core/Src/controller_acl.c **** /* USER CODE END PV */
+  52:Core/Src/controller_acl.c **** 
+  53:Core/Src/controller_acl.c **** /* Private function prototypes -----------------------------------------------*/
+  54:Core/Src/controller_acl.c **** 
+  55:Core/Src/controller_acl.c **** /* USER CODE BEGIN PFP */
+  56:Core/Src/controller_acl.c **** 
+  57:Core/Src/controller_acl.c **** /* USER CODE END PFP */
+  58:Core/Src/controller_acl.c **** 
+  59:Core/Src/controller_acl.c **** /* Private user code ---------------------------------------------------------*/
+  60:Core/Src/controller_acl.c **** 
+  61:Core/Src/controller_acl.c **** /* USER CODE BEGIN 0 */
+  62:Core/Src/controller_acl.c **** 
+  63:Core/Src/controller_acl.c **** /* USER CODE END 0 */
+  64:Core/Src/controller_acl.c **** 
+  65:Core/Src/controller_acl.c **** /* Exported functions --------------------------------------------------------*/
+  66:Core/Src/controller_acl.c **** 
+  67:Core/Src/controller_acl.c **** /**
+  68:Core/Src/controller_acl.c ****  * @brief Initialize controller
+  69:Core/Src/controller_acl.c ****  */
+  70:Core/Src/controller_acl.c **** int Controller_Init(Controller_t *ctrl)
+  71:Core/Src/controller_acl.c **** {
+  30              		.loc 1 71 1 view -0
+  31              		.cfi_startproc
+  32              		@ args = 0, pretend = 0, frame = 0
+  33              		@ frame_needed = 0, uses_anonymous_args = 0
+  34              		.loc 1 71 1 is_stmt 0 view .LVU1
+  35 0000 38B5     		push	{r3, r4, r5, lr}
+  36              	.LCFI0:
+  37              		.cfi_def_cfa_offset 16
+  38              		.cfi_offset 3, -16
+  39              		.cfi_offset 4, -12
+  40              		.cfi_offset 5, -8
+  41              		.cfi_offset 14, -4
+  72:Core/Src/controller_acl.c ****     if (!ctrl) {
+  42              		.loc 1 72 5 is_stmt 1 view .LVU2
+  43              		.loc 1 72 8 is_stmt 0 view .LVU3
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccoMcnp8.s 			page 3
+
+
+  44 0002 48B3     		cbz	r0, .L3
+  45 0004 0446     		mov	r4, r0
+  73:Core/Src/controller_acl.c ****         return CONTROLLER_ERR_NULL_PTR;
+  74:Core/Src/controller_acl.c ****     }
+  75:Core/Src/controller_acl.c **** 
+  76:Core/Src/controller_acl.c ****     /* Initialize servo */
+  77:Core/Src/controller_acl.c ****     if (!ctrl->servo) {
+  46              		.loc 1 77 5 is_stmt 1 view .LVU4
+  47              		.loc 1 77 14 is_stmt 0 view .LVU5
+  48 0006 0368     		ldr	r3, [r0]
+  49              		.loc 1 77 8 view .LVU6
+  50 0008 53B3     		cbz	r3, .L4
+  78:Core/Src/controller_acl.c ****         return CONTROLLER_ERR_NULL_PTR;
+  79:Core/Src/controller_acl.c ****     }
+  80:Core/Src/controller_acl.c **** 
+  81:Core/Src/controller_acl.c ****     /* Set servo parameters to ES08A */
+  82:Core/Src/controller_acl.c ****     ctrl->servo->params = &SERVO_ES08A;
+  51              		.loc 1 82 5 is_stmt 1 view .LVU7
+  52              		.loc 1 82 25 is_stmt 0 view .LVU8
+  53 000a 214A     		ldr	r2, .L11
+  54 000c 1A60     		str	r2, [r3]
+  83:Core/Src/controller_acl.c ****     ctrl->servo->step_angle = SERVO_STEP;
+  55              		.loc 1 83 5 is_stmt 1 view .LVU9
+  56              		.loc 1 83 9 is_stmt 0 view .LVU10
+  57 000e 0368     		ldr	r3, [r0]
+  58              		.loc 1 83 29 view .LVU11
+  59 0010 0522     		movs	r2, #5
+  60 0012 1A82     		strh	r2, [r3, #16]	@ movhi
+  84:Core/Src/controller_acl.c **** 
+  85:Core/Src/controller_acl.c ****     if (Servo_Init(ctrl->servo) != SERVO_DDL_OK) {
+  61              		.loc 1 85 5 is_stmt 1 view .LVU12
+  62              		.loc 1 85 9 is_stmt 0 view .LVU13
+  63 0014 0068     		ldr	r0, [r0]
+  64              	.LVL1:
+  65              		.loc 1 85 9 view .LVU14
+  66 0016 FFF7FEFF 		bl	Servo_Init
+  67              	.LVL2:
+  68              		.loc 1 85 8 discriminator 1 view .LVU15
+  69 001a 28BB     		cbnz	r0, .L5
+  86:Core/Src/controller_acl.c ****         return CONTROLLER_ERR_INVALID_PARAM;
+  87:Core/Src/controller_acl.c ****     }
+  88:Core/Src/controller_acl.c **** 
+  89:Core/Src/controller_acl.c ****     /* Initialize encoder */
+  90:Core/Src/controller_acl.c ****     if (!ctrl->encoder) {
+  70              		.loc 1 90 5 is_stmt 1 view .LVU16
+  71              		.loc 1 90 14 is_stmt 0 view .LVU17
+  72 001c 6068     		ldr	r0, [r4, #4]
+  73              		.loc 1 90 8 view .LVU18
+  74 001e 38B3     		cbz	r0, .L6
+  91:Core/Src/controller_acl.c ****         return CONTROLLER_ERR_NULL_PTR;
+  92:Core/Src/controller_acl.c ****     }
+  93:Core/Src/controller_acl.c **** 
+  94:Core/Src/controller_acl.c ****     if (Encoder_Init(ctrl->encoder) != ENCODER_DDL_OK) {
+  75              		.loc 1 94 5 is_stmt 1 view .LVU19
+  76              		.loc 1 94 9 is_stmt 0 view .LVU20
+  77 0020 FFF7FEFF 		bl	Encoder_Init
+  78              	.LVL3:
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccoMcnp8.s 			page 4
+
+
+  79              		.loc 1 94 8 discriminator 1 view .LVU21
+  80 0024 40BB     		cbnz	r0, .L7
+  95:Core/Src/controller_acl.c ****         return CONTROLLER_ERR_INVALID_PARAM;
+  96:Core/Src/controller_acl.c ****     }
+  97:Core/Src/controller_acl.c **** 
+  98:Core/Src/controller_acl.c ****     /* Initialize LED */
+  99:Core/Src/controller_acl.c ****     if (!ctrl->led_handle) {
+  81              		.loc 1 99 5 is_stmt 1 view .LVU22
+  82              		.loc 1 99 14 is_stmt 0 view .LVU23
+  83 0026 A068     		ldr	r0, [r4, #8]
+  84              		.loc 1 99 8 view .LVU24
+  85 0028 50B3     		cbz	r0, .L8
+ 100:Core/Src/controller_acl.c ****         return CONTROLLER_ERR_NULL_PTR;
+ 101:Core/Src/controller_acl.c ****     }
+ 102:Core/Src/controller_acl.c **** 
+ 103:Core/Src/controller_acl.c ****     LED_Config_t *led_cfg = (LED_Config_t *)ctrl->led_handle;
+  86              		.loc 1 103 5 is_stmt 1 view .LVU25
+  87              	.LVL4:
+ 104:Core/Src/controller_acl.c ****     if (HAL_LED_Init(led_cfg) != LED_HAL_OK) {
+  88              		.loc 1 104 5 view .LVU26
+  89              		.loc 1 104 9 is_stmt 0 view .LVU27
+  90 002a FFF7FEFF 		bl	HAL_LED_Init
+  91              	.LVL5:
+  92              		.loc 1 104 8 discriminator 1 view .LVU28
+  93 002e 0546     		mov	r5, r0
+  94 0030 50BB     		cbnz	r0, .L9
+ 105:Core/Src/controller_acl.c ****         return CONTROLLER_ERR_INVALID_PARAM;
+ 106:Core/Src/controller_acl.c ****     }
+ 107:Core/Src/controller_acl.c **** 
+ 108:Core/Src/controller_acl.c ****     /* Initialize controller state */
+ 109:Core/Src/controller_acl.c ****     ctrl->current_mode = MODE_MANUAL;
+  95              		.loc 1 109 5 is_stmt 1 view .LVU29
+  96              		.loc 1 109 24 is_stmt 0 view .LVU30
+  97 0032 2073     		strb	r0, [r4, #12]
+ 110:Core/Src/controller_acl.c ****     ctrl->scan_direction = 1;
+  98              		.loc 1 110 5 is_stmt 1 view .LVU31
+  99              		.loc 1 110 26 is_stmt 0 view .LVU32
+ 100 0034 0122     		movs	r2, #1
+ 101 0036 6273     		strb	r2, [r4, #13]
+ 111:Core/Src/controller_acl.c ****     ctrl->button_pressed_flag = 0;
+ 102              		.loc 1 111 5 is_stmt 1 view .LVU33
+ 103              		.loc 1 111 31 is_stmt 0 view .LVU34
+ 104 0038 A073     		strb	r0, [r4, #14]
+ 112:Core/Src/controller_acl.c ****     ctrl->button_press_start_time = 0;
+ 105              		.loc 1 112 5 is_stmt 1 view .LVU35
+ 106              		.loc 1 112 35 is_stmt 0 view .LVU36
+ 107 003a 2061     		str	r0, [r4, #16]
+ 113:Core/Src/controller_acl.c ****     ctrl->last_led_toggle_time = System_GetTick();
+ 108              		.loc 1 113 5 is_stmt 1 view .LVU37
+ 109              		.loc 1 113 34 is_stmt 0 view .LVU38
+ 110 003c FFF7FEFF 		bl	System_GetTick
+ 111              	.LVL6:
+ 112              		.loc 1 113 32 discriminator 1 view .LVU39
+ 113 0040 6061     		str	r0, [r4, #20]
+ 114:Core/Src/controller_acl.c ****     ctrl->last_status_time = System_GetTick();
+ 114              		.loc 1 114 5 is_stmt 1 view .LVU40
+ 115              		.loc 1 114 30 is_stmt 0 view .LVU41
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccoMcnp8.s 			page 5
+
+
+ 116 0042 FFF7FEFF 		bl	System_GetTick
+ 117              	.LVL7:
+ 118              		.loc 1 114 28 discriminator 1 view .LVU42
+ 119 0046 A061     		str	r0, [r4, #24]
+ 115:Core/Src/controller_acl.c ****     ctrl->last_move_time = System_GetTick();
+ 120              		.loc 1 115 5 is_stmt 1 view .LVU43
+ 121              		.loc 1 115 28 is_stmt 0 view .LVU44
+ 122 0048 FFF7FEFF 		bl	System_GetTick
+ 123              	.LVL8:
+ 124              		.loc 1 115 26 discriminator 1 view .LVU45
+ 125 004c E061     		str	r0, [r4, #28]
+ 116:Core/Src/controller_acl.c **** 
+ 117:Core/Src/controller_acl.c ****     /* Turn LED off initially */
+ 118:Core/Src/controller_acl.c ****     HAL_LED_Off(ctrl->led_handle);
+ 126              		.loc 1 118 5 is_stmt 1 view .LVU46
+ 127 004e A068     		ldr	r0, [r4, #8]
+ 128 0050 FFF7FEFF 		bl	HAL_LED_Off
+ 129              	.LVL9:
+ 119:Core/Src/controller_acl.c **** 
+ 120:Core/Src/controller_acl.c ****     return CONTROLLER_OK;
+ 130              		.loc 1 120 5 view .LVU47
+ 131              	.L1:
+ 121:Core/Src/controller_acl.c **** }
+ 132              		.loc 1 121 1 is_stmt 0 view .LVU48
+ 133 0054 2846     		mov	r0, r5
+ 134 0056 38BD     		pop	{r3, r4, r5, pc}
+ 135              	.LVL10:
+ 136              	.L3:
+  73:Core/Src/controller_acl.c ****     }
+ 137              		.loc 1 73 16 view .LVU49
+ 138 0058 4FF0FF33 		mov	r3, #-1
+ 139 005c 1D46     		mov	r5, r3
+ 140 005e F9E7     		b	.L1
+ 141              	.L4:
+  78:Core/Src/controller_acl.c ****     }
+ 142              		.loc 1 78 16 view .LVU50
+ 143 0060 4FF0FF33 		mov	r3, #-1
+ 144 0064 1D46     		mov	r5, r3
+ 145 0066 F5E7     		b	.L1
+ 146              	.LVL11:
+ 147              	.L5:
+  86:Core/Src/controller_acl.c ****     }
+ 148              		.loc 1 86 16 view .LVU51
+ 149 0068 6FF00103 		mvn	r3, #1
+ 150 006c 1D46     		mov	r5, r3
+ 151 006e F1E7     		b	.L1
+ 152              	.L6:
+  91:Core/Src/controller_acl.c ****     }
+ 153              		.loc 1 91 16 view .LVU52
+ 154 0070 4FF0FF33 		mov	r3, #-1
+ 155 0074 1D46     		mov	r5, r3
+ 156 0076 EDE7     		b	.L1
+ 157              	.L7:
+  95:Core/Src/controller_acl.c ****     }
+ 158              		.loc 1 95 16 view .LVU53
+ 159 0078 6FF00103 		mvn	r3, #1
+ 160 007c 1D46     		mov	r5, r3
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccoMcnp8.s 			page 6
+
+
+ 161 007e E9E7     		b	.L1
+ 162              	.L8:
+ 100:Core/Src/controller_acl.c ****     }
+ 163              		.loc 1 100 16 view .LVU54
+ 164 0080 4FF0FF33 		mov	r3, #-1
+ 165 0084 1D46     		mov	r5, r3
+ 166 0086 E5E7     		b	.L1
+ 167              	.LVL12:
+ 168              	.L9:
+ 105:Core/Src/controller_acl.c ****     }
+ 169              		.loc 1 105 16 view .LVU55
+ 170 0088 6FF00103 		mvn	r3, #1
+ 171 008c 1D46     		mov	r5, r3
+ 172 008e E1E7     		b	.L1
+ 173              	.L12:
+ 174              		.align	2
+ 175              	.L11:
+ 176 0090 00000000 		.word	SERVO_ES08A
+ 177              		.cfi_endproc
+ 178              	.LFE137:
+ 180              		.section	.text.Controller_HandleEncoder,"ax",%progbits
+ 181              		.align	1
+ 182              		.global	Controller_HandleEncoder
+ 183              		.syntax unified
+ 184              		.thumb
+ 185              		.thumb_func
+ 187              	Controller_HandleEncoder:
+ 188              	.LVL13:
+ 189              	.LFB139:
+ 122:Core/Src/controller_acl.c **** 
+ 123:Core/Src/controller_acl.c **** /**
+ 124:Core/Src/controller_acl.c ****  * @brief Update controller (call in main loop)
+ 125:Core/Src/controller_acl.c ****  */
+ 126:Core/Src/controller_acl.c **** void Controller_Update(Controller_t *ctrl)
+ 127:Core/Src/controller_acl.c **** {
+ 128:Core/Src/controller_acl.c ****     if (!ctrl) {
+ 129:Core/Src/controller_acl.c ****         return;
+ 130:Core/Src/controller_acl.c ****     }
+ 131:Core/Src/controller_acl.c **** 
+ 132:Core/Src/controller_acl.c ****     /* Handle encoder input */
+ 133:Core/Src/controller_acl.c ****     Controller_HandleEncoder(ctrl);
+ 134:Core/Src/controller_acl.c **** 
+ 135:Core/Src/controller_acl.c ****     /* Handle button input */
+ 136:Core/Src/controller_acl.c ****     Controller_HandleButton(ctrl);
+ 137:Core/Src/controller_acl.c **** 
+ 138:Core/Src/controller_acl.c ****     /* Update servo control */
+ 139:Core/Src/controller_acl.c ****     Controller_UpdateServo(ctrl);
+ 140:Core/Src/controller_acl.c **** 
+ 141:Core/Src/controller_acl.c ****     /* Update LED status */
+ 142:Core/Src/controller_acl.c ****     Controller_UpdateLED(ctrl);
+ 143:Core/Src/controller_acl.c **** 
+ 144:Core/Src/controller_acl.c ****     /* Output system status */
+ 145:Core/Src/controller_acl.c ****     Controller_OutputStatus(ctrl);
+ 146:Core/Src/controller_acl.c **** }
+ 147:Core/Src/controller_acl.c **** 
+ 148:Core/Src/controller_acl.c **** /**
+ 149:Core/Src/controller_acl.c ****  * @brief Handle encoder input
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccoMcnp8.s 			page 7
+
+
+ 150:Core/Src/controller_acl.c ****  */
+ 151:Core/Src/controller_acl.c **** void Controller_HandleEncoder(Controller_t *ctrl)
+ 152:Core/Src/controller_acl.c **** {
+ 190              		.loc 1 152 1 is_stmt 1 view -0
+ 191              		.cfi_startproc
+ 192              		@ args = 0, pretend = 0, frame = 0
+ 193              		@ frame_needed = 0, uses_anonymous_args = 0
+ 153:Core/Src/controller_acl.c ****     if (!ctrl || !ctrl->encoder) {
+ 194              		.loc 1 153 5 view .LVU57
+ 195              		.loc 1 153 8 is_stmt 0 view .LVU58
+ 196 0000 20B3     		cbz	r0, .L17
+ 152:Core/Src/controller_acl.c ****     if (!ctrl || !ctrl->encoder) {
+ 197              		.loc 1 152 1 view .LVU59
+ 198 0002 10B5     		push	{r4, lr}
+ 199              	.LCFI1:
+ 200              		.cfi_def_cfa_offset 8
+ 201              		.cfi_offset 4, -8
+ 202              		.cfi_offset 14, -4
+ 203 0004 0446     		mov	r4, r0
+ 204              		.loc 1 153 23 discriminator 1 view .LVU60
+ 205 0006 4068     		ldr	r0, [r0, #4]
+ 206              	.LVL14:
+ 207              		.loc 1 153 15 discriminator 1 view .LVU61
+ 208 0008 18B1     		cbz	r0, .L13
+ 154:Core/Src/controller_acl.c ****         return;
+ 155:Core/Src/controller_acl.c ****     }
+ 156:Core/Src/controller_acl.c **** 
+ 157:Core/Src/controller_acl.c ****     /* Update encoder */
+ 158:Core/Src/controller_acl.c ****     Encoder_Update(ctrl->encoder);
+ 209              		.loc 1 158 5 is_stmt 1 view .LVU62
+ 210 000a FFF7FEFF 		bl	Encoder_Update
+ 211              	.LVL15:
+ 159:Core/Src/controller_acl.c **** 
+ 160:Core/Src/controller_acl.c ****     /* Only process in manual mode and when button not pressed */
+ 161:Core/Src/controller_acl.c ****     if (ctrl->current_mode == MODE_MANUAL && !Encoder_IsButtonPressed(ctrl->encoder)) {
+ 212              		.loc 1 161 5 view .LVU63
+ 213              		.loc 1 161 13 is_stmt 0 view .LVU64
+ 214 000e 237B     		ldrb	r3, [r4, #12]	@ zero_extendqisi2
+ 215              		.loc 1 161 8 view .LVU65
+ 216 0010 03B1     		cbz	r3, .L20
+ 217              	.L13:
+ 162:Core/Src/controller_acl.c ****         int16_t delta = Encoder_GetDelta(ctrl->encoder);
+ 163:Core/Src/controller_acl.c **** 
+ 164:Core/Src/controller_acl.c ****         if (delta != 0) {
+ 165:Core/Src/controller_acl.c ****             if (delta > 0) {
+ 166:Core/Src/controller_acl.c ****                 /* Clockwise rotation */
+ 167:Core/Src/controller_acl.c ****                 ctrl->servo->target_angle += SERVO_STEP;
+ 168:Core/Src/controller_acl.c ****                 if (ctrl->servo->target_angle > SERVO_MAX_ANGLE) {
+ 169:Core/Src/controller_acl.c ****                     ctrl->servo->target_angle = SERVO_MAX_ANGLE;
+ 170:Core/Src/controller_acl.c ****                 }
+ 171:Core/Src/controller_acl.c ****             } else {
+ 172:Core/Src/controller_acl.c ****                 /* Counter-clockwise rotation */
+ 173:Core/Src/controller_acl.c ****                 ctrl->servo->target_angle -= SERVO_STEP;
+ 174:Core/Src/controller_acl.c ****                 if (ctrl->servo->target_angle < SERVO_MIN_ANGLE) {
+ 175:Core/Src/controller_acl.c ****                     ctrl->servo->target_angle = SERVO_MIN_ANGLE;
+ 176:Core/Src/controller_acl.c ****                 }
+ 177:Core/Src/controller_acl.c ****             }
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccoMcnp8.s 			page 8
+
+
+ 178:Core/Src/controller_acl.c ****         }
+ 179:Core/Src/controller_acl.c ****     }
+ 180:Core/Src/controller_acl.c **** }
+ 218              		.loc 1 180 1 view .LVU66
+ 219 0012 10BD     		pop	{r4, pc}
+ 220              	.LVL16:
+ 221              	.L20:
+ 161:Core/Src/controller_acl.c ****         int16_t delta = Encoder_GetDelta(ctrl->encoder);
+ 222              		.loc 1 161 47 discriminator 1 view .LVU67
+ 223 0014 6068     		ldr	r0, [r4, #4]
+ 224 0016 FFF7FEFF 		bl	Encoder_IsButtonPressed
+ 225              	.LVL17:
+ 161:Core/Src/controller_acl.c ****         int16_t delta = Encoder_GetDelta(ctrl->encoder);
+ 226              		.loc 1 161 43 discriminator 2 view .LVU68
+ 227 001a 0028     		cmp	r0, #0
+ 228 001c F9D1     		bne	.L13
+ 229              	.LBB2:
+ 162:Core/Src/controller_acl.c ****         int16_t delta = Encoder_GetDelta(ctrl->encoder);
+ 230              		.loc 1 162 9 is_stmt 1 view .LVU69
+ 162:Core/Src/controller_acl.c ****         int16_t delta = Encoder_GetDelta(ctrl->encoder);
+ 231              		.loc 1 162 25 is_stmt 0 view .LVU70
+ 232 001e 6068     		ldr	r0, [r4, #4]
+ 233 0020 FFF7FEFF 		bl	Encoder_GetDelta
+ 234              	.LVL18:
+ 164:Core/Src/controller_acl.c ****             if (delta > 0) {
+ 235              		.loc 1 164 9 is_stmt 1 view .LVU71
+ 164:Core/Src/controller_acl.c ****             if (delta > 0) {
+ 236              		.loc 1 164 12 is_stmt 0 view .LVU72
+ 237 0024 0028     		cmp	r0, #0
+ 238 0026 F4D0     		beq	.L13
+ 165:Core/Src/controller_acl.c ****                 /* Clockwise rotation */
+ 239              		.loc 1 165 13 is_stmt 1 view .LVU73
+ 165:Core/Src/controller_acl.c ****                 /* Clockwise rotation */
+ 240              		.loc 1 165 16 is_stmt 0 view .LVU74
+ 241 0028 0028     		cmp	r0, #0
+ 242 002a 0ADD     		ble	.L15
+ 167:Core/Src/controller_acl.c ****                 if (ctrl->servo->target_angle > SERVO_MAX_ANGLE) {
+ 243              		.loc 1 167 17 is_stmt 1 view .LVU75
+ 167:Core/Src/controller_acl.c ****                 if (ctrl->servo->target_angle > SERVO_MAX_ANGLE) {
+ 244              		.loc 1 167 21 is_stmt 0 view .LVU76
+ 245 002c 2268     		ldr	r2, [r4]
+ 167:Core/Src/controller_acl.c ****                 if (ctrl->servo->target_angle > SERVO_MAX_ANGLE) {
+ 246              		.loc 1 167 28 view .LVU77
+ 247 002e D389     		ldrh	r3, [r2, #14]
+ 167:Core/Src/controller_acl.c ****                 if (ctrl->servo->target_angle > SERVO_MAX_ANGLE) {
+ 248              		.loc 1 167 43 view .LVU78
+ 249 0030 0533     		adds	r3, r3, #5
+ 250 0032 D381     		strh	r3, [r2, #14]	@ movhi
+ 168:Core/Src/controller_acl.c ****                     ctrl->servo->target_angle = SERVO_MAX_ANGLE;
+ 251              		.loc 1 168 17 is_stmt 1 view .LVU79
+ 168:Core/Src/controller_acl.c ****                     ctrl->servo->target_angle = SERVO_MAX_ANGLE;
+ 252              		.loc 1 168 25 is_stmt 0 view .LVU80
+ 253 0034 2368     		ldr	r3, [r4]
+ 168:Core/Src/controller_acl.c ****                     ctrl->servo->target_angle = SERVO_MAX_ANGLE;
+ 254              		.loc 1 168 32 view .LVU81
+ 255 0036 DA89     		ldrh	r2, [r3, #14]
+ 168:Core/Src/controller_acl.c ****                     ctrl->servo->target_angle = SERVO_MAX_ANGLE;
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccoMcnp8.s 			page 9
+
+
+ 256              		.loc 1 168 20 view .LVU82
+ 257 0038 B42A     		cmp	r2, #180
+ 258 003a EAD9     		bls	.L13
+ 169:Core/Src/controller_acl.c ****                 }
+ 259              		.loc 1 169 21 is_stmt 1 view .LVU83
+ 169:Core/Src/controller_acl.c ****                 }
+ 260              		.loc 1 169 47 is_stmt 0 view .LVU84
+ 261 003c B422     		movs	r2, #180
+ 262 003e DA81     		strh	r2, [r3, #14]	@ movhi
+ 263 0040 E7E7     		b	.L13
+ 264              	.L15:
+ 173:Core/Src/controller_acl.c ****                 if (ctrl->servo->target_angle < SERVO_MIN_ANGLE) {
+ 265              		.loc 1 173 17 is_stmt 1 view .LVU85
+ 173:Core/Src/controller_acl.c ****                 if (ctrl->servo->target_angle < SERVO_MIN_ANGLE) {
+ 266              		.loc 1 173 21 is_stmt 0 view .LVU86
+ 267 0042 2268     		ldr	r2, [r4]
+ 173:Core/Src/controller_acl.c ****                 if (ctrl->servo->target_angle < SERVO_MIN_ANGLE) {
+ 268              		.loc 1 173 28 view .LVU87
+ 269 0044 D389     		ldrh	r3, [r2, #14]
+ 173:Core/Src/controller_acl.c ****                 if (ctrl->servo->target_angle < SERVO_MIN_ANGLE) {
+ 270              		.loc 1 173 43 view .LVU88
+ 271 0046 053B     		subs	r3, r3, #5
+ 272 0048 D381     		strh	r3, [r2, #14]	@ movhi
+ 174:Core/Src/controller_acl.c ****                     ctrl->servo->target_angle = SERVO_MIN_ANGLE;
+ 273              		.loc 1 174 17 is_stmt 1 view .LVU89
+ 274 004a E2E7     		b	.L13
+ 275              	.LVL19:
+ 276              	.L17:
+ 277              	.LCFI2:
+ 278              		.cfi_def_cfa_offset 0
+ 279              		.cfi_restore 4
+ 280              		.cfi_restore 14
+ 174:Core/Src/controller_acl.c ****                     ctrl->servo->target_angle = SERVO_MIN_ANGLE;
+ 281              		.loc 1 174 17 is_stmt 0 view .LVU90
+ 282 004c 7047     		bx	lr
+ 283              	.LBE2:
+ 284              		.cfi_endproc
+ 285              	.LFE139:
+ 287              		.section	.rodata.Controller_HandleButton.str1.4,"aMS",%progbits,1
+ 288              		.align	2
+ 289              	.LC0:
+ 290 0000 42757474 		.ascii	"Button Short Press - Servo Center\015\000"
+ 290      6F6E2053 
+ 290      686F7274 
+ 290      20507265 
+ 290      7373202D 
+ 291 0023 00       		.align	2
+ 292              	.LC1:
+ 293 0024 42757474 		.ascii	"Button Long Press - Enter AUTO_SCAN Mode\015\000"
+ 293      6F6E204C 
+ 293      6F6E6720 
+ 293      50726573 
+ 293      73202D20 
+ 294 004e 0000     		.align	2
+ 295              	.LC2:
+ 296 0050 42757474 		.ascii	"Button Long Press - Enter MANUAL Mode\015\000"
+ 296      6F6E204C 
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccoMcnp8.s 			page 10
+
+
+ 296      6F6E6720 
+ 296      50726573 
+ 296      73202D20 
+ 297              		.section	.text.Controller_HandleButton,"ax",%progbits
+ 298              		.align	1
+ 299              		.global	Controller_HandleButton
+ 300              		.syntax unified
+ 301              		.thumb
+ 302              		.thumb_func
+ 304              	Controller_HandleButton:
+ 305              	.LVL20:
+ 306              	.LFB140:
+ 181:Core/Src/controller_acl.c **** 
+ 182:Core/Src/controller_acl.c **** /**
+ 183:Core/Src/controller_acl.c ****  * @brief Handle button input
+ 184:Core/Src/controller_acl.c ****  */
+ 185:Core/Src/controller_acl.c **** void Controller_HandleButton(Controller_t *ctrl)
+ 186:Core/Src/controller_acl.c **** {
+ 307              		.loc 1 186 1 is_stmt 1 view -0
+ 308              		.cfi_startproc
+ 309              		@ args = 0, pretend = 0, frame = 0
+ 310              		@ frame_needed = 0, uses_anonymous_args = 0
+ 187:Core/Src/controller_acl.c ****     if (!ctrl || !ctrl->encoder) {
+ 311              		.loc 1 187 5 view .LVU92
+ 312              		.loc 1 187 8 is_stmt 0 view .LVU93
+ 313 0000 0028     		cmp	r0, #0
+ 314 0002 52D0     		beq	.L29
+ 186:Core/Src/controller_acl.c ****     if (!ctrl || !ctrl->encoder) {
+ 315              		.loc 1 186 1 view .LVU94
+ 316 0004 10B5     		push	{r4, lr}
+ 317              	.LCFI3:
+ 318              		.cfi_def_cfa_offset 8
+ 319              		.cfi_offset 4, -8
+ 320              		.cfi_offset 14, -4
+ 321 0006 0446     		mov	r4, r0
+ 322              		.loc 1 187 23 discriminator 1 view .LVU95
+ 323 0008 4068     		ldr	r0, [r0, #4]
+ 324              	.LVL21:
+ 325              		.loc 1 187 15 discriminator 1 view .LVU96
+ 326 000a 48B1     		cbz	r0, .L21
+ 188:Core/Src/controller_acl.c ****         return;
+ 189:Core/Src/controller_acl.c ****     }
+ 190:Core/Src/controller_acl.c **** 
+ 191:Core/Src/controller_acl.c ****     /* Check for button state change */
+ 192:Core/Src/controller_acl.c ****     if (Encoder_ButtonChanged(ctrl->encoder)) {
+ 327              		.loc 1 192 5 is_stmt 1 view .LVU97
+ 328              		.loc 1 192 9 is_stmt 0 view .LVU98
+ 329 000c FFF7FEFF 		bl	Encoder_ButtonChanged
+ 330              	.LVL22:
+ 331              		.loc 1 192 8 discriminator 1 view .LVU99
+ 332 0010 38B9     		cbnz	r0, .L32
+ 333              	.L23:
+ 193:Core/Src/controller_acl.c ****         if (Encoder_IsButtonPressed(ctrl->encoder)) {
+ 194:Core/Src/controller_acl.c ****             /* Button pressed */
+ 195:Core/Src/controller_acl.c ****             ctrl->button_press_start_time = System_GetTick();
+ 196:Core/Src/controller_acl.c ****             ctrl->button_pressed_flag = 0;
+ 197:Core/Src/controller_acl.c ****             ctrl->last_led_toggle_time = System_GetTick();
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccoMcnp8.s 			page 11
+
+
+ 198:Core/Src/controller_acl.c ****         } else {
+ 199:Core/Src/controller_acl.c ****             /* Button released */
+ 200:Core/Src/controller_acl.c ****             uint32_t press_duration = System_GetTick() - ctrl->button_press_start_time;
+ 201:Core/Src/controller_acl.c **** 
+ 202:Core/Src/controller_acl.c ****             if (press_duration < LONG_PRESS_MS) {
+ 203:Core/Src/controller_acl.c ****                 /* Short press - center servo */
+ 204:Core/Src/controller_acl.c ****                 ctrl->servo->target_angle = SERVO_NEUTRAL_ANGLE;
+ 205:Core/Src/controller_acl.c ****                 ctrl->last_led_toggle_time = System_GetTick();
+ 206:Core/Src/controller_acl.c ****                 printf("Button Short Press - Servo Center\r\n");
+ 207:Core/Src/controller_acl.c ****             } else {
+ 208:Core/Src/controller_acl.c ****                 /* Long press - toggle mode */
+ 209:Core/Src/controller_acl.c ****                 if (ctrl->current_mode == MODE_MANUAL) {
+ 210:Core/Src/controller_acl.c ****                     ctrl->current_mode = MODE_AUTO_SCAN;
+ 211:Core/Src/controller_acl.c ****                     ctrl->servo->current_angle = SERVO_MIN_ANGLE;
+ 212:Core/Src/controller_acl.c ****                     ctrl->servo->target_angle = SERVO_MIN_ANGLE;
+ 213:Core/Src/controller_acl.c ****                     ctrl->scan_direction = 1;
+ 214:Core/Src/controller_acl.c ****                     printf("Button Long Press - Enter AUTO_SCAN Mode\r\n");
+ 215:Core/Src/controller_acl.c ****                 } else {
+ 216:Core/Src/controller_acl.c ****                     ctrl->current_mode = MODE_MANUAL;
+ 217:Core/Src/controller_acl.c ****                     ctrl->servo->target_angle = ctrl->servo->current_angle;
+ 218:Core/Src/controller_acl.c ****                     printf("Button Long Press - Enter MANUAL Mode\r\n");
+ 219:Core/Src/controller_acl.c ****                 }
+ 220:Core/Src/controller_acl.c ****             }
+ 221:Core/Src/controller_acl.c ****             ctrl->button_pressed_flag = 0;
+ 222:Core/Src/controller_acl.c ****         }
+ 223:Core/Src/controller_acl.c ****     }
+ 224:Core/Src/controller_acl.c **** 
+ 225:Core/Src/controller_acl.c ****     /* Check for long press while holding */
+ 226:Core/Src/controller_acl.c ****     if (Encoder_IsButtonPressed(ctrl->encoder) && !ctrl->button_pressed_flag) {
+ 334              		.loc 1 226 5 is_stmt 1 view .LVU100
+ 335              		.loc 1 226 9 is_stmt 0 view .LVU101
+ 336 0012 6068     		ldr	r0, [r4, #4]
+ 337 0014 FFF7FEFF 		bl	Encoder_IsButtonPressed
+ 338              	.LVL23:
+ 339              		.loc 1 226 8 discriminator 1 view .LVU102
+ 340 0018 10B1     		cbz	r0, .L21
+ 341              		.loc 1 226 56 discriminator 2 view .LVU103
+ 342 001a A37B     		ldrb	r3, [r4, #14]	@ zero_extendqisi2
+ 343              		.loc 1 226 48 discriminator 2 view .LVU104
+ 344 001c 002B     		cmp	r3, #0
+ 345 001e 37D0     		beq	.L33
+ 346              	.L21:
+ 227:Core/Src/controller_acl.c ****         if (System_GetTick() - ctrl->button_press_start_time >= LONG_PRESS_MS) {
+ 228:Core/Src/controller_acl.c ****             ctrl->button_pressed_flag = 1;
+ 229:Core/Src/controller_acl.c ****             ctrl->last_led_toggle_time = System_GetTick();
+ 230:Core/Src/controller_acl.c ****         }
+ 231:Core/Src/controller_acl.c ****     }
+ 232:Core/Src/controller_acl.c **** }
+ 347              		.loc 1 232 1 view .LVU105
+ 348 0020 10BD     		pop	{r4, pc}
+ 349              	.LVL24:
+ 350              	.L32:
+ 193:Core/Src/controller_acl.c ****         if (Encoder_IsButtonPressed(ctrl->encoder)) {
+ 351              		.loc 1 193 9 is_stmt 1 view .LVU106
+ 193:Core/Src/controller_acl.c ****         if (Encoder_IsButtonPressed(ctrl->encoder)) {
+ 352              		.loc 1 193 13 is_stmt 0 view .LVU107
+ 353 0022 6068     		ldr	r0, [r4, #4]
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccoMcnp8.s 			page 12
+
+
+ 354 0024 FFF7FEFF 		bl	Encoder_IsButtonPressed
+ 355              	.LVL25:
+ 193:Core/Src/controller_acl.c ****         if (Encoder_IsButtonPressed(ctrl->encoder)) {
+ 356              		.loc 1 193 12 discriminator 1 view .LVU108
+ 357 0028 40B1     		cbz	r0, .L24
+ 195:Core/Src/controller_acl.c ****             ctrl->button_pressed_flag = 0;
+ 358              		.loc 1 195 13 is_stmt 1 view .LVU109
+ 195:Core/Src/controller_acl.c ****             ctrl->button_pressed_flag = 0;
+ 359              		.loc 1 195 45 is_stmt 0 view .LVU110
+ 360 002a FFF7FEFF 		bl	System_GetTick
+ 361              	.LVL26:
+ 195:Core/Src/controller_acl.c ****             ctrl->button_pressed_flag = 0;
+ 362              		.loc 1 195 43 discriminator 1 view .LVU111
+ 363 002e 2061     		str	r0, [r4, #16]
+ 196:Core/Src/controller_acl.c ****             ctrl->last_led_toggle_time = System_GetTick();
+ 364              		.loc 1 196 13 is_stmt 1 view .LVU112
+ 196:Core/Src/controller_acl.c ****             ctrl->last_led_toggle_time = System_GetTick();
+ 365              		.loc 1 196 39 is_stmt 0 view .LVU113
+ 366 0030 0023     		movs	r3, #0
+ 367 0032 A373     		strb	r3, [r4, #14]
+ 197:Core/Src/controller_acl.c ****         } else {
+ 368              		.loc 1 197 13 is_stmt 1 view .LVU114
+ 197:Core/Src/controller_acl.c ****         } else {
+ 369              		.loc 1 197 42 is_stmt 0 view .LVU115
+ 370 0034 FFF7FEFF 		bl	System_GetTick
+ 371              	.LVL27:
+ 197:Core/Src/controller_acl.c ****         } else {
+ 372              		.loc 1 197 40 discriminator 1 view .LVU116
+ 373 0038 6061     		str	r0, [r4, #20]
+ 374 003a EAE7     		b	.L23
+ 375              	.L24:
+ 376              	.LBB3:
+ 200:Core/Src/controller_acl.c **** 
+ 377              		.loc 1 200 13 is_stmt 1 view .LVU117
+ 200:Core/Src/controller_acl.c **** 
+ 378              		.loc 1 200 39 is_stmt 0 view .LVU118
+ 379 003c FFF7FEFF 		bl	System_GetTick
+ 380              	.LVL28:
+ 200:Core/Src/controller_acl.c **** 
+ 381              		.loc 1 200 62 discriminator 1 view .LVU119
+ 382 0040 2369     		ldr	r3, [r4, #16]
+ 200:Core/Src/controller_acl.c **** 
+ 383              		.loc 1 200 22 discriminator 1 view .LVU120
+ 384 0042 C01A     		subs	r0, r0, r3
+ 385              	.LVL29:
+ 202:Core/Src/controller_acl.c ****                 /* Short press - center servo */
+ 386              		.loc 1 202 13 is_stmt 1 view .LVU121
+ 202:Core/Src/controller_acl.c ****                 /* Short press - center servo */
+ 387              		.loc 1 202 16 is_stmt 0 view .LVU122
+ 388 0044 B0F5FA6F 		cmp	r0, #2000
+ 389 0048 0FD3     		bcc	.L34
+ 209:Core/Src/controller_acl.c ****                     ctrl->current_mode = MODE_AUTO_SCAN;
+ 390              		.loc 1 209 17 is_stmt 1 view .LVU123
+ 209:Core/Src/controller_acl.c ****                     ctrl->current_mode = MODE_AUTO_SCAN;
+ 391              		.loc 1 209 25 is_stmt 0 view .LVU124
+ 392 004a 237B     		ldrb	r3, [r4, #12]	@ zero_extendqisi2
+ 209:Core/Src/controller_acl.c ****                     ctrl->current_mode = MODE_AUTO_SCAN;
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccoMcnp8.s 			page 13
+
+
+ 393              		.loc 1 209 20 view .LVU125
+ 394 004c BBB9     		cbnz	r3, .L27
+ 210:Core/Src/controller_acl.c ****                     ctrl->servo->current_angle = SERVO_MIN_ANGLE;
+ 395              		.loc 1 210 21 is_stmt 1 view .LVU126
+ 210:Core/Src/controller_acl.c ****                     ctrl->servo->current_angle = SERVO_MIN_ANGLE;
+ 396              		.loc 1 210 40 is_stmt 0 view .LVU127
+ 397 004e 0123     		movs	r3, #1
+ 398 0050 2373     		strb	r3, [r4, #12]
+ 211:Core/Src/controller_acl.c ****                     ctrl->servo->target_angle = SERVO_MIN_ANGLE;
+ 399              		.loc 1 211 21 is_stmt 1 view .LVU128
+ 211:Core/Src/controller_acl.c ****                     ctrl->servo->target_angle = SERVO_MIN_ANGLE;
+ 400              		.loc 1 211 25 is_stmt 0 view .LVU129
+ 401 0052 2168     		ldr	r1, [r4]
+ 211:Core/Src/controller_acl.c ****                     ctrl->servo->target_angle = SERVO_MIN_ANGLE;
+ 402              		.loc 1 211 48 view .LVU130
+ 403 0054 0022     		movs	r2, #0
+ 404 0056 8A81     		strh	r2, [r1, #12]	@ movhi
+ 212:Core/Src/controller_acl.c ****                     ctrl->scan_direction = 1;
+ 405              		.loc 1 212 21 is_stmt 1 view .LVU131
+ 212:Core/Src/controller_acl.c ****                     ctrl->scan_direction = 1;
+ 406              		.loc 1 212 25 is_stmt 0 view .LVU132
+ 407 0058 2168     		ldr	r1, [r4]
+ 212:Core/Src/controller_acl.c ****                     ctrl->scan_direction = 1;
+ 408              		.loc 1 212 47 view .LVU133
+ 409 005a CA81     		strh	r2, [r1, #14]	@ movhi
+ 213:Core/Src/controller_acl.c ****                     printf("Button Long Press - Enter AUTO_SCAN Mode\r\n");
+ 410              		.loc 1 213 21 is_stmt 1 view .LVU134
+ 213:Core/Src/controller_acl.c ****                     printf("Button Long Press - Enter AUTO_SCAN Mode\r\n");
+ 411              		.loc 1 213 42 is_stmt 0 view .LVU135
+ 412 005c 6373     		strb	r3, [r4, #13]
+ 214:Core/Src/controller_acl.c ****                 } else {
+ 413              		.loc 1 214 21 is_stmt 1 view .LVU136
+ 414 005e 1348     		ldr	r0, .L35
+ 415              	.LVL30:
+ 214:Core/Src/controller_acl.c ****                 } else {
+ 416              		.loc 1 214 21 is_stmt 0 view .LVU137
+ 417 0060 FFF7FEFF 		bl	puts
+ 418              	.LVL31:
+ 419              	.L26:
+ 221:Core/Src/controller_acl.c ****         }
+ 420              		.loc 1 221 13 is_stmt 1 view .LVU138
+ 221:Core/Src/controller_acl.c ****         }
+ 421              		.loc 1 221 39 is_stmt 0 view .LVU139
+ 422 0064 0023     		movs	r3, #0
+ 423 0066 A373     		strb	r3, [r4, #14]
+ 424 0068 D3E7     		b	.L23
+ 425              	.LVL32:
+ 426              	.L34:
+ 204:Core/Src/controller_acl.c ****                 ctrl->last_led_toggle_time = System_GetTick();
+ 427              		.loc 1 204 17 is_stmt 1 view .LVU140
+ 204:Core/Src/controller_acl.c ****                 ctrl->last_led_toggle_time = System_GetTick();
+ 428              		.loc 1 204 21 is_stmt 0 view .LVU141
+ 429 006a 2368     		ldr	r3, [r4]
+ 204:Core/Src/controller_acl.c ****                 ctrl->last_led_toggle_time = System_GetTick();
+ 430              		.loc 1 204 43 view .LVU142
+ 431 006c 5A22     		movs	r2, #90
+ 432 006e DA81     		strh	r2, [r3, #14]	@ movhi
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccoMcnp8.s 			page 14
+
+
+ 205:Core/Src/controller_acl.c ****                 printf("Button Short Press - Servo Center\r\n");
+ 433              		.loc 1 205 17 is_stmt 1 view .LVU143
+ 205:Core/Src/controller_acl.c ****                 printf("Button Short Press - Servo Center\r\n");
+ 434              		.loc 1 205 46 is_stmt 0 view .LVU144
+ 435 0070 FFF7FEFF 		bl	System_GetTick
+ 436              	.LVL33:
+ 205:Core/Src/controller_acl.c ****                 printf("Button Short Press - Servo Center\r\n");
+ 437              		.loc 1 205 44 discriminator 1 view .LVU145
+ 438 0074 6061     		str	r0, [r4, #20]
+ 206:Core/Src/controller_acl.c ****             } else {
+ 439              		.loc 1 206 17 is_stmt 1 view .LVU146
+ 440 0076 0E48     		ldr	r0, .L35+4
+ 441 0078 FFF7FEFF 		bl	puts
+ 442              	.LVL34:
+ 443 007c F2E7     		b	.L26
+ 444              	.LVL35:
+ 445              	.L27:
+ 216:Core/Src/controller_acl.c ****                     ctrl->servo->target_angle = ctrl->servo->current_angle;
+ 446              		.loc 1 216 21 view .LVU147
+ 216:Core/Src/controller_acl.c ****                     ctrl->servo->target_angle = ctrl->servo->current_angle;
+ 447              		.loc 1 216 40 is_stmt 0 view .LVU148
+ 448 007e 0023     		movs	r3, #0
+ 449 0080 2373     		strb	r3, [r4, #12]
+ 217:Core/Src/controller_acl.c ****                     printf("Button Long Press - Enter MANUAL Mode\r\n");
+ 450              		.loc 1 217 21 is_stmt 1 view .LVU149
+ 217:Core/Src/controller_acl.c ****                     printf("Button Long Press - Enter MANUAL Mode\r\n");
+ 451              		.loc 1 217 53 is_stmt 0 view .LVU150
+ 452 0082 2368     		ldr	r3, [r4]
+ 217:Core/Src/controller_acl.c ****                     printf("Button Long Press - Enter MANUAL Mode\r\n");
+ 453              		.loc 1 217 60 view .LVU151
+ 454 0084 9A89     		ldrh	r2, [r3, #12]
+ 217:Core/Src/controller_acl.c ****                     printf("Button Long Press - Enter MANUAL Mode\r\n");
+ 455              		.loc 1 217 47 view .LVU152
+ 456 0086 DA81     		strh	r2, [r3, #14]	@ movhi
+ 218:Core/Src/controller_acl.c ****                 }
+ 457              		.loc 1 218 21 is_stmt 1 view .LVU153
+ 458 0088 0A48     		ldr	r0, .L35+8
+ 459              	.LVL36:
+ 218:Core/Src/controller_acl.c ****                 }
+ 460              		.loc 1 218 21 is_stmt 0 view .LVU154
+ 461 008a FFF7FEFF 		bl	puts
+ 462              	.LVL37:
+ 463 008e E9E7     		b	.L26
+ 464              	.LVL38:
+ 465              	.L33:
+ 218:Core/Src/controller_acl.c ****                 }
+ 466              		.loc 1 218 21 view .LVU155
+ 467              	.LBE3:
+ 227:Core/Src/controller_acl.c ****             ctrl->button_pressed_flag = 1;
+ 468              		.loc 1 227 9 is_stmt 1 view .LVU156
+ 227:Core/Src/controller_acl.c ****             ctrl->button_pressed_flag = 1;
+ 469              		.loc 1 227 13 is_stmt 0 view .LVU157
+ 470 0090 FFF7FEFF 		bl	System_GetTick
+ 471              	.LVL39:
+ 227:Core/Src/controller_acl.c ****             ctrl->button_pressed_flag = 1;
+ 472              		.loc 1 227 36 discriminator 1 view .LVU158
+ 473 0094 2369     		ldr	r3, [r4, #16]
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccoMcnp8.s 			page 15
+
+
+ 227:Core/Src/controller_acl.c ****             ctrl->button_pressed_flag = 1;
+ 474              		.loc 1 227 30 discriminator 1 view .LVU159
+ 475 0096 C01A     		subs	r0, r0, r3
+ 227:Core/Src/controller_acl.c ****             ctrl->button_pressed_flag = 1;
+ 476              		.loc 1 227 12 discriminator 1 view .LVU160
+ 477 0098 B0F5FA6F 		cmp	r0, #2000
+ 478 009c C0D3     		bcc	.L21
+ 228:Core/Src/controller_acl.c ****             ctrl->last_led_toggle_time = System_GetTick();
+ 479              		.loc 1 228 13 is_stmt 1 view .LVU161
+ 228:Core/Src/controller_acl.c ****             ctrl->last_led_toggle_time = System_GetTick();
+ 480              		.loc 1 228 39 is_stmt 0 view .LVU162
+ 481 009e 0123     		movs	r3, #1
+ 482 00a0 A373     		strb	r3, [r4, #14]
+ 229:Core/Src/controller_acl.c ****         }
+ 483              		.loc 1 229 13 is_stmt 1 view .LVU163
+ 229:Core/Src/controller_acl.c ****         }
+ 484              		.loc 1 229 42 is_stmt 0 view .LVU164
+ 485 00a2 FFF7FEFF 		bl	System_GetTick
+ 486              	.LVL40:
+ 229:Core/Src/controller_acl.c ****         }
+ 487              		.loc 1 229 40 discriminator 1 view .LVU165
+ 488 00a6 6061     		str	r0, [r4, #20]
+ 489 00a8 BAE7     		b	.L21
+ 490              	.LVL41:
+ 491              	.L29:
+ 492              	.LCFI4:
+ 493              		.cfi_def_cfa_offset 0
+ 494              		.cfi_restore 4
+ 495              		.cfi_restore 14
+ 229:Core/Src/controller_acl.c ****         }
+ 496              		.loc 1 229 40 discriminator 1 view .LVU166
+ 497 00aa 7047     		bx	lr
+ 498              	.L36:
+ 499              		.align	2
+ 500              	.L35:
+ 501 00ac 24000000 		.word	.LC1
+ 502 00b0 00000000 		.word	.LC0
+ 503 00b4 50000000 		.word	.LC2
+ 504              		.cfi_endproc
+ 505              	.LFE140:
+ 507              		.section	.text.Controller_UpdateServo,"ax",%progbits
+ 508              		.align	1
+ 509              		.global	Controller_UpdateServo
+ 510              		.syntax unified
+ 511              		.thumb
+ 512              		.thumb_func
+ 514              	Controller_UpdateServo:
+ 515              	.LVL42:
+ 516              	.LFB141:
+ 233:Core/Src/controller_acl.c **** 
+ 234:Core/Src/controller_acl.c **** /**
+ 235:Core/Src/controller_acl.c ****  * @brief Update servo control
+ 236:Core/Src/controller_acl.c ****  */
+ 237:Core/Src/controller_acl.c **** void Controller_UpdateServo(Controller_t *ctrl)
+ 238:Core/Src/controller_acl.c **** {
+ 517              		.loc 1 238 1 is_stmt 1 view -0
+ 518              		.cfi_startproc
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccoMcnp8.s 			page 16
+
+
+ 519              		@ args = 0, pretend = 0, frame = 0
+ 520              		@ frame_needed = 0, uses_anonymous_args = 0
+ 239:Core/Src/controller_acl.c ****     if (!ctrl || !ctrl->servo) {
+ 521              		.loc 1 239 5 view .LVU168
+ 522              		.loc 1 239 8 is_stmt 0 view .LVU169
+ 523 0000 68B1     		cbz	r0, .L41
+ 524 0002 0146     		mov	r1, r0
+ 525              		.loc 1 239 23 discriminator 1 view .LVU170
+ 526 0004 0068     		ldr	r0, [r0]
+ 527              	.LVL43:
+ 528              		.loc 1 239 15 discriminator 1 view .LVU171
+ 529 0006 50B1     		cbz	r0, .L41
+ 238:Core/Src/controller_acl.c ****     if (!ctrl || !ctrl->servo) {
+ 530              		.loc 1 238 1 view .LVU172
+ 531 0008 08B5     		push	{r3, lr}
+ 532              	.LCFI5:
+ 533              		.cfi_def_cfa_offset 8
+ 534              		.cfi_offset 3, -8
+ 535              		.cfi_offset 14, -4
+ 240:Core/Src/controller_acl.c ****         return;
+ 241:Core/Src/controller_acl.c ****     }
+ 242:Core/Src/controller_acl.c **** 
+ 243:Core/Src/controller_acl.c ****     if (ctrl->current_mode == MODE_AUTO_SCAN) {
+ 536              		.loc 1 243 5 is_stmt 1 view .LVU173
+ 537              		.loc 1 243 13 is_stmt 0 view .LVU174
+ 538 000a 0B7B     		ldrb	r3, [r1, #12]	@ zero_extendqisi2
+ 539              		.loc 1 243 8 view .LVU175
+ 540 000c 012B     		cmp	r3, #1
+ 541 000e 02D0     		beq	.L44
+ 244:Core/Src/controller_acl.c ****         /* Auto scan mode */
+ 245:Core/Src/controller_acl.c ****         Servo_AutoScan(ctrl->servo, &ctrl->scan_direction);
+ 246:Core/Src/controller_acl.c ****     } else {
+ 247:Core/Src/controller_acl.c ****         /* Manual mode - smooth movement */
+ 248:Core/Src/controller_acl.c ****         Servo_Update(ctrl->servo);
+ 542              		.loc 1 248 9 is_stmt 1 view .LVU176
+ 543 0010 FFF7FEFF 		bl	Servo_Update
+ 544              	.LVL44:
+ 545              	.L37:
+ 249:Core/Src/controller_acl.c ****     }
+ 250:Core/Src/controller_acl.c **** }
+ 546              		.loc 1 250 1 is_stmt 0 view .LVU177
+ 547 0014 08BD     		pop	{r3, pc}
+ 548              	.LVL45:
+ 549              	.L44:
+ 245:Core/Src/controller_acl.c ****     } else {
+ 550              		.loc 1 245 9 is_stmt 1 view .LVU178
+ 551 0016 0D31     		adds	r1, r1, #13
+ 552              	.LVL46:
+ 245:Core/Src/controller_acl.c ****     } else {
+ 553              		.loc 1 245 9 is_stmt 0 view .LVU179
+ 554 0018 FFF7FEFF 		bl	Servo_AutoScan
+ 555              	.LVL47:
+ 245:Core/Src/controller_acl.c ****     } else {
+ 556              		.loc 1 245 9 view .LVU180
+ 557 001c FAE7     		b	.L37
+ 558              	.L41:
+ 559              	.LCFI6:
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccoMcnp8.s 			page 17
+
+
+ 560              		.cfi_def_cfa_offset 0
+ 561              		.cfi_restore 3
+ 562              		.cfi_restore 14
+ 245:Core/Src/controller_acl.c ****     } else {
+ 563              		.loc 1 245 9 view .LVU181
+ 564 001e 7047     		bx	lr
+ 565              		.cfi_endproc
+ 566              	.LFE141:
+ 568              		.section	.text.Controller_UpdateLED,"ax",%progbits
+ 569              		.align	1
+ 570              		.global	Controller_UpdateLED
+ 571              		.syntax unified
+ 572              		.thumb
+ 573              		.thumb_func
+ 575              	Controller_UpdateLED:
+ 576              	.LVL48:
+ 577              	.LFB142:
+ 251:Core/Src/controller_acl.c **** 
+ 252:Core/Src/controller_acl.c **** /**
+ 253:Core/Src/controller_acl.c ****  * @brief Update LED status
+ 254:Core/Src/controller_acl.c ****  */
+ 255:Core/Src/controller_acl.c **** void Controller_UpdateLED(Controller_t *ctrl)
+ 256:Core/Src/controller_acl.c **** {
+ 578              		.loc 1 256 1 is_stmt 1 view -0
+ 579              		.cfi_startproc
+ 580              		@ args = 0, pretend = 0, frame = 0
+ 581              		@ frame_needed = 0, uses_anonymous_args = 0
+ 257:Core/Src/controller_acl.c ****     if (!ctrl || !ctrl->servo || !ctrl->led_handle) {
+ 582              		.loc 1 257 5 view .LVU183
+ 583              		.loc 1 257 8 is_stmt 0 view .LVU184
+ 584 0000 0028     		cmp	r0, #0
+ 585 0002 3BD0     		beq	.L54
+ 256:Core/Src/controller_acl.c ****     if (!ctrl || !ctrl->servo || !ctrl->led_handle) {
+ 586              		.loc 1 256 1 view .LVU185
+ 587 0004 70B5     		push	{r4, r5, r6, lr}
+ 588              	.LCFI7:
+ 589              		.cfi_def_cfa_offset 16
+ 590              		.cfi_offset 4, -16
+ 591              		.cfi_offset 5, -12
+ 592              		.cfi_offset 6, -8
+ 593              		.cfi_offset 14, -4
+ 594 0006 0446     		mov	r4, r0
+ 595              		.loc 1 257 23 discriminator 1 view .LVU186
+ 596 0008 0368     		ldr	r3, [r0]
+ 597              		.loc 1 257 15 discriminator 1 view .LVU187
+ 598 000a 53B1     		cbz	r3, .L45
+ 599              		.loc 1 257 39 discriminator 2 view .LVU188
+ 600 000c 8368     		ldr	r3, [r0, #8]
+ 601              		.loc 1 257 31 discriminator 2 view .LVU189
+ 602 000e 43B1     		cbz	r3, .L45
+ 258:Core/Src/controller_acl.c ****         return;
+ 259:Core/Src/controller_acl.c ****     }
+ 260:Core/Src/controller_acl.c **** 
+ 261:Core/Src/controller_acl.c ****     uint32_t current_time = System_GetTick();
+ 603              		.loc 1 261 5 is_stmt 1 view .LVU190
+ 604              		.loc 1 261 29 is_stmt 0 view .LVU191
+ 605 0010 FFF7FEFF 		bl	System_GetTick
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccoMcnp8.s 			page 18
+
+
+ 606              	.LVL49:
+ 607              		.loc 1 261 29 view .LVU192
+ 608 0014 0546     		mov	r5, r0
+ 609              	.LVL50:
+ 262:Core/Src/controller_acl.c **** 
+ 263:Core/Src/controller_acl.c ****     if (ctrl->button_pressed_flag) {
+ 610              		.loc 1 263 5 is_stmt 1 view .LVU193
+ 611              		.loc 1 263 13 is_stmt 0 view .LVU194
+ 612 0016 A37B     		ldrb	r3, [r4, #14]	@ zero_extendqisi2
+ 613              		.loc 1 263 8 view .LVU195
+ 614 0018 4BB1     		cbz	r3, .L47
+ 264:Core/Src/controller_acl.c ****         /* Fast blink during long press */
+ 265:Core/Src/controller_acl.c ****         if (current_time - ctrl->last_led_toggle_time >= FAST_BLINK_MS) {
+ 615              		.loc 1 265 9 is_stmt 1 view .LVU196
+ 616              		.loc 1 265 32 is_stmt 0 view .LVU197
+ 617 001a 6369     		ldr	r3, [r4, #20]
+ 618              		.loc 1 265 26 view .LVU198
+ 619 001c C31A     		subs	r3, r0, r3
+ 620              		.loc 1 265 12 view .LVU199
+ 621 001e 632B     		cmp	r3, #99
+ 622 0020 00D8     		bhi	.L57
+ 623              	.LVL51:
+ 624              	.L45:
+ 266:Core/Src/controller_acl.c ****             HAL_LED_Toggle(ctrl->led_handle);
+ 267:Core/Src/controller_acl.c ****             ctrl->last_led_toggle_time = current_time;
+ 268:Core/Src/controller_acl.c ****         }
+ 269:Core/Src/controller_acl.c ****     } else if (Servo_IsMoving(ctrl->servo) || ctrl->current_mode == MODE_AUTO_SCAN) {
+ 270:Core/Src/controller_acl.c ****         /* Normal blink during movement or auto scan */
+ 271:Core/Src/controller_acl.c ****         uint32_t period = BLINK_ON_MS + BLINK_OFF_MS;
+ 272:Core/Src/controller_acl.c ****         uint32_t elapsed = current_time - ctrl->last_led_toggle_time;
+ 273:Core/Src/controller_acl.c **** 
+ 274:Core/Src/controller_acl.c ****         if (elapsed >= BLINK_ON_MS) {
+ 275:Core/Src/controller_acl.c ****             HAL_LED_Off(ctrl->led_handle);
+ 276:Core/Src/controller_acl.c ****         } else {
+ 277:Core/Src/controller_acl.c ****             HAL_LED_On(ctrl->led_handle);
+ 278:Core/Src/controller_acl.c ****         }
+ 279:Core/Src/controller_acl.c **** 
+ 280:Core/Src/controller_acl.c ****         if (elapsed >= period) {
+ 281:Core/Src/controller_acl.c ****             ctrl->last_led_toggle_time = current_time;
+ 282:Core/Src/controller_acl.c ****         }
+ 283:Core/Src/controller_acl.c **** 
+ 284:Core/Src/controller_acl.c ****         if (Servo_IsMoving(ctrl->servo)) {
+ 285:Core/Src/controller_acl.c ****             ctrl->last_move_time = current_time;
+ 286:Core/Src/controller_acl.c ****         }
+ 287:Core/Src/controller_acl.c ****     } else {
+ 288:Core/Src/controller_acl.c ****         /* Turn off LED after move completion */
+ 289:Core/Src/controller_acl.c ****         uint32_t time_since_last_move = current_time - ctrl->last_move_time;
+ 290:Core/Src/controller_acl.c ****         if (time_since_last_move > LED_TIMEOUT_MS) {
+ 291:Core/Src/controller_acl.c ****             HAL_LED_Off(ctrl->led_handle);
+ 292:Core/Src/controller_acl.c ****         }
+ 293:Core/Src/controller_acl.c ****     }
+ 294:Core/Src/controller_acl.c **** }
+ 625              		.loc 1 294 1 view .LVU200
+ 626 0022 70BD     		pop	{r4, r5, r6, pc}
+ 627              	.LVL52:
+ 628              	.L57:
+ 266:Core/Src/controller_acl.c ****             HAL_LED_Toggle(ctrl->led_handle);
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccoMcnp8.s 			page 19
+
+
+ 629              		.loc 1 266 13 is_stmt 1 view .LVU201
+ 630 0024 A068     		ldr	r0, [r4, #8]
+ 631              	.LVL53:
+ 266:Core/Src/controller_acl.c ****             HAL_LED_Toggle(ctrl->led_handle);
+ 632              		.loc 1 266 13 is_stmt 0 view .LVU202
+ 633 0026 FFF7FEFF 		bl	HAL_LED_Toggle
+ 634              	.LVL54:
+ 267:Core/Src/controller_acl.c ****         }
+ 635              		.loc 1 267 13 is_stmt 1 view .LVU203
+ 267:Core/Src/controller_acl.c ****         }
+ 636              		.loc 1 267 40 is_stmt 0 view .LVU204
+ 637 002a 6561     		str	r5, [r4, #20]
+ 638 002c F9E7     		b	.L45
+ 639              	.LVL55:
+ 640              	.L47:
+ 269:Core/Src/controller_acl.c ****         /* Normal blink during movement or auto scan */
+ 641              		.loc 1 269 12 is_stmt 1 view .LVU205
+ 269:Core/Src/controller_acl.c ****         /* Normal blink during movement or auto scan */
+ 642              		.loc 1 269 16 is_stmt 0 view .LVU206
+ 643 002e 2068     		ldr	r0, [r4]
+ 644              	.LVL56:
+ 269:Core/Src/controller_acl.c ****         /* Normal blink during movement or auto scan */
+ 645              		.loc 1 269 16 view .LVU207
+ 646 0030 FFF7FEFF 		bl	Servo_IsMoving
+ 647              	.LVL57:
+ 269:Core/Src/controller_acl.c ****         /* Normal blink during movement or auto scan */
+ 648              		.loc 1 269 15 discriminator 1 view .LVU208
+ 649 0034 58B9     		cbnz	r0, .L48
+ 269:Core/Src/controller_acl.c ****         /* Normal blink during movement or auto scan */
+ 650              		.loc 1 269 51 discriminator 2 view .LVU209
+ 651 0036 237B     		ldrb	r3, [r4, #12]	@ zero_extendqisi2
+ 269:Core/Src/controller_acl.c ****         /* Normal blink during movement or auto scan */
+ 652              		.loc 1 269 44 discriminator 2 view .LVU210
+ 653 0038 012B     		cmp	r3, #1
+ 654 003a 08D0     		beq	.L48
+ 655              	.LBB4:
+ 289:Core/Src/controller_acl.c ****         if (time_since_last_move > LED_TIMEOUT_MS) {
+ 656              		.loc 1 289 9 is_stmt 1 view .LVU211
+ 289:Core/Src/controller_acl.c ****         if (time_since_last_move > LED_TIMEOUT_MS) {
+ 657              		.loc 1 289 60 is_stmt 0 view .LVU212
+ 658 003c E369     		ldr	r3, [r4, #28]
+ 289:Core/Src/controller_acl.c ****         if (time_since_last_move > LED_TIMEOUT_MS) {
+ 659              		.loc 1 289 18 view .LVU213
+ 660 003e EB1A     		subs	r3, r5, r3
+ 661              	.LVL58:
+ 290:Core/Src/controller_acl.c ****             HAL_LED_Off(ctrl->led_handle);
+ 662              		.loc 1 290 9 is_stmt 1 view .LVU214
+ 290:Core/Src/controller_acl.c ****             HAL_LED_Off(ctrl->led_handle);
+ 663              		.loc 1 290 12 is_stmt 0 view .LVU215
+ 664 0040 B3F57A7F 		cmp	r3, #1000
+ 665 0044 EDD9     		bls	.L45
+ 291:Core/Src/controller_acl.c ****         }
+ 666              		.loc 1 291 13 is_stmt 1 view .LVU216
+ 667 0046 A068     		ldr	r0, [r4, #8]
+ 668 0048 FFF7FEFF 		bl	HAL_LED_Off
+ 669              	.LVL59:
+ 291:Core/Src/controller_acl.c ****         }
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccoMcnp8.s 			page 20
+
+
+ 670              		.loc 1 291 13 is_stmt 0 view .LVU217
+ 671 004c E9E7     		b	.L45
+ 672              	.LVL60:
+ 673              	.L48:
+ 291:Core/Src/controller_acl.c ****         }
+ 674              		.loc 1 291 13 view .LVU218
+ 675              	.LBE4:
+ 676              	.LBB5:
+ 271:Core/Src/controller_acl.c ****         uint32_t elapsed = current_time - ctrl->last_led_toggle_time;
+ 677              		.loc 1 271 9 is_stmt 1 view .LVU219
+ 272:Core/Src/controller_acl.c **** 
+ 678              		.loc 1 272 9 view .LVU220
+ 272:Core/Src/controller_acl.c **** 
+ 679              		.loc 1 272 47 is_stmt 0 view .LVU221
+ 680 004e 6369     		ldr	r3, [r4, #20]
+ 272:Core/Src/controller_acl.c **** 
+ 681              		.loc 1 272 18 view .LVU222
+ 682 0050 EB1A     		subs	r3, r5, r3
+ 683 0052 1E46     		mov	r6, r3
+ 684              	.LVL61:
+ 274:Core/Src/controller_acl.c ****             HAL_LED_Off(ctrl->led_handle);
+ 685              		.loc 1 274 9 is_stmt 1 view .LVU223
+ 274:Core/Src/controller_acl.c ****             HAL_LED_Off(ctrl->led_handle);
+ 686              		.loc 1 274 12 is_stmt 0 view .LVU224
+ 687 0054 C72B     		cmp	r3, #199
+ 688 0056 0DD9     		bls	.L50
+ 275:Core/Src/controller_acl.c ****         } else {
+ 689              		.loc 1 275 13 is_stmt 1 view .LVU225
+ 690 0058 A068     		ldr	r0, [r4, #8]
+ 691 005a FFF7FEFF 		bl	HAL_LED_Off
+ 692              	.LVL62:
+ 693              	.L51:
+ 280:Core/Src/controller_acl.c ****             ctrl->last_led_toggle_time = current_time;
+ 694              		.loc 1 280 9 view .LVU226
+ 280:Core/Src/controller_acl.c ****             ctrl->last_led_toggle_time = current_time;
+ 695              		.loc 1 280 12 is_stmt 0 view .LVU227
+ 696 005e B6F57A7F 		cmp	r6, #1000
+ 697 0062 00D3     		bcc	.L52
+ 281:Core/Src/controller_acl.c ****         }
+ 698              		.loc 1 281 13 is_stmt 1 view .LVU228
+ 281:Core/Src/controller_acl.c ****         }
+ 699              		.loc 1 281 40 is_stmt 0 view .LVU229
+ 700 0064 6561     		str	r5, [r4, #20]
+ 701              	.L52:
+ 284:Core/Src/controller_acl.c ****             ctrl->last_move_time = current_time;
+ 702              		.loc 1 284 9 is_stmt 1 view .LVU230
+ 284:Core/Src/controller_acl.c ****             ctrl->last_move_time = current_time;
+ 703              		.loc 1 284 13 is_stmt 0 view .LVU231
+ 704 0066 2068     		ldr	r0, [r4]
+ 705 0068 FFF7FEFF 		bl	Servo_IsMoving
+ 706              	.LVL63:
+ 284:Core/Src/controller_acl.c ****             ctrl->last_move_time = current_time;
+ 707              		.loc 1 284 12 discriminator 1 view .LVU232
+ 708 006c 0028     		cmp	r0, #0
+ 709 006e D8D0     		beq	.L45
+ 285:Core/Src/controller_acl.c ****         }
+ 710              		.loc 1 285 13 is_stmt 1 view .LVU233
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccoMcnp8.s 			page 21
+
+
+ 285:Core/Src/controller_acl.c ****         }
+ 711              		.loc 1 285 34 is_stmt 0 view .LVU234
+ 712 0070 E561     		str	r5, [r4, #28]
+ 713 0072 D6E7     		b	.L45
+ 714              	.LVL64:
+ 715              	.L50:
+ 277:Core/Src/controller_acl.c ****         }
+ 716              		.loc 1 277 13 is_stmt 1 view .LVU235
+ 717 0074 A068     		ldr	r0, [r4, #8]
+ 718 0076 FFF7FEFF 		bl	HAL_LED_On
+ 719              	.LVL65:
+ 277:Core/Src/controller_acl.c ****         }
+ 720              		.loc 1 277 13 is_stmt 0 view .LVU236
+ 721 007a F0E7     		b	.L51
+ 722              	.LVL66:
+ 723              	.L54:
+ 724              	.LCFI8:
+ 725              		.cfi_def_cfa_offset 0
+ 726              		.cfi_restore 4
+ 727              		.cfi_restore 5
+ 728              		.cfi_restore 6
+ 729              		.cfi_restore 14
+ 277:Core/Src/controller_acl.c ****         }
+ 730              		.loc 1 277 13 view .LVU237
+ 731 007c 7047     		bx	lr
+ 732              	.LBE5:
+ 733              		.cfi_endproc
+ 734              	.LFE142:
+ 736              		.section	.rodata.Controller_OutputStatus.str1.4,"aMS",%progbits,1
+ 737              		.align	2
+ 738              	.LC3:
+ 739 0000 4D414E55 		.ascii	"MANUAL\000"
+ 739      414C00
+ 740 0007 00       		.align	2
+ 741              	.LC4:
+ 742 0008 4155544F 		.ascii	"AUTO_SCAN\000"
+ 742      5F534341 
+ 742      4E00
+ 743 0012 0000     		.align	2
+ 744              	.LC5:
+ 745 0014 4D6F6465 		.ascii	"Mode: %s\015\012\000"
+ 745      3A202573 
+ 745      0D0A00
+ 746 001f 00       		.align	2
+ 747              	.LC6:
+ 748 0020 53657276 		.ascii	"Servo Angle: %d degrees\015\012\000"
+ 748      6F20416E 
+ 748      676C653A 
+ 748      20256420 
+ 748      64656772 
+ 749 003a 0000     		.align	2
+ 750              	.LC7:
+ 751 003c 53657276 		.ascii	"Servo Target: %d degrees\015\012\000"
+ 751      6F205461 
+ 751      72676574 
+ 751      3A202564 
+ 751      20646567 
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccoMcnp8.s 			page 22
+
+
+ 752 0057 00       		.align	2
+ 753              	.LC8:
+ 754 0058 456E636F 		.ascii	"Encoder: %d\015\012\000"
+ 754      6465723A 
+ 754      2025640D 
+ 754      0A00
+ 755 0066 0000     		.align	2
+ 756              	.LC9:
+ 757 0068 54696D65 		.ascii	"Time: %lu ms\015\012\000"
+ 757      3A20256C 
+ 757      75206D73 
+ 757      0D0A00
+ 758 0077 00       		.align	2
+ 759              	.LC10:
+ 760 0078 2D2D2D2D 		.ascii	"----------------------------------------\015\000"
+ 760      2D2D2D2D 
+ 760      2D2D2D2D 
+ 760      2D2D2D2D 
+ 760      2D2D2D2D 
+ 761              		.section	.text.Controller_OutputStatus,"ax",%progbits
+ 762              		.align	1
+ 763              		.global	Controller_OutputStatus
+ 764              		.syntax unified
+ 765              		.thumb
+ 766              		.thumb_func
+ 768              	Controller_OutputStatus:
+ 769              	.LVL67:
+ 770              	.LFB143:
+ 295:Core/Src/controller_acl.c **** 
+ 296:Core/Src/controller_acl.c **** /**
+ 297:Core/Src/controller_acl.c ****  * @brief Output system status via UART
+ 298:Core/Src/controller_acl.c ****  */
+ 299:Core/Src/controller_acl.c **** void Controller_OutputStatus(Controller_t *ctrl)
+ 300:Core/Src/controller_acl.c **** {
+ 771              		.loc 1 300 1 is_stmt 1 view -0
+ 772              		.cfi_startproc
+ 773              		@ args = 0, pretend = 0, frame = 0
+ 774              		@ frame_needed = 0, uses_anonymous_args = 0
+ 301:Core/Src/controller_acl.c ****     if (!ctrl) {
+ 775              		.loc 1 301 5 view .LVU239
+ 776              		.loc 1 301 8 is_stmt 0 view .LVU240
+ 777 0000 78B3     		cbz	r0, .L63
+ 300:Core/Src/controller_acl.c ****     if (!ctrl) {
+ 778              		.loc 1 300 1 view .LVU241
+ 779 0002 38B5     		push	{r3, r4, r5, lr}
+ 780              	.LCFI9:
+ 781              		.cfi_def_cfa_offset 16
+ 782              		.cfi_offset 3, -16
+ 783              		.cfi_offset 4, -12
+ 784              		.cfi_offset 5, -8
+ 785              		.cfi_offset 14, -4
+ 786 0004 0446     		mov	r4, r0
+ 302:Core/Src/controller_acl.c ****         return;
+ 303:Core/Src/controller_acl.c ****     }
+ 304:Core/Src/controller_acl.c **** 
+ 305:Core/Src/controller_acl.c ****     uint32_t current_time = System_GetTick();
+ 787              		.loc 1 305 5 is_stmt 1 view .LVU242
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccoMcnp8.s 			page 23
+
+
+ 788              		.loc 1 305 29 is_stmt 0 view .LVU243
+ 789 0006 FFF7FEFF 		bl	System_GetTick
+ 790              	.LVL68:
+ 791              		.loc 1 305 29 view .LVU244
+ 792 000a 0546     		mov	r5, r0
+ 793              	.LVL69:
+ 306:Core/Src/controller_acl.c **** 
+ 307:Core/Src/controller_acl.c ****     if (current_time - ctrl->last_status_time >= STATUS_OUTPUT_MS) {
+ 794              		.loc 1 307 5 is_stmt 1 view .LVU245
+ 795              		.loc 1 307 28 is_stmt 0 view .LVU246
+ 796 000c A369     		ldr	r3, [r4, #24]
+ 797              		.loc 1 307 22 view .LVU247
+ 798 000e C31A     		subs	r3, r0, r3
+ 799              		.loc 1 307 8 view .LVU248
+ 800 0010 B3F5FA6F 		cmp	r3, #2000
+ 801 0014 22D3     		bcc	.L58
+ 308:Core/Src/controller_acl.c ****         printf("Mode: %s\r\n", ctrl->current_mode == MODE_MANUAL ? "MANUAL" : "AUTO_SCAN");
+ 802              		.loc 1 308 9 is_stmt 1 view .LVU249
+ 803              		.loc 1 308 36 is_stmt 0 view .LVU250
+ 804 0016 237B     		ldrb	r3, [r4, #12]	@ zero_extendqisi2
+ 805              		.loc 1 308 9 view .LVU251
+ 806 0018 0BBB     		cbnz	r3, .L61
+ 807              		.loc 1 308 9 discriminator 1 view .LVU252
+ 808 001a 1249     		ldr	r1, .L66
+ 809              	.L60:
+ 810              		.loc 1 308 9 discriminator 4 view .LVU253
+ 811 001c 1248     		ldr	r0, .L66+4
+ 812              	.LVL70:
+ 813              		.loc 1 308 9 discriminator 4 view .LVU254
+ 814 001e FFF7FEFF 		bl	printf
+ 815              	.LVL71:
+ 309:Core/Src/controller_acl.c ****         printf("Servo Angle: %d degrees\r\n", Servo_GetAngle(ctrl->servo));
+ 816              		.loc 1 309 9 is_stmt 1 view .LVU255
+ 817              		.loc 1 309 47 is_stmt 0 view .LVU256
+ 818 0022 2068     		ldr	r0, [r4]
+ 819 0024 FFF7FEFF 		bl	Servo_GetAngle
+ 820              	.LVL72:
+ 821 0028 0146     		mov	r1, r0
+ 822              		.loc 1 309 9 discriminator 1 view .LVU257
+ 823 002a 1048     		ldr	r0, .L66+8
+ 824 002c FFF7FEFF 		bl	printf
+ 825              	.LVL73:
+ 310:Core/Src/controller_acl.c ****         printf("Servo Target: %d degrees\r\n", Servo_GetTargetAngle(ctrl->servo));
+ 826              		.loc 1 310 9 is_stmt 1 view .LVU258
+ 827              		.loc 1 310 48 is_stmt 0 view .LVU259
+ 828 0030 2068     		ldr	r0, [r4]
+ 829 0032 FFF7FEFF 		bl	Servo_GetTargetAngle
+ 830              	.LVL74:
+ 831 0036 0146     		mov	r1, r0
+ 832              		.loc 1 310 9 discriminator 1 view .LVU260
+ 833 0038 0D48     		ldr	r0, .L66+12
+ 834 003a FFF7FEFF 		bl	printf
+ 835              	.LVL75:
+ 311:Core/Src/controller_acl.c ****         printf("Encoder: %d\r\n", Encoder_Read(ctrl->encoder));
+ 836              		.loc 1 311 9 is_stmt 1 view .LVU261
+ 837              		.loc 1 311 35 is_stmt 0 view .LVU262
+ 838 003e 6068     		ldr	r0, [r4, #4]
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccoMcnp8.s 			page 24
+
+
+ 839 0040 FFF7FEFF 		bl	Encoder_Read
+ 840              	.LVL76:
+ 841 0044 0146     		mov	r1, r0
+ 842              		.loc 1 311 9 discriminator 1 view .LVU263
+ 843 0046 0B48     		ldr	r0, .L66+16
+ 844 0048 FFF7FEFF 		bl	printf
+ 845              	.LVL77:
+ 312:Core/Src/controller_acl.c ****         printf("Time: %lu ms\r\n", current_time);
+ 846              		.loc 1 312 9 is_stmt 1 view .LVU264
+ 847 004c 2946     		mov	r1, r5
+ 848 004e 0A48     		ldr	r0, .L66+20
+ 849 0050 FFF7FEFF 		bl	printf
+ 850              	.LVL78:
+ 313:Core/Src/controller_acl.c ****         printf("----------------------------------------\r\n");
+ 851              		.loc 1 313 9 view .LVU265
+ 852 0054 0948     		ldr	r0, .L66+24
+ 853 0056 FFF7FEFF 		bl	puts
+ 854              	.LVL79:
+ 314:Core/Src/controller_acl.c ****         ctrl->last_status_time = current_time;
+ 855              		.loc 1 314 9 view .LVU266
+ 856              		.loc 1 314 32 is_stmt 0 view .LVU267
+ 857 005a A561     		str	r5, [r4, #24]
+ 858              	.L58:
+ 315:Core/Src/controller_acl.c ****     }
+ 316:Core/Src/controller_acl.c **** }
+ 859              		.loc 1 316 1 view .LVU268
+ 860 005c 38BD     		pop	{r3, r4, r5, pc}
+ 861              	.LVL80:
+ 862              	.L61:
+ 308:Core/Src/controller_acl.c ****         printf("Servo Angle: %d degrees\r\n", Servo_GetAngle(ctrl->servo));
+ 863              		.loc 1 308 9 discriminator 2 view .LVU269
+ 864 005e 0849     		ldr	r1, .L66+28
+ 865 0060 DCE7     		b	.L60
+ 866              	.LVL81:
+ 867              	.L63:
+ 868              	.LCFI10:
+ 869              		.cfi_def_cfa_offset 0
+ 870              		.cfi_restore 3
+ 871              		.cfi_restore 4
+ 872              		.cfi_restore 5
+ 873              		.cfi_restore 14
+ 308:Core/Src/controller_acl.c ****         printf("Servo Angle: %d degrees\r\n", Servo_GetAngle(ctrl->servo));
+ 874              		.loc 1 308 9 discriminator 2 view .LVU270
+ 875 0062 7047     		bx	lr
+ 876              	.L67:
+ 877              		.align	2
+ 878              	.L66:
+ 879 0064 00000000 		.word	.LC3
+ 880 0068 14000000 		.word	.LC5
+ 881 006c 20000000 		.word	.LC6
+ 882 0070 3C000000 		.word	.LC7
+ 883 0074 58000000 		.word	.LC8
+ 884 0078 68000000 		.word	.LC9
+ 885 007c 78000000 		.word	.LC10
+ 886 0080 08000000 		.word	.LC4
+ 887              		.cfi_endproc
+ 888              	.LFE143:
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccoMcnp8.s 			page 25
+
+
+ 890              		.section	.text.Controller_Update,"ax",%progbits
+ 891              		.align	1
+ 892              		.global	Controller_Update
+ 893              		.syntax unified
+ 894              		.thumb
+ 895              		.thumb_func
+ 897              	Controller_Update:
+ 898              	.LVL82:
+ 899              	.LFB138:
+ 127:Core/Src/controller_acl.c ****     if (!ctrl) {
+ 900              		.loc 1 127 1 is_stmt 1 view -0
+ 901              		.cfi_startproc
+ 902              		@ args = 0, pretend = 0, frame = 0
+ 903              		@ frame_needed = 0, uses_anonymous_args = 0
+ 128:Core/Src/controller_acl.c ****         return;
+ 904              		.loc 1 128 5 view .LVU272
+ 128:Core/Src/controller_acl.c ****         return;
+ 905              		.loc 1 128 8 is_stmt 0 view .LVU273
+ 906 0000 80B1     		cbz	r0, .L71
+ 127:Core/Src/controller_acl.c ****     if (!ctrl) {
+ 907              		.loc 1 127 1 view .LVU274
+ 908 0002 10B5     		push	{r4, lr}
+ 909              	.LCFI11:
+ 910              		.cfi_def_cfa_offset 8
+ 911              		.cfi_offset 4, -8
+ 912              		.cfi_offset 14, -4
+ 913 0004 0446     		mov	r4, r0
+ 133:Core/Src/controller_acl.c **** 
+ 914              		.loc 1 133 5 is_stmt 1 view .LVU275
+ 915 0006 FFF7FEFF 		bl	Controller_HandleEncoder
+ 916              	.LVL83:
+ 136:Core/Src/controller_acl.c **** 
+ 917              		.loc 1 136 5 view .LVU276
+ 918 000a 2046     		mov	r0, r4
+ 919 000c FFF7FEFF 		bl	Controller_HandleButton
+ 920              	.LVL84:
+ 139:Core/Src/controller_acl.c **** 
+ 921              		.loc 1 139 5 view .LVU277
+ 922 0010 2046     		mov	r0, r4
+ 923 0012 FFF7FEFF 		bl	Controller_UpdateServo
+ 924              	.LVL85:
+ 142:Core/Src/controller_acl.c **** 
+ 925              		.loc 1 142 5 view .LVU278
+ 926 0016 2046     		mov	r0, r4
+ 927 0018 FFF7FEFF 		bl	Controller_UpdateLED
+ 928              	.LVL86:
+ 145:Core/Src/controller_acl.c **** }
+ 929              		.loc 1 145 5 view .LVU279
+ 930 001c 2046     		mov	r0, r4
+ 931 001e FFF7FEFF 		bl	Controller_OutputStatus
+ 932              	.LVL87:
+ 146:Core/Src/controller_acl.c **** 
+ 933              		.loc 1 146 1 is_stmt 0 view .LVU280
+ 934 0022 10BD     		pop	{r4, pc}
+ 935              	.LVL88:
+ 936              	.L71:
+ 937              	.LCFI12:
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccoMcnp8.s 			page 26
+
+
+ 938              		.cfi_def_cfa_offset 0
+ 939              		.cfi_restore 4
+ 940              		.cfi_restore 14
+ 146:Core/Src/controller_acl.c **** 
+ 941              		.loc 1 146 1 view .LVU281
+ 942 0024 7047     		bx	lr
+ 943              		.cfi_endproc
+ 944              	.LFE138:
+ 946              		.section	.text.Controller_SwitchMode,"ax",%progbits
+ 947              		.align	1
+ 948              		.global	Controller_SwitchMode
+ 949              		.syntax unified
+ 950              		.thumb
+ 951              		.thumb_func
+ 953              	Controller_SwitchMode:
+ 954              	.LVL89:
+ 955              	.LFB144:
+ 317:Core/Src/controller_acl.c **** 
+ 318:Core/Src/controller_acl.c **** /**
+ 319:Core/Src/controller_acl.c ****  * @brief Switch system mode
+ 320:Core/Src/controller_acl.c ****  */
+ 321:Core/Src/controller_acl.c **** int Controller_SwitchMode(Controller_t *ctrl, SystemMode_t new_mode)
+ 322:Core/Src/controller_acl.c **** {
+ 956              		.loc 1 322 1 is_stmt 1 view -0
+ 957              		.cfi_startproc
+ 958              		@ args = 0, pretend = 0, frame = 0
+ 959              		@ frame_needed = 0, uses_anonymous_args = 0
+ 960              		@ link register save eliminated.
+ 323:Core/Src/controller_acl.c ****     if (!ctrl) {
+ 961              		.loc 1 323 5 view .LVU283
+ 962              		.loc 1 323 8 is_stmt 0 view .LVU284
+ 963 0000 0346     		mov	r3, r0
+ 964 0002 88B1     		cbz	r0, .L77
+ 324:Core/Src/controller_acl.c ****         return CONTROLLER_ERR_NULL_PTR;
+ 325:Core/Src/controller_acl.c ****     }
+ 326:Core/Src/controller_acl.c **** 
+ 327:Core/Src/controller_acl.c ****     if (new_mode >= MODE_CUSTOM) {
+ 965              		.loc 1 327 5 is_stmt 1 view .LVU285
+ 966              		.loc 1 327 8 is_stmt 0 view .LVU286
+ 967 0004 0329     		cmp	r1, #3
+ 968 0006 12D8     		bhi	.L78
+ 328:Core/Src/controller_acl.c ****         return CONTROLLER_ERR_INVALID_PARAM;
+ 329:Core/Src/controller_acl.c ****     }
+ 330:Core/Src/controller_acl.c **** 
+ 331:Core/Src/controller_acl.c ****     ctrl->current_mode = new_mode;
+ 969              		.loc 1 331 5 is_stmt 1 view .LVU287
+ 970              		.loc 1 331 24 is_stmt 0 view .LVU288
+ 971 0008 0173     		strb	r1, [r0, #12]
+ 332:Core/Src/controller_acl.c **** 
+ 333:Core/Src/controller_acl.c ****     if (new_mode == MODE_AUTO_SCAN) {
+ 972              		.loc 1 333 5 is_stmt 1 view .LVU289
+ 973              		.loc 1 333 8 is_stmt 0 view .LVU290
+ 974 000a 0129     		cmp	r1, #1
+ 975 000c 04D0     		beq	.L79
+ 334:Core/Src/controller_acl.c ****         ctrl->servo->current_angle = SERVO_MIN_ANGLE;
+ 335:Core/Src/controller_acl.c ****         ctrl->servo->target_angle = SERVO_MIN_ANGLE;
+ 336:Core/Src/controller_acl.c ****         ctrl->scan_direction = 1;
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccoMcnp8.s 			page 27
+
+
+ 337:Core/Src/controller_acl.c ****     } else {
+ 338:Core/Src/controller_acl.c ****         ctrl->servo->target_angle = ctrl->servo->current_angle;
+ 976              		.loc 1 338 9 is_stmt 1 view .LVU291
+ 977              		.loc 1 338 41 is_stmt 0 view .LVU292
+ 978 000e 0368     		ldr	r3, [r0]
+ 979              		.loc 1 338 48 view .LVU293
+ 980 0010 9A89     		ldrh	r2, [r3, #12]
+ 981              		.loc 1 338 35 view .LVU294
+ 982 0012 DA81     		strh	r2, [r3, #14]	@ movhi
+ 339:Core/Src/controller_acl.c ****     }
+ 340:Core/Src/controller_acl.c **** 
+ 341:Core/Src/controller_acl.c ****     return CONTROLLER_OK;
+ 983              		.loc 1 341 12 view .LVU295
+ 984 0014 0020     		movs	r0, #0
+ 985              	.LVL90:
+ 986              		.loc 1 341 12 view .LVU296
+ 987 0016 7047     		bx	lr
+ 988              	.LVL91:
+ 989              	.L79:
+ 334:Core/Src/controller_acl.c ****         ctrl->servo->current_angle = SERVO_MIN_ANGLE;
+ 990              		.loc 1 334 9 is_stmt 1 view .LVU297
+ 334:Core/Src/controller_acl.c ****         ctrl->servo->current_angle = SERVO_MIN_ANGLE;
+ 991              		.loc 1 334 13 is_stmt 0 view .LVU298
+ 992 0018 0268     		ldr	r2, [r0]
+ 334:Core/Src/controller_acl.c ****         ctrl->servo->current_angle = SERVO_MIN_ANGLE;
+ 993              		.loc 1 334 36 view .LVU299
+ 994 001a 0020     		movs	r0, #0
+ 995              	.LVL92:
+ 334:Core/Src/controller_acl.c ****         ctrl->servo->current_angle = SERVO_MIN_ANGLE;
+ 996              		.loc 1 334 36 view .LVU300
+ 997 001c 9081     		strh	r0, [r2, #12]	@ movhi
+ 335:Core/Src/controller_acl.c ****         ctrl->scan_direction = 1;
+ 998              		.loc 1 335 9 is_stmt 1 view .LVU301
+ 335:Core/Src/controller_acl.c ****         ctrl->scan_direction = 1;
+ 999              		.loc 1 335 13 is_stmt 0 view .LVU302
+ 1000 001e 1A68     		ldr	r2, [r3]
+ 335:Core/Src/controller_acl.c ****         ctrl->scan_direction = 1;
+ 1001              		.loc 1 335 35 view .LVU303
+ 1002 0020 D081     		strh	r0, [r2, #14]	@ movhi
+ 336:Core/Src/controller_acl.c ****     } else {
+ 1003              		.loc 1 336 9 is_stmt 1 view .LVU304
+ 336:Core/Src/controller_acl.c ****     } else {
+ 1004              		.loc 1 336 30 is_stmt 0 view .LVU305
+ 1005 0022 0122     		movs	r2, #1
+ 1006 0024 5A73     		strb	r2, [r3, #13]
+ 1007 0026 7047     		bx	lr
+ 1008              	.LVL93:
+ 1009              	.L77:
+ 324:Core/Src/controller_acl.c ****     }
+ 1010              		.loc 1 324 16 view .LVU306
+ 1011 0028 4FF0FF30 		mov	r0, #-1
+ 1012              	.LVL94:
+ 324:Core/Src/controller_acl.c ****     }
+ 1013              		.loc 1 324 16 view .LVU307
+ 1014 002c 7047     		bx	lr
+ 1015              	.LVL95:
+ 1016              	.L78:
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccoMcnp8.s 			page 28
+
+
+ 328:Core/Src/controller_acl.c ****     }
+ 1017              		.loc 1 328 16 view .LVU308
+ 1018 002e 6FF00100 		mvn	r0, #1
+ 1019              	.LVL96:
+ 342:Core/Src/controller_acl.c **** }
+ 1020              		.loc 1 342 1 view .LVU309
+ 1021 0032 7047     		bx	lr
+ 1022              		.cfi_endproc
+ 1023              	.LFE144:
+ 1025              		.section	.text.Controller_GetMode,"ax",%progbits
+ 1026              		.align	1
+ 1027              		.global	Controller_GetMode
+ 1028              		.syntax unified
+ 1029              		.thumb
+ 1030              		.thumb_func
+ 1032              	Controller_GetMode:
+ 1033              	.LVL97:
+ 1034              	.LFB145:
+ 343:Core/Src/controller_acl.c **** 
+ 344:Core/Src/controller_acl.c **** /**
+ 345:Core/Src/controller_acl.c ****  * @brief Get current system mode
+ 346:Core/Src/controller_acl.c ****  */
+ 347:Core/Src/controller_acl.c **** SystemMode_t Controller_GetMode(Controller_t *ctrl)
+ 348:Core/Src/controller_acl.c **** {
+ 1035              		.loc 1 348 1 is_stmt 1 view -0
+ 1036              		.cfi_startproc
+ 1037              		@ args = 0, pretend = 0, frame = 0
+ 1038              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1039              		@ link register save eliminated.
+ 349:Core/Src/controller_acl.c ****     if (!ctrl) {
+ 1040              		.loc 1 349 5 view .LVU311
+ 1041              		.loc 1 349 8 is_stmt 0 view .LVU312
+ 1042 0000 00B1     		cbz	r0, .L81
+ 350:Core/Src/controller_acl.c ****         return MODE_MANUAL;
+ 351:Core/Src/controller_acl.c ****     }
+ 352:Core/Src/controller_acl.c ****     return ctrl->current_mode;
+ 1043              		.loc 1 352 5 is_stmt 1 view .LVU313
+ 1044              		.loc 1 352 16 is_stmt 0 view .LVU314
+ 1045 0002 007B     		ldrb	r0, [r0, #12]	@ zero_extendqisi2
+ 1046              	.LVL98:
+ 1047              	.L81:
+ 353:Core/Src/controller_acl.c **** }
+ 1048              		.loc 1 353 1 view .LVU315
+ 1049 0004 7047     		bx	lr
+ 1050              		.cfi_endproc
+ 1051              	.LFE145:
+ 1053              		.section	.text.Controller_GetDiagnostics,"ax",%progbits
+ 1054              		.align	1
+ 1055              		.global	Controller_GetDiagnostics
+ 1056              		.syntax unified
+ 1057              		.thumb
+ 1058              		.thumb_func
+ 1060              	Controller_GetDiagnostics:
+ 1061              	.LVL99:
+ 1062              	.LFB146:
+ 354:Core/Src/controller_acl.c **** 
+ 355:Core/Src/controller_acl.c **** /**
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccoMcnp8.s 			page 29
+
+
+ 356:Core/Src/controller_acl.c ****  * @brief Get diagnostics information
+ 357:Core/Src/controller_acl.c ****  */
+ 358:Core/Src/controller_acl.c **** void Controller_GetDiagnostics(Controller_t *ctrl, Controller_Diagnostics_t *diag)
+ 359:Core/Src/controller_acl.c **** {
+ 1063              		.loc 1 359 1 is_stmt 1 view -0
+ 1064              		.cfi_startproc
+ 1065              		@ args = 0, pretend = 0, frame = 0
+ 1066              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1067              		@ link register save eliminated.
+ 360:Core/Src/controller_acl.c ****     if (!ctrl || !diag) {
+ 1068              		.loc 1 360 5 view .LVU317
+ 1069              		.loc 1 360 8 is_stmt 0 view .LVU318
+ 1070 0000 28B1     		cbz	r0, .L83
+ 1071              		.loc 1 360 15 discriminator 1 view .LVU319
+ 1072 0002 21B1     		cbz	r1, .L83
+ 361:Core/Src/controller_acl.c ****         return;
+ 362:Core/Src/controller_acl.c ****     }
+ 363:Core/Src/controller_acl.c **** 
+ 364:Core/Src/controller_acl.c ****     /* Placeholder for diagnostics */
+ 365:Core/Src/controller_acl.c ****     diag->total_loop_count = 0;
+ 1073              		.loc 1 365 5 is_stmt 1 view .LVU320
+ 1074              		.loc 1 365 28 is_stmt 0 view .LVU321
+ 1075 0004 0023     		movs	r3, #0
+ 1076 0006 0B60     		str	r3, [r1]
+ 366:Core/Src/controller_acl.c ****     diag->mode_switch_count = 0;
+ 1077              		.loc 1 366 5 is_stmt 1 view .LVU322
+ 1078              		.loc 1 366 29 is_stmt 0 view .LVU323
+ 1079 0008 4B60     		str	r3, [r1, #4]
+ 367:Core/Src/controller_acl.c ****     diag->button_press_count = 0;
+ 1080              		.loc 1 367 5 is_stmt 1 view .LVU324
+ 1081              		.loc 1 367 30 is_stmt 0 view .LVU325
+ 1082 000a 8B60     		str	r3, [r1, #8]
+ 368:Core/Src/controller_acl.c ****     diag->servo_move_count = 0;
+ 1083              		.loc 1 368 5 is_stmt 1 view .LVU326
+ 1084              		.loc 1 368 28 is_stmt 0 view .LVU327
+ 1085 000c CB60     		str	r3, [r1, #12]
+ 1086              	.L83:
+ 369:Core/Src/controller_acl.c **** }
+ 1087              		.loc 1 369 1 view .LVU328
+ 1088 000e 7047     		bx	lr
+ 1089              		.cfi_endproc
+ 1090              	.LFE146:
+ 1092              		.section	.text.Controller_ResetDiagnostics,"ax",%progbits
+ 1093              		.align	1
+ 1094              		.global	Controller_ResetDiagnostics
+ 1095              		.syntax unified
+ 1096              		.thumb
+ 1097              		.thumb_func
+ 1099              	Controller_ResetDiagnostics:
+ 1100              	.LVL100:
+ 1101              	.LFB147:
+ 370:Core/Src/controller_acl.c **** 
+ 371:Core/Src/controller_acl.c **** /**
+ 372:Core/Src/controller_acl.c ****  * @brief Reset diagnostics counters
+ 373:Core/Src/controller_acl.c ****  */
+ 374:Core/Src/controller_acl.c **** void Controller_ResetDiagnostics(Controller_t *ctrl)
+ 375:Core/Src/controller_acl.c **** {
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccoMcnp8.s 			page 30
+
+
+ 1102              		.loc 1 375 1 is_stmt 1 view -0
+ 1103              		.cfi_startproc
+ 1104              		@ args = 0, pretend = 0, frame = 0
+ 1105              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1106              		@ link register save eliminated.
+ 376:Core/Src/controller_acl.c ****     if (!ctrl) {
+ 1107              		.loc 1 376 5 view .LVU330
+ 377:Core/Src/controller_acl.c ****         return;
+ 1108              		.loc 1 377 9 view .LVU331
+ 378:Core/Src/controller_acl.c ****     }
+ 379:Core/Src/controller_acl.c **** 
+ 380:Core/Src/controller_acl.c ****     /* Reset all diagnostics counters would be stored in controller structure */
+ 381:Core/Src/controller_acl.c ****     /* For now, this is a placeholder */
+ 382:Core/Src/controller_acl.c **** }
+ 1109              		.loc 1 382 1 is_stmt 0 view .LVU332
+ 1110 0000 7047     		bx	lr
+ 1111              		.cfi_endproc
+ 1112              	.LFE147:
+ 1114              		.section	.rodata.Controller_DebugInfo.str1.4,"aMS",%progbits,1
+ 1115              		.align	2
+ 1116              	.LC11:
+ 1117 0000 436F6E74 		.ascii	"Controller Error: NULL pointer\015\000"
+ 1117      726F6C6C 
+ 1117      65722045 
+ 1117      72726F72 
+ 1117      3A204E55 
+ 1118              		.align	2
+ 1119              	.LC12:
+ 1120 0020 3D3D3D20 		.ascii	"=== Controller Status ===\015\000"
+ 1120      436F6E74 
+ 1120      726F6C6C 
+ 1120      65722053 
+ 1120      74617475 
+ 1121 003b 00       		.align	2
+ 1122              	.LC13:
+ 1123 003c 5363616E 		.ascii	"Scan Direction: %d\015\012\000"
+ 1123      20446972 
+ 1123      65637469 
+ 1123      6F6E3A20 
+ 1123      25640D0A 
+ 1124 0051 000000   		.align	2
+ 1125              	.LC14:
+ 1126 0054 42757474 		.ascii	"Button Pressed Flag: %d\015\012\000"
+ 1126      6F6E2050 
+ 1126      72657373 
+ 1126      65642046 
+ 1126      6C61673A 
+ 1127 006e 0000     		.align	2
+ 1128              	.LC15:
+ 1129 0070 42757474 		.ascii	"Button Press Duration: %lu ms\015\012\000"
+ 1129      6F6E2050 
+ 1129      72657373 
+ 1129      20447572 
+ 1129      6174696F 
+ 1130              		.align	2
+ 1131              	.LC16:
+ 1132 0090 3D3D3D3D 		.ascii	"========================\015\000"
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccoMcnp8.s 			page 31
+
+
+ 1132      3D3D3D3D 
+ 1132      3D3D3D3D 
+ 1132      3D3D3D3D 
+ 1132      3D3D3D3D 
+ 1133              		.section	.text.Controller_DebugInfo,"ax",%progbits
+ 1134              		.align	1
+ 1135              		.global	Controller_DebugInfo
+ 1136              		.syntax unified
+ 1137              		.thumb
+ 1138              		.thumb_func
+ 1140              	Controller_DebugInfo:
+ 1141              	.LVL101:
+ 1142              	.LFB148:
+ 383:Core/Src/controller_acl.c **** 
+ 384:Core/Src/controller_acl.c **** /**
+ 385:Core/Src/controller_acl.c ****  * @brief Debug output controller status
+ 386:Core/Src/controller_acl.c ****  */
+ 387:Core/Src/controller_acl.c **** void Controller_DebugInfo(Controller_t *ctrl)
+ 388:Core/Src/controller_acl.c **** {
+ 1143              		.loc 1 388 1 is_stmt 1 view -0
+ 1144              		.cfi_startproc
+ 1145              		@ args = 0, pretend = 0, frame = 0
+ 1146              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1147              		.loc 1 388 1 is_stmt 0 view .LVU334
+ 1148 0000 10B5     		push	{r4, lr}
+ 1149              	.LCFI13:
+ 1150              		.cfi_def_cfa_offset 8
+ 1151              		.cfi_offset 4, -8
+ 1152              		.cfi_offset 14, -4
+ 389:Core/Src/controller_acl.c **** #if DEBUG_ENABLED && DEBUG_CONTROLLER
+ 390:Core/Src/controller_acl.c ****     if (!ctrl) {
+ 1153              		.loc 1 390 5 is_stmt 1 view .LVU335
+ 1154              		.loc 1 390 8 is_stmt 0 view .LVU336
+ 1155 0002 20B3     		cbz	r0, .L94
+ 1156 0004 0446     		mov	r4, r0
+ 391:Core/Src/controller_acl.c ****         printf("Controller Error: NULL pointer\r\n");
+ 392:Core/Src/controller_acl.c ****         return;
+ 393:Core/Src/controller_acl.c ****     }
+ 394:Core/Src/controller_acl.c **** 
+ 395:Core/Src/controller_acl.c ****     printf("=== Controller Status ===\r\n");
+ 1157              		.loc 1 395 5 is_stmt 1 view .LVU337
+ 1158 0006 1748     		ldr	r0, .L96
+ 1159              	.LVL102:
+ 1160              		.loc 1 395 5 is_stmt 0 view .LVU338
+ 1161 0008 FFF7FEFF 		bl	puts
+ 1162              	.LVL103:
+ 396:Core/Src/controller_acl.c ****     printf("Mode: %s\r\n", ctrl->current_mode == MODE_MANUAL ? "MANUAL" : "AUTO_SCAN");
+ 1163              		.loc 1 396 5 is_stmt 1 view .LVU339
+ 1164              		.loc 1 396 32 is_stmt 0 view .LVU340
+ 1165 000c 237B     		ldrb	r3, [r4, #12]	@ zero_extendqisi2
+ 1166              		.loc 1 396 5 view .LVU341
+ 1167 000e 13BB     		cbnz	r3, .L91
+ 1168              		.loc 1 396 5 discriminator 1 view .LVU342
+ 1169 0010 1549     		ldr	r1, .L96+4
+ 1170              	.L89:
+ 1171              		.loc 1 396 5 discriminator 4 view .LVU343
+ 1172 0012 1648     		ldr	r0, .L96+8
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccoMcnp8.s 			page 32
+
+
+ 1173 0014 FFF7FEFF 		bl	printf
+ 1174              	.LVL104:
+ 397:Core/Src/controller_acl.c ****     printf("Scan Direction: %d\r\n", ctrl->scan_direction);
+ 1175              		.loc 1 397 5 is_stmt 1 view .LVU344
+ 1176 0018 94F90D10 		ldrsb	r1, [r4, #13]
+ 1177 001c 1448     		ldr	r0, .L96+12
+ 1178 001e FFF7FEFF 		bl	printf
+ 1179              	.LVL105:
+ 398:Core/Src/controller_acl.c ****     printf("Button Pressed Flag: %d\r\n", ctrl->button_pressed_flag);
+ 1180              		.loc 1 398 5 view .LVU345
+ 1181 0022 A17B     		ldrb	r1, [r4, #14]	@ zero_extendqisi2
+ 1182 0024 1348     		ldr	r0, .L96+16
+ 1183 0026 FFF7FEFF 		bl	printf
+ 1184              	.LVL106:
+ 399:Core/Src/controller_acl.c ****     printf("Button Press Duration: %lu ms\r\n",
+ 1185              		.loc 1 399 5 view .LVU346
+ 400:Core/Src/controller_acl.c ****            Encoder_IsButtonPressed(ctrl->encoder) ?
+ 1186              		.loc 1 400 12 is_stmt 0 view .LVU347
+ 1187 002a 6068     		ldr	r0, [r4, #4]
+ 1188 002c FFF7FEFF 		bl	Encoder_IsButtonPressed
+ 1189              	.LVL107:
+ 399:Core/Src/controller_acl.c ****     printf("Button Press Duration: %lu ms\r\n",
+ 1190              		.loc 1 399 5 view .LVU348
+ 1191 0030 98B9     		cbnz	r0, .L95
+ 399:Core/Src/controller_acl.c ****     printf("Button Press Duration: %lu ms\r\n",
+ 1192              		.loc 1 399 5 discriminator 2 view .LVU349
+ 1193 0032 0146     		mov	r1, r0
+ 1194              	.L90:
+ 399:Core/Src/controller_acl.c ****     printf("Button Press Duration: %lu ms\r\n",
+ 1195              		.loc 1 399 5 discriminator 4 view .LVU350
+ 1196 0034 1048     		ldr	r0, .L96+20
+ 1197 0036 FFF7FEFF 		bl	printf
+ 1198              	.LVL108:
+ 401:Core/Src/controller_acl.c ****            (System_GetTick() - ctrl->button_press_start_time) : 0);
+ 402:Core/Src/controller_acl.c ****     printf("========================\r\n");
+ 1199              		.loc 1 402 5 is_stmt 1 view .LVU351
+ 1200 003a 1048     		ldr	r0, .L96+24
+ 1201 003c FFF7FEFF 		bl	puts
+ 1202              	.LVL109:
+ 403:Core/Src/controller_acl.c **** 
+ 404:Core/Src/controller_acl.c ****     Servo_DebugInfo(ctrl->servo);
+ 1203              		.loc 1 404 5 view .LVU352
+ 1204 0040 2068     		ldr	r0, [r4]
+ 1205 0042 FFF7FEFF 		bl	Servo_DebugInfo
+ 1206              	.LVL110:
+ 405:Core/Src/controller_acl.c ****     Encoder_DebugInfo(ctrl->encoder);
+ 1207              		.loc 1 405 5 view .LVU353
+ 1208 0046 6068     		ldr	r0, [r4, #4]
+ 1209 0048 FFF7FEFF 		bl	Encoder_DebugInfo
+ 1210              	.LVL111:
+ 1211              	.L86:
+ 406:Core/Src/controller_acl.c **** #endif
+ 407:Core/Src/controller_acl.c **** }
+ 1212              		.loc 1 407 1 is_stmt 0 view .LVU354
+ 1213 004c 10BD     		pop	{r4, pc}
+ 1214              	.LVL112:
+ 1215              	.L94:
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccoMcnp8.s 			page 33
+
+
+ 391:Core/Src/controller_acl.c ****         return;
+ 1216              		.loc 1 391 9 is_stmt 1 view .LVU355
+ 1217 004e 0C48     		ldr	r0, .L96+28
+ 1218              	.LVL113:
+ 391:Core/Src/controller_acl.c ****         return;
+ 1219              		.loc 1 391 9 is_stmt 0 view .LVU356
+ 1220 0050 FFF7FEFF 		bl	puts
+ 1221              	.LVL114:
+ 392:Core/Src/controller_acl.c ****     }
+ 1222              		.loc 1 392 9 is_stmt 1 view .LVU357
+ 1223 0054 FAE7     		b	.L86
+ 1224              	.LVL115:
+ 1225              	.L91:
+ 396:Core/Src/controller_acl.c ****     printf("Scan Direction: %d\r\n", ctrl->scan_direction);
+ 1226              		.loc 1 396 5 is_stmt 0 discriminator 2 view .LVU358
+ 1227 0056 0B49     		ldr	r1, .L96+32
+ 1228 0058 DBE7     		b	.L89
+ 1229              	.L95:
+ 401:Core/Src/controller_acl.c ****     printf("========================\r\n");
+ 1230              		.loc 1 401 13 view .LVU359
+ 1231 005a FFF7FEFF 		bl	System_GetTick
+ 1232              	.LVL116:
+ 401:Core/Src/controller_acl.c ****     printf("========================\r\n");
+ 1233              		.loc 1 401 36 discriminator 1 view .LVU360
+ 1234 005e 2369     		ldr	r3, [r4, #16]
+ 399:Core/Src/controller_acl.c ****            Encoder_IsButtonPressed(ctrl->encoder) ?
+ 1235              		.loc 1 399 5 discriminator 1 view .LVU361
+ 1236 0060 C11A     		subs	r1, r0, r3
+ 1237 0062 E7E7     		b	.L90
+ 1238              	.L97:
+ 1239              		.align	2
+ 1240              	.L96:
+ 1241 0064 20000000 		.word	.LC12
+ 1242 0068 00000000 		.word	.LC3
+ 1243 006c 14000000 		.word	.LC5
+ 1244 0070 3C000000 		.word	.LC13
+ 1245 0074 54000000 		.word	.LC14
+ 1246 0078 70000000 		.word	.LC15
+ 1247 007c 90000000 		.word	.LC16
+ 1248 0080 00000000 		.word	.LC11
+ 1249 0084 08000000 		.word	.LC4
+ 1250              		.cfi_endproc
+ 1251              	.LFE148:
+ 1253              		.text
+ 1254              	.Letext0:
+ 1255              		.file 2 "D:/vscode-tool-chains/arm-none-eabi-gcc/arm-none-eabi/include/machine/_default_types.h"
+ 1256              		.file 3 "D:/vscode-tool-chains/arm-none-eabi-gcc/arm-none-eabi/include/sys/_stdint.h"
+ 1257              		.file 4 "Core/Inc/servo_ddl.h"
+ 1258              		.file 5 "Core/Inc/encoder_ddl.h"
+ 1259              		.file 6 "Core/Inc/controller_acl.h"
+ 1260              		.file 7 "Core/Inc/led_hal.h"
+ 1261              		.file 8 "D:/vscode-tool-chains/arm-none-eabi-gcc/arm-none-eabi/include/stdio.h"
+ 1262              		.file 9 "Core/Inc/servo_params.h"
+ 1263              		.file 10 "Core/Inc/system_config.h"
+ 1264              		.file 11 "<built-in>"
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccoMcnp8.s 			page 34
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 controller_acl.c
+C:\Users\xuchen\AppData\Local\Temp\ccoMcnp8.s:21     .text.Controller_Init:00000000 $t
+C:\Users\xuchen\AppData\Local\Temp\ccoMcnp8.s:27     .text.Controller_Init:00000000 Controller_Init
+C:\Users\xuchen\AppData\Local\Temp\ccoMcnp8.s:176    .text.Controller_Init:00000090 $d
+C:\Users\xuchen\AppData\Local\Temp\ccoMcnp8.s:181    .text.Controller_HandleEncoder:00000000 $t
+C:\Users\xuchen\AppData\Local\Temp\ccoMcnp8.s:187    .text.Controller_HandleEncoder:00000000 Controller_HandleEncoder
+C:\Users\xuchen\AppData\Local\Temp\ccoMcnp8.s:288    .rodata.Controller_HandleButton.str1.4:00000000 $d
+C:\Users\xuchen\AppData\Local\Temp\ccoMcnp8.s:298    .text.Controller_HandleButton:00000000 $t
+C:\Users\xuchen\AppData\Local\Temp\ccoMcnp8.s:304    .text.Controller_HandleButton:00000000 Controller_HandleButton
+C:\Users\xuchen\AppData\Local\Temp\ccoMcnp8.s:501    .text.Controller_HandleButton:000000ac $d
+C:\Users\xuchen\AppData\Local\Temp\ccoMcnp8.s:508    .text.Controller_UpdateServo:00000000 $t
+C:\Users\xuchen\AppData\Local\Temp\ccoMcnp8.s:514    .text.Controller_UpdateServo:00000000 Controller_UpdateServo
+C:\Users\xuchen\AppData\Local\Temp\ccoMcnp8.s:569    .text.Controller_UpdateLED:00000000 $t
+C:\Users\xuchen\AppData\Local\Temp\ccoMcnp8.s:575    .text.Controller_UpdateLED:00000000 Controller_UpdateLED
+C:\Users\xuchen\AppData\Local\Temp\ccoMcnp8.s:737    .rodata.Controller_OutputStatus.str1.4:00000000 $d
+C:\Users\xuchen\AppData\Local\Temp\ccoMcnp8.s:762    .text.Controller_OutputStatus:00000000 $t
+C:\Users\xuchen\AppData\Local\Temp\ccoMcnp8.s:768    .text.Controller_OutputStatus:00000000 Controller_OutputStatus
+C:\Users\xuchen\AppData\Local\Temp\ccoMcnp8.s:879    .text.Controller_OutputStatus:00000064 $d
+C:\Users\xuchen\AppData\Local\Temp\ccoMcnp8.s:891    .text.Controller_Update:00000000 $t
+C:\Users\xuchen\AppData\Local\Temp\ccoMcnp8.s:897    .text.Controller_Update:00000000 Controller_Update
+C:\Users\xuchen\AppData\Local\Temp\ccoMcnp8.s:947    .text.Controller_SwitchMode:00000000 $t
+C:\Users\xuchen\AppData\Local\Temp\ccoMcnp8.s:953    .text.Controller_SwitchMode:00000000 Controller_SwitchMode
+C:\Users\xuchen\AppData\Local\Temp\ccoMcnp8.s:1026   .text.Controller_GetMode:00000000 $t
+C:\Users\xuchen\AppData\Local\Temp\ccoMcnp8.s:1032   .text.Controller_GetMode:00000000 Controller_GetMode
+C:\Users\xuchen\AppData\Local\Temp\ccoMcnp8.s:1054   .text.Controller_GetDiagnostics:00000000 $t
+C:\Users\xuchen\AppData\Local\Temp\ccoMcnp8.s:1060   .text.Controller_GetDiagnostics:00000000 Controller_GetDiagnostics
+C:\Users\xuchen\AppData\Local\Temp\ccoMcnp8.s:1093   .text.Controller_ResetDiagnostics:00000000 $t
+C:\Users\xuchen\AppData\Local\Temp\ccoMcnp8.s:1099   .text.Controller_ResetDiagnostics:00000000 Controller_ResetDiagnostics
+C:\Users\xuchen\AppData\Local\Temp\ccoMcnp8.s:1115   .rodata.Controller_DebugInfo.str1.4:00000000 $d
+C:\Users\xuchen\AppData\Local\Temp\ccoMcnp8.s:1134   .text.Controller_DebugInfo:00000000 $t
+C:\Users\xuchen\AppData\Local\Temp\ccoMcnp8.s:1140   .text.Controller_DebugInfo:00000000 Controller_DebugInfo
+C:\Users\xuchen\AppData\Local\Temp\ccoMcnp8.s:1241   .text.Controller_DebugInfo:00000064 $d
+
+UNDEFINED SYMBOLS
+Servo_Init
+Encoder_Init
+HAL_LED_Init
+System_GetTick
+HAL_LED_Off
+SERVO_ES08A
+Encoder_Update
+Encoder_IsButtonPressed
+Encoder_GetDelta
+Encoder_ButtonChanged
+puts
+Servo_Update
+Servo_AutoScan
+HAL_LED_Toggle
+Servo_IsMoving
+HAL_LED_On
+printf
+Servo_GetAngle
+Servo_GetTargetAngle
+Encoder_Read
+Servo_DebugInfo
+Encoder_DebugInfo
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccoMcnp8.s 			page 35
+
+

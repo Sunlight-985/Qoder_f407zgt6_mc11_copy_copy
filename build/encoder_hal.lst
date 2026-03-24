@@ -1,0 +1,526 @@
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccIXpjBW.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"encoder_hal.c"
+  16              		.text
+  17              	.Ltext0:
+  18              		.cfi_sections	.debug_frame
+  19              		.file 1 "Core/Src/encoder_hal.c"
+  20              		.section	.text.HAL_Encoder_Init,"ax",%progbits
+  21              		.align	1
+  22              		.global	HAL_Encoder_Init
+  23              		.syntax unified
+  24              		.thumb
+  25              		.thumb_func
+  27              	HAL_Encoder_Init:
+  28              	.LVL0:
+  29              	.LFB134:
+   1:Core/Src/encoder_hal.c **** /* USER CODE BEGIN Header */
+   2:Core/Src/encoder_hal.c **** /**
+   3:Core/Src/encoder_hal.c ****   ******************************************************************************
+   4:Core/Src/encoder_hal.c ****   * @file    encoder_hal.c
+   5:Core/Src/encoder_hal.c ****   * @brief   Hardware Abstraction Layer for Rotary Encoder (STM32 Implementation)
+   6:Core/Src/encoder_hal.c ****   * @version 1.0
+   7:Core/Src/encoder_hal.c ****   * @date    2026-03-24
+   8:Core/Src/encoder_hal.c ****   ******************************************************************************
+   9:Core/Src/encoder_hal.c ****   * @attention
+  10:Core/Src/encoder_hal.c ****   *
+  11:Core/Src/encoder_hal.c ****   * This file provides the STM32 implementation of rotary encoder HAL.
+  12:Core/Src/encoder_hal.c ****   *
+  13:Core/Src/encoder_hal.c ****   ******************************************************************************
+  14:Core/Src/encoder_hal.c ****   */
+  15:Core/Src/encoder_hal.c **** /* USER CODE END Header */
+  16:Core/Src/encoder_hal.c **** 
+  17:Core/Src/encoder_hal.c **** /* Includes ------------------------------------------------------------------*/
+  18:Core/Src/encoder_hal.c **** #include "encoder_hal.h"
+  19:Core/Src/encoder_hal.c **** #include "system_config.h"
+  20:Core/Src/encoder_hal.c **** #include <string.h>
+  21:Core/Src/encoder_hal.c **** 
+  22:Core/Src/encoder_hal.c **** /* USER CODE BEGIN Includes */
+  23:Core/Src/encoder_hal.c **** 
+  24:Core/Src/encoder_hal.c **** /* USER CODE END Includes */
+  25:Core/Src/encoder_hal.c **** 
+  26:Core/Src/encoder_hal.c **** /* Private typedef -----------------------------------------------------------*/
+  27:Core/Src/encoder_hal.c **** 
+  28:Core/Src/encoder_hal.c **** /* USER CODE BEGIN PTD */
+  29:Core/Src/encoder_hal.c **** 
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccIXpjBW.s 			page 2
+
+
+  30:Core/Src/encoder_hal.c **** /* USER CODE END PTD */
+  31:Core/Src/encoder_hal.c **** 
+  32:Core/Src/encoder_hal.c **** /* Private define ------------------------------------------------------------*/
+  33:Core/Src/encoder_hal.c **** 
+  34:Core/Src/encoder_hal.c **** /* USER CODE BEGIN PD */
+  35:Core/Src/encoder_hal.c **** 
+  36:Core/Src/encoder_hal.c **** /* USER CODE END PD */
+  37:Core/Src/encoder_hal.c **** 
+  38:Core/Src/encoder_hal.c **** /* Private macro -------------------------------------------------------------*/
+  39:Core/Src/encoder_hal.c **** 
+  40:Core/Src/encoder_hal.c **** /* USER CODE BEGIN PM */
+  41:Core/Src/encoder_hal.c **** 
+  42:Core/Src/encoder_hal.c **** /* USER CODE END PM */
+  43:Core/Src/encoder_hal.c **** 
+  44:Core/Src/encoder_hal.c **** /* Private variables ---------------------------------------------------------*/
+  45:Core/Src/encoder_hal.c **** 
+  46:Core/Src/encoder_hal.c **** /* USER CODE BEGIN PV */
+  47:Core/Src/encoder_hal.c **** 
+  48:Core/Src/encoder_hal.c **** /* USER CODE END PV */
+  49:Core/Src/encoder_hal.c **** 
+  50:Core/Src/encoder_hal.c **** /* Private function prototypes -----------------------------------------------*/
+  51:Core/Src/encoder_hal.c **** 
+  52:Core/Src/encoder_hal.c **** /* USER CODE BEGIN PFP */
+  53:Core/Src/encoder_hal.c **** 
+  54:Core/Src/encoder_hal.c **** /* USER CODE END PFP */
+  55:Core/Src/encoder_hal.c **** 
+  56:Core/Src/encoder_hal.c **** /* Private user code ---------------------------------------------------------*/
+  57:Core/Src/encoder_hal.c **** 
+  58:Core/Src/encoder_hal.c **** /* USER CODE BEGIN 0 */
+  59:Core/Src/encoder_hal.c **** 
+  60:Core/Src/encoder_hal.c **** /* USER CODE END 0 */
+  61:Core/Src/encoder_hal.c **** 
+  62:Core/Src/encoder_hal.c **** /* Exported functions --------------------------------------------------------*/
+  63:Core/Src/encoder_hal.c **** 
+  64:Core/Src/encoder_hal.c **** /**
+  65:Core/Src/encoder_hal.c ****  * @brief Initialize rotary encoder in hardware
+  66:Core/Src/encoder_hal.c ****  * @param enc_cfg Pointer to encoder configuration structure
+  67:Core/Src/encoder_hal.c ****  * @return ENCODER_HAL_OK on success, error code on failure
+  68:Core/Src/encoder_hal.c ****  */
+  69:Core/Src/encoder_hal.c **** int HAL_Encoder_Init(Encoder_Config_t *enc_cfg)
+  70:Core/Src/encoder_hal.c **** {
+  30              		.loc 1 70 1 view -0
+  31              		.cfi_startproc
+  32              		@ args = 0, pretend = 0, frame = 40
+  33              		@ frame_needed = 0, uses_anonymous_args = 0
+  71:Core/Src/encoder_hal.c ****     if (!enc_cfg || !enc_cfg->timer_handle) {
+  34              		.loc 1 71 5 view .LVU1
+  35              		.loc 1 71 8 is_stmt 0 view .LVU2
+  36 0000 F0B1     		cbz	r0, .L3
+  70:Core/Src/encoder_hal.c ****     if (!enc_cfg || !enc_cfg->timer_handle) {
+  37              		.loc 1 70 1 view .LVU3
+  38 0002 70B5     		push	{r4, r5, r6, lr}
+  39              	.LCFI0:
+  40              		.cfi_def_cfa_offset 16
+  41              		.cfi_offset 4, -16
+  42              		.cfi_offset 5, -12
+  43              		.cfi_offset 6, -8
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccIXpjBW.s 			page 3
+
+
+  44              		.cfi_offset 14, -4
+  45 0004 8AB0     		sub	sp, sp, #40
+  46              	.LCFI1:
+  47              		.cfi_def_cfa_offset 56
+  48 0006 0546     		mov	r5, r0
+  49              		.loc 1 71 29 discriminator 1 view .LVU4
+  50 0008 0468     		ldr	r4, [r0]
+  51              		.loc 1 71 18 discriminator 1 view .LVU5
+  52 000a E4B1     		cbz	r4, .L4
+  72:Core/Src/encoder_hal.c ****         return ENCODER_HAL_ERR_NULL_PTR;
+  73:Core/Src/encoder_hal.c ****     }
+  74:Core/Src/encoder_hal.c **** 
+  75:Core/Src/encoder_hal.c ****     TIM_HandleTypeDef *htim = (TIM_HandleTypeDef *)enc_cfg->timer_handle;
+  53              		.loc 1 75 5 is_stmt 1 view .LVU6
+  54              	.LVL1:
+  76:Core/Src/encoder_hal.c **** 
+  77:Core/Src/encoder_hal.c ****     /* Configure timer for encoder mode */
+  78:Core/Src/encoder_hal.c ****     htim->Init.Prescaler = 0;
+  55              		.loc 1 78 5 view .LVU7
+  56              		.loc 1 78 26 is_stmt 0 view .LVU8
+  57 000c 0021     		movs	r1, #0
+  58 000e 6160     		str	r1, [r4, #4]
+  79:Core/Src/encoder_hal.c ****     htim->Init.CounterMode = TIM_COUNTERMODE_UP;
+  59              		.loc 1 79 5 is_stmt 1 view .LVU9
+  60              		.loc 1 79 28 is_stmt 0 view .LVU10
+  61 0010 A160     		str	r1, [r4, #8]
+  80:Core/Src/encoder_hal.c ****     htim->Init.Period = enc_cfg->period;
+  62              		.loc 1 80 5 is_stmt 1 view .LVU11
+  63              		.loc 1 80 32 is_stmt 0 view .LVU12
+  64 0012 0369     		ldr	r3, [r0, #16]
+  65              		.loc 1 80 23 view .LVU13
+  66 0014 E360     		str	r3, [r4, #12]
+  81:Core/Src/encoder_hal.c ****     htim->Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
+  67              		.loc 1 81 5 is_stmt 1 view .LVU14
+  68              		.loc 1 81 30 is_stmt 0 view .LVU15
+  69 0016 2161     		str	r1, [r4, #16]
+  82:Core/Src/encoder_hal.c ****     htim->Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;
+  70              		.loc 1 82 5 is_stmt 1 view .LVU16
+  71              		.loc 1 82 34 is_stmt 0 view .LVU17
+  72 0018 A161     		str	r1, [r4, #24]
+  83:Core/Src/encoder_hal.c **** 
+  84:Core/Src/encoder_hal.c ****     TIM_Encoder_InitTypeDef sConfig = {0};
+  73              		.loc 1 84 5 is_stmt 1 view .LVU18
+  74              		.loc 1 84 29 is_stmt 0 view .LVU19
+  75 001a 01AE     		add	r6, sp, #4
+  76 001c 2422     		movs	r2, #36
+  77 001e 3046     		mov	r0, r6
+  78              	.LVL2:
+  79              		.loc 1 84 29 view .LVU20
+  80 0020 FFF7FEFF 		bl	memset
+  81              	.LVL3:
+  85:Core/Src/encoder_hal.c ****     sConfig.EncoderMode = TIM_ENCODERMODE_TI12;
+  82              		.loc 1 85 5 is_stmt 1 view .LVU21
+  83              		.loc 1 85 25 is_stmt 0 view .LVU22
+  84 0024 0323     		movs	r3, #3
+  85 0026 0193     		str	r3, [sp, #4]
+  86:Core/Src/encoder_hal.c ****     sConfig.IC1Polarity = TIM_ICPOLARITY_RISING;
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccIXpjBW.s 			page 4
+
+
+  86              		.loc 1 86 5 is_stmt 1 view .LVU23
+  87:Core/Src/encoder_hal.c ****     sConfig.IC1Selection = TIM_ICSELECTION_DIRECTTI;
+  87              		.loc 1 87 5 view .LVU24
+  88              		.loc 1 87 26 is_stmt 0 view .LVU25
+  89 0028 0123     		movs	r3, #1
+  90 002a 0393     		str	r3, [sp, #12]
+  88:Core/Src/encoder_hal.c ****     sConfig.IC1Prescaler = TIM_ICPSC_DIV1;
+  91              		.loc 1 88 5 is_stmt 1 view .LVU26
+  89:Core/Src/encoder_hal.c ****     sConfig.IC1Filter = enc_cfg->filter_value;
+  92              		.loc 1 89 5 view .LVU27
+  93              		.loc 1 89 32 is_stmt 0 view .LVU28
+  94 002c EA68     		ldr	r2, [r5, #12]
+  95              		.loc 1 89 23 view .LVU29
+  96 002e 0592     		str	r2, [sp, #20]
+  90:Core/Src/encoder_hal.c ****     sConfig.IC2Polarity = TIM_ICPOLARITY_RISING;
+  97              		.loc 1 90 5 is_stmt 1 view .LVU30
+  91:Core/Src/encoder_hal.c ****     sConfig.IC2Selection = TIM_ICSELECTION_DIRECTTI;
+  98              		.loc 1 91 5 view .LVU31
+  99              		.loc 1 91 26 is_stmt 0 view .LVU32
+ 100 0030 0793     		str	r3, [sp, #28]
+  92:Core/Src/encoder_hal.c ****     sConfig.IC2Prescaler = TIM_ICPSC_DIV1;
+ 101              		.loc 1 92 5 is_stmt 1 view .LVU33
+  93:Core/Src/encoder_hal.c ****     sConfig.IC2Filter = 0;
+ 102              		.loc 1 93 5 view .LVU34
+  94:Core/Src/encoder_hal.c **** 
+  95:Core/Src/encoder_hal.c ****     if (HAL_TIM_Encoder_Init(htim, &sConfig) != HAL_OK) {
+ 103              		.loc 1 95 5 view .LVU35
+ 104              		.loc 1 95 9 is_stmt 0 view .LVU36
+ 105 0032 3146     		mov	r1, r6
+ 106 0034 2046     		mov	r0, r4
+ 107 0036 FFF7FEFF 		bl	HAL_TIM_Encoder_Init
+ 108              	.LVL4:
+ 109              		.loc 1 95 8 discriminator 1 view .LVU37
+ 110 003a 38B9     		cbnz	r0, .L5
+ 111              	.LVL5:
+ 112              	.L1:
+  96:Core/Src/encoder_hal.c ****         return ENCODER_HAL_ERR_HARDWARE;
+  97:Core/Src/encoder_hal.c ****     }
+  98:Core/Src/encoder_hal.c **** 
+  99:Core/Src/encoder_hal.c ****     return ENCODER_HAL_OK;
+ 100:Core/Src/encoder_hal.c **** }
+ 113              		.loc 1 100 1 view .LVU38
+ 114 003c 0AB0     		add	sp, sp, #40
+ 115              	.LCFI2:
+ 116              		.cfi_def_cfa_offset 16
+ 117              		@ sp needed
+ 118 003e 70BD     		pop	{r4, r5, r6, pc}
+ 119              	.LVL6:
+ 120              	.L3:
+ 121              	.LCFI3:
+ 122              		.cfi_def_cfa_offset 0
+ 123              		.cfi_restore 4
+ 124              		.cfi_restore 5
+ 125              		.cfi_restore 6
+ 126              		.cfi_restore 14
+  72:Core/Src/encoder_hal.c ****     }
+ 127              		.loc 1 72 16 view .LVU39
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccIXpjBW.s 			page 5
+
+
+ 128 0040 4FF0FF30 		mov	r0, #-1
+ 129              	.LVL7:
+ 130              		.loc 1 100 1 view .LVU40
+ 131 0044 7047     		bx	lr
+ 132              	.LVL8:
+ 133              	.L4:
+ 134              	.LCFI4:
+ 135              		.cfi_def_cfa_offset 56
+ 136              		.cfi_offset 4, -16
+ 137              		.cfi_offset 5, -12
+ 138              		.cfi_offset 6, -8
+ 139              		.cfi_offset 14, -4
+  72:Core/Src/encoder_hal.c ****     }
+ 140              		.loc 1 72 16 view .LVU41
+ 141 0046 4FF0FF30 		mov	r0, #-1
+ 142              	.LVL9:
+  72:Core/Src/encoder_hal.c ****     }
+ 143              		.loc 1 72 16 view .LVU42
+ 144 004a F7E7     		b	.L1
+ 145              	.LVL10:
+ 146              	.L5:
+  96:Core/Src/encoder_hal.c ****         return ENCODER_HAL_ERR_HARDWARE;
+ 147              		.loc 1 96 16 view .LVU43
+ 148 004c 6FF00200 		mvn	r0, #2
+ 149 0050 F4E7     		b	.L1
+ 150              		.cfi_endproc
+ 151              	.LFE134:
+ 153              		.section	.text.HAL_Encoder_Read,"ax",%progbits
+ 154              		.align	1
+ 155              		.global	HAL_Encoder_Read
+ 156              		.syntax unified
+ 157              		.thumb
+ 158              		.thumb_func
+ 160              	HAL_Encoder_Read:
+ 161              	.LVL11:
+ 162              	.LFB135:
+ 101:Core/Src/encoder_hal.c **** 
+ 102:Core/Src/encoder_hal.c **** /**
+ 103:Core/Src/encoder_hal.c ****  * @brief Read encoder counter value
+ 104:Core/Src/encoder_hal.c ****  * @param handle Timer handle pointer
+ 105:Core/Src/encoder_hal.c ****  * @return Current counter value
+ 106:Core/Src/encoder_hal.c ****  */
+ 107:Core/Src/encoder_hal.c **** int16_t HAL_Encoder_Read(void *handle)
+ 108:Core/Src/encoder_hal.c **** {
+ 163              		.loc 1 108 1 is_stmt 1 view -0
+ 164              		.cfi_startproc
+ 165              		@ args = 0, pretend = 0, frame = 0
+ 166              		@ frame_needed = 0, uses_anonymous_args = 0
+ 167              		@ link register save eliminated.
+ 109:Core/Src/encoder_hal.c ****     if (!handle) {
+ 168              		.loc 1 109 5 view .LVU45
+ 169              		.loc 1 109 8 is_stmt 0 view .LVU46
+ 170 0000 10B1     		cbz	r0, .L11
+ 110:Core/Src/encoder_hal.c ****         return 0;
+ 111:Core/Src/encoder_hal.c ****     }
+ 112:Core/Src/encoder_hal.c ****     return (int16_t)__HAL_TIM_GET_COUNTER((TIM_HandleTypeDef *)handle);
+ 171              		.loc 1 112 5 is_stmt 1 view .LVU47
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccIXpjBW.s 			page 6
+
+
+ 172              		.loc 1 112 21 is_stmt 0 view .LVU48
+ 173 0002 0368     		ldr	r3, [r0]
+ 174 0004 586A     		ldr	r0, [r3, #36]
+ 175              	.LVL12:
+ 176              		.loc 1 112 12 view .LVU49
+ 177 0006 00B2     		sxth	r0, r0
+ 178              	.L11:
+ 113:Core/Src/encoder_hal.c **** }
+ 179              		.loc 1 113 1 view .LVU50
+ 180 0008 7047     		bx	lr
+ 181              		.cfi_endproc
+ 182              	.LFE135:
+ 184              		.section	.text.HAL_Encoder_SetCounter,"ax",%progbits
+ 185              		.align	1
+ 186              		.global	HAL_Encoder_SetCounter
+ 187              		.syntax unified
+ 188              		.thumb
+ 189              		.thumb_func
+ 191              	HAL_Encoder_SetCounter:
+ 192              	.LVL13:
+ 193              	.LFB136:
+ 114:Core/Src/encoder_hal.c **** 
+ 115:Core/Src/encoder_hal.c **** /**
+ 116:Core/Src/encoder_hal.c ****  * @brief Set encoder counter value
+ 117:Core/Src/encoder_hal.c ****  * @param handle Timer handle pointer
+ 118:Core/Src/encoder_hal.c ****  * @param value Counter value to set
+ 119:Core/Src/encoder_hal.c ****  */
+ 120:Core/Src/encoder_hal.c **** void HAL_Encoder_SetCounter(void *handle, int16_t value)
+ 121:Core/Src/encoder_hal.c **** {
+ 194              		.loc 1 121 1 is_stmt 1 view -0
+ 195              		.cfi_startproc
+ 196              		@ args = 0, pretend = 0, frame = 0
+ 197              		@ frame_needed = 0, uses_anonymous_args = 0
+ 198              		@ link register save eliminated.
+ 122:Core/Src/encoder_hal.c ****     if (!handle) {
+ 199              		.loc 1 122 5 view .LVU52
+ 200              		.loc 1 122 8 is_stmt 0 view .LVU53
+ 201 0000 08B1     		cbz	r0, .L13
+ 123:Core/Src/encoder_hal.c ****         return;
+ 124:Core/Src/encoder_hal.c ****     }
+ 125:Core/Src/encoder_hal.c ****     __HAL_TIM_SET_COUNTER((TIM_HandleTypeDef *)handle, value);
+ 202              		.loc 1 125 5 is_stmt 1 view .LVU54
+ 203 0002 0368     		ldr	r3, [r0]
+ 204 0004 5962     		str	r1, [r3, #36]
+ 205              	.L13:
+ 126:Core/Src/encoder_hal.c **** }
+ 206              		.loc 1 126 1 is_stmt 0 view .LVU55
+ 207 0006 7047     		bx	lr
+ 208              		.cfi_endproc
+ 209              	.LFE136:
+ 211              		.section	.text.HAL_Encoder_ReadButton,"ax",%progbits
+ 212              		.align	1
+ 213              		.global	HAL_Encoder_ReadButton
+ 214              		.syntax unified
+ 215              		.thumb
+ 216              		.thumb_func
+ 218              	HAL_Encoder_ReadButton:
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccIXpjBW.s 			page 7
+
+
+ 219              	.LVL14:
+ 220              	.LFB137:
+ 127:Core/Src/encoder_hal.c **** 
+ 128:Core/Src/encoder_hal.c **** /**
+ 129:Core/Src/encoder_hal.c ****  * @brief Read encoder button state
+ 130:Core/Src/encoder_hal.c ****  * @param port GPIO port pointer
+ 131:Core/Src/encoder_hal.c ****  * @param pin GPIO pin number
+ 132:Core/Src/encoder_hal.c ****  * @return Button state (0 = pressed, 1 = released)
+ 133:Core/Src/encoder_hal.c ****  */
+ 134:Core/Src/encoder_hal.c **** uint8_t HAL_Encoder_ReadButton(void *port, uint16_t pin)
+ 135:Core/Src/encoder_hal.c **** {
+ 221              		.loc 1 135 1 is_stmt 1 view -0
+ 222              		.cfi_startproc
+ 223              		@ args = 0, pretend = 0, frame = 0
+ 224              		@ frame_needed = 0, uses_anonymous_args = 0
+ 136:Core/Src/encoder_hal.c ****     if (!port) {
+ 225              		.loc 1 136 5 view .LVU57
+ 226              		.loc 1 136 8 is_stmt 0 view .LVU58
+ 227 0000 18B1     		cbz	r0, .L17
+ 135:Core/Src/encoder_hal.c ****     if (!port) {
+ 228              		.loc 1 135 1 view .LVU59
+ 229 0002 08B5     		push	{r3, lr}
+ 230              	.LCFI5:
+ 231              		.cfi_def_cfa_offset 8
+ 232              		.cfi_offset 3, -8
+ 233              		.cfi_offset 14, -4
+ 137:Core/Src/encoder_hal.c ****         return 1;
+ 138:Core/Src/encoder_hal.c ****     }
+ 139:Core/Src/encoder_hal.c ****     return HAL_GPIO_ReadPin((GPIO_TypeDef *)port, pin);
+ 234              		.loc 1 139 5 is_stmt 1 view .LVU60
+ 235              		.loc 1 139 12 is_stmt 0 view .LVU61
+ 236 0004 FFF7FEFF 		bl	HAL_GPIO_ReadPin
+ 237              	.LVL15:
+ 140:Core/Src/encoder_hal.c **** }
+ 238              		.loc 1 140 1 view .LVU62
+ 239 0008 08BD     		pop	{r3, pc}
+ 240              	.LVL16:
+ 241              	.L17:
+ 242              	.LCFI6:
+ 243              		.cfi_def_cfa_offset 0
+ 244              		.cfi_restore 3
+ 245              		.cfi_restore 14
+ 137:Core/Src/encoder_hal.c ****         return 1;
+ 246              		.loc 1 137 16 view .LVU63
+ 247 000a 0120     		movs	r0, #1
+ 248              	.LVL17:
+ 249              		.loc 1 140 1 view .LVU64
+ 250 000c 7047     		bx	lr
+ 251              		.cfi_endproc
+ 252              	.LFE137:
+ 254              		.section	.text.HAL_Encoder_Start,"ax",%progbits
+ 255              		.align	1
+ 256              		.global	HAL_Encoder_Start
+ 257              		.syntax unified
+ 258              		.thumb
+ 259              		.thumb_func
+ 261              	HAL_Encoder_Start:
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccIXpjBW.s 			page 8
+
+
+ 262              	.LVL18:
+ 263              	.LFB138:
+ 141:Core/Src/encoder_hal.c **** 
+ 142:Core/Src/encoder_hal.c **** /**
+ 143:Core/Src/encoder_hal.c ****  * @brief Start encoder mode
+ 144:Core/Src/encoder_hal.c ****  * @param handle Timer handle pointer
+ 145:Core/Src/encoder_hal.c ****  * @param channel Timer channels to start
+ 146:Core/Src/encoder_hal.c ****  * @return ENCODER_HAL_OK on success, error code on failure
+ 147:Core/Src/encoder_hal.c ****  */
+ 148:Core/Src/encoder_hal.c **** int HAL_Encoder_Start(void *handle, uint32_t channel)
+ 149:Core/Src/encoder_hal.c **** {
+ 264              		.loc 1 149 1 is_stmt 1 view -0
+ 265              		.cfi_startproc
+ 266              		@ args = 0, pretend = 0, frame = 0
+ 267              		@ frame_needed = 0, uses_anonymous_args = 0
+ 150:Core/Src/encoder_hal.c ****     if (!handle) {
+ 268              		.loc 1 150 5 view .LVU66
+ 269              		.loc 1 150 8 is_stmt 0 view .LVU67
+ 270 0000 20B1     		cbz	r0, .L24
+ 149:Core/Src/encoder_hal.c ****     if (!handle) {
+ 271              		.loc 1 149 1 view .LVU68
+ 272 0002 08B5     		push	{r3, lr}
+ 273              	.LCFI7:
+ 274              		.cfi_def_cfa_offset 8
+ 275              		.cfi_offset 3, -8
+ 276              		.cfi_offset 14, -4
+ 151:Core/Src/encoder_hal.c ****         return ENCODER_HAL_ERR_NULL_PTR;
+ 152:Core/Src/encoder_hal.c ****     }
+ 153:Core/Src/encoder_hal.c **** 
+ 154:Core/Src/encoder_hal.c ****     if (HAL_TIM_Encoder_Start((TIM_HandleTypeDef *)handle, channel) != HAL_OK) {
+ 277              		.loc 1 154 5 is_stmt 1 view .LVU69
+ 278              		.loc 1 154 9 is_stmt 0 view .LVU70
+ 279 0004 FFF7FEFF 		bl	HAL_TIM_Encoder_Start
+ 280              	.LVL19:
+ 281              		.loc 1 154 8 discriminator 1 view .LVU71
+ 282 0008 18B9     		cbnz	r0, .L25
+ 283              	.L22:
+ 155:Core/Src/encoder_hal.c ****         return ENCODER_HAL_ERR_HARDWARE;
+ 156:Core/Src/encoder_hal.c ****     }
+ 157:Core/Src/encoder_hal.c **** 
+ 158:Core/Src/encoder_hal.c ****     return ENCODER_HAL_OK;
+ 159:Core/Src/encoder_hal.c **** }
+ 284              		.loc 1 159 1 view .LVU72
+ 285 000a 08BD     		pop	{r3, pc}
+ 286              	.LVL20:
+ 287              	.L24:
+ 288              	.LCFI8:
+ 289              		.cfi_def_cfa_offset 0
+ 290              		.cfi_restore 3
+ 291              		.cfi_restore 14
+ 151:Core/Src/encoder_hal.c ****         return ENCODER_HAL_ERR_NULL_PTR;
+ 292              		.loc 1 151 16 view .LVU73
+ 293 000c 4FF0FF30 		mov	r0, #-1
+ 294              	.LVL21:
+ 295              		.loc 1 159 1 view .LVU74
+ 296 0010 7047     		bx	lr
+ 297              	.LVL22:
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccIXpjBW.s 			page 9
+
+
+ 298              	.L25:
+ 299              	.LCFI9:
+ 300              		.cfi_def_cfa_offset 8
+ 301              		.cfi_offset 3, -8
+ 302              		.cfi_offset 14, -4
+ 155:Core/Src/encoder_hal.c ****         return ENCODER_HAL_ERR_HARDWARE;
+ 303              		.loc 1 155 16 view .LVU75
+ 304 0012 6FF00200 		mvn	r0, #2
+ 305 0016 F8E7     		b	.L22
+ 306              		.cfi_endproc
+ 307              	.LFE138:
+ 309              		.text
+ 310              	.Letext0:
+ 311              		.file 2 "D:/vscode-tool-chains/arm-none-eabi-gcc/arm-none-eabi/include/machine/_default_types.h"
+ 312              		.file 3 "D:/vscode-tool-chains/arm-none-eabi-gcc/arm-none-eabi/include/sys/_stdint.h"
+ 313              		.file 4 "Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f407xx.h"
+ 314              		.file 5 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_def.h"
+ 315              		.file 6 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_gpio.h"
+ 316              		.file 7 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_dma.h"
+ 317              		.file 8 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_tim.h"
+ 318              		.file 9 "Core/Inc/encoder_hal.h"
+ 319              		.file 10 "<built-in>"
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccIXpjBW.s 			page 10
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 encoder_hal.c
+C:\Users\xuchen\AppData\Local\Temp\ccIXpjBW.s:21     .text.HAL_Encoder_Init:00000000 $t
+C:\Users\xuchen\AppData\Local\Temp\ccIXpjBW.s:27     .text.HAL_Encoder_Init:00000000 HAL_Encoder_Init
+C:\Users\xuchen\AppData\Local\Temp\ccIXpjBW.s:154    .text.HAL_Encoder_Read:00000000 $t
+C:\Users\xuchen\AppData\Local\Temp\ccIXpjBW.s:160    .text.HAL_Encoder_Read:00000000 HAL_Encoder_Read
+C:\Users\xuchen\AppData\Local\Temp\ccIXpjBW.s:185    .text.HAL_Encoder_SetCounter:00000000 $t
+C:\Users\xuchen\AppData\Local\Temp\ccIXpjBW.s:191    .text.HAL_Encoder_SetCounter:00000000 HAL_Encoder_SetCounter
+C:\Users\xuchen\AppData\Local\Temp\ccIXpjBW.s:212    .text.HAL_Encoder_ReadButton:00000000 $t
+C:\Users\xuchen\AppData\Local\Temp\ccIXpjBW.s:218    .text.HAL_Encoder_ReadButton:00000000 HAL_Encoder_ReadButton
+C:\Users\xuchen\AppData\Local\Temp\ccIXpjBW.s:255    .text.HAL_Encoder_Start:00000000 $t
+C:\Users\xuchen\AppData\Local\Temp\ccIXpjBW.s:261    .text.HAL_Encoder_Start:00000000 HAL_Encoder_Start
+
+UNDEFINED SYMBOLS
+memset
+HAL_TIM_Encoder_Init
+HAL_GPIO_ReadPin
+HAL_TIM_Encoder_Start

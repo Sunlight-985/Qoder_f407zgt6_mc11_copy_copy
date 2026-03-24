@@ -1,0 +1,184 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "STM32: 编译",
+            "type": "shell",
+            //"command": "make",
+            "command": "mingw32-make",
+            "args": [],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "detail": "编译STM32工程，生成.elf/.hex/.bin文件"
+        },
+        {
+            "label": "STM32: 清理",
+            "type": "shell",
+            // "command": "make",
+            "command": "mingw32-make",
+            "args": ["clean"],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "detail": "清理编译输出文件"
+        },
+        {
+            "label": "STM32: 重新编译",
+            "type": "shell",
+            // "command": "make",
+            "command": "mingw32-make",
+            "args": ["clean", "all"],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "detail": "清理并重新编译整个工程"
+        },
+        {
+            "label": "STM32: 编译和烧录 (st-flash)",
+            "type": "shell",
+            //"command": "make",
+            "command": "mingw32-make",
+            "args": [
+                "all"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "detail": "编译工程"
+        },
+        {
+            "label": "STM32: 烧录 (st-flash)",
+            "type": "shell",
+            "command": "st-flash",
+            "args": [
+                "write",
+                "build/Qoder_f407zgt6_mc11.hex",
+                "0x8000000"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "detail": "使用st-flash工具烧录.hex文件到STM32"
+        },
+        {
+            "label": "STM32: 烧录 (st-flash, .bin)",
+            "type": "shell",
+            "command": "st-flash",
+            "args": [
+                "write",
+                "build/Qoder_f407zgt6_mc11.bin",
+                "0x8000000"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "detail": "使用st-flash工具烧录.bin文件到STM32"
+        },
+        {
+            "label": "STM32: 烧录 (OpenOCD)",
+            "type": "shell",
+            "command": "openocd",
+            "args": [
+                "-f",
+                "interface/stlink.cfg",
+                "-f",
+                "target/stm32f4x.cfg",
+                "-c",
+                "program build/Qoder_f407zgt6_mc11.hex verify reset exit"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "detail": "使用OpenOCD工具烧录.hex文件"
+        },
+        {
+            "label": "STM32: 烧录 (OpenOCD, .bin)",
+            "type": "shell",
+            "command": "openocd",
+            "args": [
+                "-f",
+                "interface/stlink.cfg",
+                "-f",
+                "target/stm32f4x.cfg",
+                "-c",
+                "program build/Qoder_f407zgt6_mc11.bin 0x8000000 verify reset exit"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "detail": "使用OpenOCD工具烧录.bin文件"
+        },
+        {
+            "label": "STM32: 烧录 (JLink)",
+            "type": "shell",
+            "command": "JLink.exe",
+            "args": [
+                "-device",
+                "STM32F407ZG",
+                "-if",
+                "SWD",
+                "-speed",
+                "4000",
+                "-autoconnect",
+                "1",
+                "-CommandFile",
+                ".vscode/jlink_flash.jlink"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "detail": "使用JLink工具烧录.bin文件"
+        },
+        {
+            "label": "STM32: 编译并烧录 (JLink)",
+            "type": "shell",
+            // "command": "JLink.exe",
+            "command": "C:/Program Files/SEGGER/JLink_V796e/JLink.exe",
+            "args": [
+                "-device",
+                "STM32F407ZG",
+                "-if",
+                "SWD",
+                "-speed",
+                "4000",
+                "-autoconnect",
+                "1",
+                "-CommandFile",
+                ".vscode/jlink_flash.jlink"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "dependsOn": ["STM32: 编译"],
+            "detail": "编译后使用JLink烧录.bin文件"
+        },
+        {
+            "label": "STM32: 查看编译输出大小",
+            "type": "shell",
+            "command": "arm-none-eabi-size.exe",
+            "args": [
+                "build/Qoder_f407zgt6_mc11.elf"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "detail": "查看编译生成的.elf文件大小"
+        }
+    ]
+}

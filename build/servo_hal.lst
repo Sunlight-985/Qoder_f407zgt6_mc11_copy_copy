@@ -1,0 +1,615 @@
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccqulNYz.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"servo_hal.c"
+  16              		.text
+  17              	.Ltext0:
+  18              		.cfi_sections	.debug_frame
+  19              		.file 1 "Core/Src/servo_hal.c"
+  20              		.section	.text.HAL_PWM_Init,"ax",%progbits
+  21              		.align	1
+  22              		.global	HAL_PWM_Init
+  23              		.syntax unified
+  24              		.thumb
+  25              		.thumb_func
+  27              	HAL_PWM_Init:
+  28              	.LVL0:
+  29              	.LFB134:
+   1:Core/Src/servo_hal.c **** /* USER CODE BEGIN Header */
+   2:Core/Src/servo_hal.c **** /**
+   3:Core/Src/servo_hal.c ****   ******************************************************************************
+   4:Core/Src/servo_hal.c ****   * @file    servo_hal.c
+   5:Core/Src/servo_hal.c ****   * @brief   Hardware Abstraction Layer for PWM Servo Control (STM32 Implementation)
+   6:Core/Src/servo_hal.c ****   * @version 1.0
+   7:Core/Src/servo_hal.c ****   * @date    2026-03-24
+   8:Core/Src/servo_hal.c ****   ******************************************************************************
+   9:Core/Src/servo_hal.c ****   * @attention
+  10:Core/Src/servo_hal.c ****   *
+  11:Core/Src/servo_hal.c ****   * This file provides the STM32 implementation of PWM servo control HAL.
+  12:Core/Src/servo_hal.c ****   *
+  13:Core/Src/servo_hal.c ****   ******************************************************************************
+  14:Core/Src/servo_hal.c ****   */
+  15:Core/Src/servo_hal.c **** /* USER CODE END Header */
+  16:Core/Src/servo_hal.c **** 
+  17:Core/Src/servo_hal.c **** /* Includes ------------------------------------------------------------------*/
+  18:Core/Src/servo_hal.c **** #include "servo_hal.h"
+  19:Core/Src/servo_hal.c **** #include "system_config.h"
+  20:Core/Src/servo_hal.c **** #include <string.h>
+  21:Core/Src/servo_hal.c **** 
+  22:Core/Src/servo_hal.c **** /* USER CODE BEGIN Includes */
+  23:Core/Src/servo_hal.c **** 
+  24:Core/Src/servo_hal.c **** /* USER CODE END Includes */
+  25:Core/Src/servo_hal.c **** 
+  26:Core/Src/servo_hal.c **** /* Private typedef -----------------------------------------------------------*/
+  27:Core/Src/servo_hal.c **** 
+  28:Core/Src/servo_hal.c **** /* USER CODE BEGIN PTD */
+  29:Core/Src/servo_hal.c **** 
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccqulNYz.s 			page 2
+
+
+  30:Core/Src/servo_hal.c **** /* USER CODE END PTD */
+  31:Core/Src/servo_hal.c **** 
+  32:Core/Src/servo_hal.c **** /* Private define ------------------------------------------------------------*/
+  33:Core/Src/servo_hal.c **** 
+  34:Core/Src/servo_hal.c **** /* USER CODE BEGIN PD */
+  35:Core/Src/servo_hal.c **** 
+  36:Core/Src/servo_hal.c **** /* USER CODE END PD */
+  37:Core/Src/servo_hal.c **** 
+  38:Core/Src/servo_hal.c **** /* Private macro -------------------------------------------------------------*/
+  39:Core/Src/servo_hal.c **** 
+  40:Core/Src/servo_hal.c **** /* USER CODE BEGIN PM */
+  41:Core/Src/servo_hal.c **** 
+  42:Core/Src/servo_hal.c **** /* USER CODE END PM */
+  43:Core/Src/servo_hal.c **** 
+  44:Core/Src/servo_hal.c **** /* Private variables ---------------------------------------------------------*/
+  45:Core/Src/servo_hal.c **** 
+  46:Core/Src/servo_hal.c **** /* USER CODE BEGIN PV */
+  47:Core/Src/servo_hal.c **** 
+  48:Core/Src/servo_hal.c **** /* USER CODE END PV */
+  49:Core/Src/servo_hal.c **** 
+  50:Core/Src/servo_hal.c **** /* Private function prototypes -----------------------------------------------*/
+  51:Core/Src/servo_hal.c **** 
+  52:Core/Src/servo_hal.c **** /* USER CODE BEGIN PFP */
+  53:Core/Src/servo_hal.c **** 
+  54:Core/Src/servo_hal.c **** /* USER CODE END PFP */
+  55:Core/Src/servo_hal.c **** 
+  56:Core/Src/servo_hal.c **** /* Private user code ---------------------------------------------------------*/
+  57:Core/Src/servo_hal.c **** 
+  58:Core/Src/servo_hal.c **** /* USER CODE BEGIN 0 */
+  59:Core/Src/servo_hal.c **** 
+  60:Core/Src/servo_hal.c **** /* USER CODE END 0 */
+  61:Core/Src/servo_hal.c **** 
+  62:Core/Src/servo_hal.c **** /* Exported functions --------------------------------------------------------*/
+  63:Core/Src/servo_hal.c **** 
+  64:Core/Src/servo_hal.c **** /**
+  65:Core/Src/servo_hal.c ****  * @brief Initialize PWM for servo control
+  66:Core/Src/servo_hal.c ****  * @param pwm_cfg Pointer to PWM configuration structure
+  67:Core/Src/servo_hal.c ****  * @return SERVO_HAL_OK on success, error code on failure
+  68:Core/Src/servo_hal.c ****  */
+  69:Core/Src/servo_hal.c **** int HAL_PWM_Init(PWM_Config_t *pwm_cfg)
+  70:Core/Src/servo_hal.c **** {
+  30              		.loc 1 70 1 view -0
+  31              		.cfi_startproc
+  32              		@ args = 0, pretend = 0, frame = 32
+  33              		@ frame_needed = 0, uses_anonymous_args = 0
+  71:Core/Src/servo_hal.c ****     if (!pwm_cfg || !pwm_cfg->timer_handle) {
+  34              		.loc 1 71 5 view .LVU1
+  35              		.loc 1 71 8 is_stmt 0 view .LVU2
+  36 0000 18B3     		cbz	r0, .L3
+  70:Core/Src/servo_hal.c ****     if (!pwm_cfg || !pwm_cfg->timer_handle) {
+  37              		.loc 1 70 1 view .LVU3
+  38 0002 30B5     		push	{r4, r5, lr}
+  39              	.LCFI0:
+  40              		.cfi_def_cfa_offset 12
+  41              		.cfi_offset 4, -12
+  42              		.cfi_offset 5, -8
+  43              		.cfi_offset 14, -4
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccqulNYz.s 			page 3
+
+
+  44 0004 89B0     		sub	sp, sp, #36
+  45              	.LCFI1:
+  46              		.cfi_def_cfa_offset 48
+  47 0006 0546     		mov	r5, r0
+  48              		.loc 1 71 29 discriminator 1 view .LVU4
+  49 0008 0468     		ldr	r4, [r0]
+  50              		.loc 1 71 18 discriminator 1 view .LVU5
+  51 000a 0CB3     		cbz	r4, .L4
+  72:Core/Src/servo_hal.c ****         return SERVO_HAL_ERR_NULL_PTR;
+  73:Core/Src/servo_hal.c ****     }
+  74:Core/Src/servo_hal.c **** 
+  75:Core/Src/servo_hal.c ****     TIM_HandleTypeDef *htim = (TIM_HandleTypeDef *)pwm_cfg->timer_handle;
+  52              		.loc 1 75 5 is_stmt 1 view .LVU6
+  53              	.LVL1:
+  76:Core/Src/servo_hal.c **** 
+  77:Core/Src/servo_hal.c ****     /* Configure timer for PWM */
+  78:Core/Src/servo_hal.c ****     htim->Init.Prescaler = pwm_cfg->prescaler;
+  54              		.loc 1 78 5 view .LVU7
+  55              		.loc 1 78 35 is_stmt 0 view .LVU8
+  56 000c 8369     		ldr	r3, [r0, #24]
+  57              		.loc 1 78 26 view .LVU9
+  58 000e 6360     		str	r3, [r4, #4]
+  79:Core/Src/servo_hal.c ****     htim->Init.CounterMode = TIM_COUNTERMODE_UP;
+  59              		.loc 1 79 5 is_stmt 1 view .LVU10
+  60              		.loc 1 79 28 is_stmt 0 view .LVU11
+  61 0010 0023     		movs	r3, #0
+  62 0012 A360     		str	r3, [r4, #8]
+  80:Core/Src/servo_hal.c ****     htim->Init.Period = pwm_cfg->period;
+  63              		.loc 1 80 5 is_stmt 1 view .LVU12
+  64              		.loc 1 80 32 is_stmt 0 view .LVU13
+  65 0014 C269     		ldr	r2, [r0, #28]
+  66              		.loc 1 80 23 view .LVU14
+  67 0016 E260     		str	r2, [r4, #12]
+  81:Core/Src/servo_hal.c ****     htim->Init.ClockDivision = TIM_CLOCKDIVISION_DIV1;
+  68              		.loc 1 81 5 is_stmt 1 view .LVU15
+  69              		.loc 1 81 30 is_stmt 0 view .LVU16
+  70 0018 2361     		str	r3, [r4, #16]
+  82:Core/Src/servo_hal.c ****     htim->Init.AutoReloadPreload = TIM_AUTORELOAD_PRELOAD_DISABLE;
+  71              		.loc 1 82 5 is_stmt 1 view .LVU17
+  72              		.loc 1 82 34 is_stmt 0 view .LVU18
+  73 001a A361     		str	r3, [r4, #24]
+  83:Core/Src/servo_hal.c **** 
+  84:Core/Src/servo_hal.c ****     if (HAL_TIM_PWM_Init(htim) != HAL_OK) {
+  74              		.loc 1 84 5 is_stmt 1 view .LVU19
+  75              		.loc 1 84 9 is_stmt 0 view .LVU20
+  76 001c 2046     		mov	r0, r4
+  77              	.LVL2:
+  78              		.loc 1 84 9 view .LVU21
+  79 001e FFF7FEFF 		bl	HAL_TIM_PWM_Init
+  80              	.LVL3:
+  81              		.loc 1 84 8 discriminator 1 view .LVU22
+  82 0022 C0B9     		cbnz	r0, .L5
+  85:Core/Src/servo_hal.c ****         return SERVO_HAL_ERR_HARDWARE;
+  86:Core/Src/servo_hal.c ****     }
+  87:Core/Src/servo_hal.c **** 
+  88:Core/Src/servo_hal.c ****     /* Configure PWM channel */
+  89:Core/Src/servo_hal.c ****     TIM_OC_InitTypeDef sConfigOC = {0};
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccqulNYz.s 			page 4
+
+
+  83              		.loc 1 89 5 is_stmt 1 view .LVU23
+  84              		.loc 1 89 24 is_stmt 0 view .LVU24
+  85 0024 01A9     		add	r1, sp, #4
+  86 0026 0190     		str	r0, [sp, #4]
+  87 0028 4860     		str	r0, [r1, #4]
+  88 002a 8860     		str	r0, [r1, #8]
+  89 002c C860     		str	r0, [r1, #12]
+  90 002e 0861     		str	r0, [r1, #16]
+  91 0030 4861     		str	r0, [r1, #20]
+  92 0032 8861     		str	r0, [r1, #24]
+  90:Core/Src/servo_hal.c ****     sConfigOC.OCMode = TIM_OCMODE_PWM1;
+  93              		.loc 1 90 5 is_stmt 1 view .LVU25
+  94              		.loc 1 90 22 is_stmt 0 view .LVU26
+  95 0034 6023     		movs	r3, #96
+  96 0036 0193     		str	r3, [sp, #4]
+  91:Core/Src/servo_hal.c ****     sConfigOC.Pulse = pwm_cfg->initial_ccr;
+  97              		.loc 1 91 5 is_stmt 1 view .LVU27
+  98              		.loc 1 91 30 is_stmt 0 view .LVU28
+  99 0038 AB8A     		ldrh	r3, [r5, #20]
+ 100              		.loc 1 91 21 view .LVU29
+ 101 003a 0293     		str	r3, [sp, #8]
+  92:Core/Src/servo_hal.c ****     sConfigOC.OCPolarity = TIM_OCPOLARITY_HIGH;
+ 102              		.loc 1 92 5 is_stmt 1 view .LVU30
+  93:Core/Src/servo_hal.c ****     sConfigOC.OCFastMode = TIM_OCFAST_DISABLE;
+ 103              		.loc 1 93 5 view .LVU31
+  94:Core/Src/servo_hal.c **** 
+  95:Core/Src/servo_hal.c ****     if (HAL_TIM_PWM_ConfigChannel(htim, &sConfigOC, pwm_cfg->channel) != HAL_OK) {
+ 104              		.loc 1 95 5 view .LVU32
+ 105              		.loc 1 95 9 is_stmt 0 view .LVU33
+ 106 003c 6A68     		ldr	r2, [r5, #4]
+ 107 003e 2046     		mov	r0, r4
+ 108 0040 FFF7FEFF 		bl	HAL_TIM_PWM_ConfigChannel
+ 109              	.LVL4:
+ 110              		.loc 1 95 8 discriminator 1 view .LVU34
+ 111 0044 50B9     		cbnz	r0, .L6
+ 112              	.LVL5:
+ 113              	.L1:
+  96:Core/Src/servo_hal.c ****         return SERVO_HAL_ERR_HARDWARE;
+  97:Core/Src/servo_hal.c ****     }
+  98:Core/Src/servo_hal.c **** 
+  99:Core/Src/servo_hal.c ****     return SERVO_HAL_OK;
+ 100:Core/Src/servo_hal.c **** }
+ 114              		.loc 1 100 1 view .LVU35
+ 115 0046 09B0     		add	sp, sp, #36
+ 116              	.LCFI2:
+ 117              		.cfi_def_cfa_offset 12
+ 118              		@ sp needed
+ 119 0048 30BD     		pop	{r4, r5, pc}
+ 120              	.LVL6:
+ 121              	.L3:
+ 122              	.LCFI3:
+ 123              		.cfi_def_cfa_offset 0
+ 124              		.cfi_restore 4
+ 125              		.cfi_restore 5
+ 126              		.cfi_restore 14
+  72:Core/Src/servo_hal.c ****     }
+ 127              		.loc 1 72 16 view .LVU36
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccqulNYz.s 			page 5
+
+
+ 128 004a 4FF0FF30 		mov	r0, #-1
+ 129              	.LVL7:
+ 130              		.loc 1 100 1 view .LVU37
+ 131 004e 7047     		bx	lr
+ 132              	.LVL8:
+ 133              	.L4:
+ 134              	.LCFI4:
+ 135              		.cfi_def_cfa_offset 48
+ 136              		.cfi_offset 4, -12
+ 137              		.cfi_offset 5, -8
+ 138              		.cfi_offset 14, -4
+  72:Core/Src/servo_hal.c ****     }
+ 139              		.loc 1 72 16 view .LVU38
+ 140 0050 4FF0FF30 		mov	r0, #-1
+ 141              	.LVL9:
+  72:Core/Src/servo_hal.c ****     }
+ 142              		.loc 1 72 16 view .LVU39
+ 143 0054 F7E7     		b	.L1
+ 144              	.LVL10:
+ 145              	.L5:
+  85:Core/Src/servo_hal.c ****     }
+ 146              		.loc 1 85 16 view .LVU40
+ 147 0056 6FF00200 		mvn	r0, #2
+ 148 005a F4E7     		b	.L1
+ 149              	.L6:
+  96:Core/Src/servo_hal.c ****         return SERVO_HAL_ERR_HARDWARE;
+ 150              		.loc 1 96 16 view .LVU41
+ 151 005c 6FF00200 		mvn	r0, #2
+ 152 0060 F1E7     		b	.L1
+ 153              		.cfi_endproc
+ 154              	.LFE134:
+ 156              		.section	.text.HAL_PWM_SetCCR,"ax",%progbits
+ 157              		.align	1
+ 158              		.global	HAL_PWM_SetCCR
+ 159              		.syntax unified
+ 160              		.thumb
+ 161              		.thumb_func
+ 163              	HAL_PWM_SetCCR:
+ 164              	.LVL11:
+ 165              	.LFB135:
+ 101:Core/Src/servo_hal.c **** 
+ 102:Core/Src/servo_hal.c **** /**
+ 103:Core/Src/servo_hal.c ****  * @brief Set PWM Compare/Capture Register value
+ 104:Core/Src/servo_hal.c ****  * @param htim Timer handle pointer
+ 105:Core/Src/servo_hal.c ****  * @param channel PWM channel number
+ 106:Core/Src/servo_hal.c ****  * @param ccr Compare value to set
+ 107:Core/Src/servo_hal.c ****  */
+ 108:Core/Src/servo_hal.c **** void HAL_PWM_SetCCR(void *htim, uint32_t channel, uint16_t ccr)
+ 109:Core/Src/servo_hal.c **** {
+ 166              		.loc 1 109 1 is_stmt 1 view -0
+ 167              		.cfi_startproc
+ 168              		@ args = 0, pretend = 0, frame = 0
+ 169              		@ frame_needed = 0, uses_anonymous_args = 0
+ 170              		@ link register save eliminated.
+ 110:Core/Src/servo_hal.c ****     if (!htim) {
+ 171              		.loc 1 110 5 view .LVU43
+ 172              		.loc 1 110 8 is_stmt 0 view .LVU44
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccqulNYz.s 			page 6
+
+
+ 173 0000 48B1     		cbz	r0, .L11
+ 111:Core/Src/servo_hal.c ****         return;
+ 112:Core/Src/servo_hal.c ****     }
+ 113:Core/Src/servo_hal.c ****     __HAL_TIM_SET_COMPARE((TIM_HandleTypeDef *)htim, channel, ccr);
+ 174              		.loc 1 113 5 is_stmt 1 view .LVU45
+ 175 0002 11B9     		cbnz	r1, .L13
+ 176              		.loc 1 113 5 is_stmt 0 discriminator 1 view .LVU46
+ 177 0004 0368     		ldr	r3, [r0]
+ 178 0006 5A63     		str	r2, [r3, #52]
+ 179 0008 7047     		bx	lr
+ 180              	.L13:
+ 181              		.loc 1 113 5 discriminator 2 view .LVU47
+ 182 000a 0429     		cmp	r1, #4
+ 183 000c 04D0     		beq	.L16
+ 184              		.loc 1 113 5 discriminator 4 view .LVU48
+ 185 000e 0829     		cmp	r1, #8
+ 186 0010 05D0     		beq	.L17
+ 187              		.loc 1 113 5 discriminator 6 view .LVU49
+ 188 0012 0368     		ldr	r3, [r0]
+ 189 0014 1A64     		str	r2, [r3, #64]
+ 190              	.L11:
+ 114:Core/Src/servo_hal.c **** }
+ 191              		.loc 1 114 1 view .LVU50
+ 192 0016 7047     		bx	lr
+ 193              	.L16:
+ 113:Core/Src/servo_hal.c **** }
+ 194              		.loc 1 113 5 discriminator 3 view .LVU51
+ 195 0018 0368     		ldr	r3, [r0]
+ 196 001a 9A63     		str	r2, [r3, #56]
+ 197 001c 7047     		bx	lr
+ 198              	.L17:
+ 113:Core/Src/servo_hal.c **** }
+ 199              		.loc 1 113 5 discriminator 5 view .LVU52
+ 200 001e 0368     		ldr	r3, [r0]
+ 201 0020 DA63     		str	r2, [r3, #60]
+ 202 0022 7047     		bx	lr
+ 203              		.cfi_endproc
+ 204              	.LFE135:
+ 206              		.section	.text.HAL_PWM_Start,"ax",%progbits
+ 207              		.align	1
+ 208              		.global	HAL_PWM_Start
+ 209              		.syntax unified
+ 210              		.thumb
+ 211              		.thumb_func
+ 213              	HAL_PWM_Start:
+ 214              	.LVL12:
+ 215              	.LFB136:
+ 115:Core/Src/servo_hal.c **** 
+ 116:Core/Src/servo_hal.c **** /**
+ 117:Core/Src/servo_hal.c ****  * @brief Start PWM output on specified channel
+ 118:Core/Src/servo_hal.c ****  * @param htim Timer handle pointer
+ 119:Core/Src/servo_hal.c ****  * @param channel PWM channel number
+ 120:Core/Src/servo_hal.c ****  * @return SERVO_HAL_OK on success, error code on failure
+ 121:Core/Src/servo_hal.c ****  */
+ 122:Core/Src/servo_hal.c **** int HAL_PWM_Start(void *htim, uint32_t channel)
+ 123:Core/Src/servo_hal.c **** {
+ 216              		.loc 1 123 1 is_stmt 1 view -0
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccqulNYz.s 			page 7
+
+
+ 217              		.cfi_startproc
+ 218              		@ args = 0, pretend = 0, frame = 0
+ 219              		@ frame_needed = 0, uses_anonymous_args = 0
+ 124:Core/Src/servo_hal.c ****     if (!htim) {
+ 220              		.loc 1 124 5 view .LVU54
+ 221              		.loc 1 124 8 is_stmt 0 view .LVU55
+ 222 0000 20B1     		cbz	r0, .L20
+ 123:Core/Src/servo_hal.c ****     if (!htim) {
+ 223              		.loc 1 123 1 view .LVU56
+ 224 0002 08B5     		push	{r3, lr}
+ 225              	.LCFI5:
+ 226              		.cfi_def_cfa_offset 8
+ 227              		.cfi_offset 3, -8
+ 228              		.cfi_offset 14, -4
+ 125:Core/Src/servo_hal.c ****         return SERVO_HAL_ERR_NULL_PTR;
+ 126:Core/Src/servo_hal.c ****     }
+ 127:Core/Src/servo_hal.c **** 
+ 128:Core/Src/servo_hal.c ****     if (HAL_TIM_PWM_Start((TIM_HandleTypeDef *)htim, channel) != HAL_OK) {
+ 229              		.loc 1 128 5 is_stmt 1 view .LVU57
+ 230              		.loc 1 128 9 is_stmt 0 view .LVU58
+ 231 0004 FFF7FEFF 		bl	HAL_TIM_PWM_Start
+ 232              	.LVL13:
+ 233              		.loc 1 128 8 discriminator 1 view .LVU59
+ 234 0008 18B9     		cbnz	r0, .L21
+ 235              	.L18:
+ 129:Core/Src/servo_hal.c ****         return SERVO_HAL_ERR_HARDWARE;
+ 130:Core/Src/servo_hal.c ****     }
+ 131:Core/Src/servo_hal.c **** 
+ 132:Core/Src/servo_hal.c ****     return SERVO_HAL_OK;
+ 133:Core/Src/servo_hal.c **** }
+ 236              		.loc 1 133 1 view .LVU60
+ 237 000a 08BD     		pop	{r3, pc}
+ 238              	.LVL14:
+ 239              	.L20:
+ 240              	.LCFI6:
+ 241              		.cfi_def_cfa_offset 0
+ 242              		.cfi_restore 3
+ 243              		.cfi_restore 14
+ 125:Core/Src/servo_hal.c ****         return SERVO_HAL_ERR_NULL_PTR;
+ 244              		.loc 1 125 16 view .LVU61
+ 245 000c 4FF0FF30 		mov	r0, #-1
+ 246              	.LVL15:
+ 247              		.loc 1 133 1 view .LVU62
+ 248 0010 7047     		bx	lr
+ 249              	.LVL16:
+ 250              	.L21:
+ 251              	.LCFI7:
+ 252              		.cfi_def_cfa_offset 8
+ 253              		.cfi_offset 3, -8
+ 254              		.cfi_offset 14, -4
+ 129:Core/Src/servo_hal.c ****         return SERVO_HAL_ERR_HARDWARE;
+ 255              		.loc 1 129 16 view .LVU63
+ 256 0012 6FF00200 		mvn	r0, #2
+ 257 0016 F8E7     		b	.L18
+ 258              		.cfi_endproc
+ 259              	.LFE136:
+ 261              		.section	.text.HAL_PWM_GetCCR,"ax",%progbits
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccqulNYz.s 			page 8
+
+
+ 262              		.align	1
+ 263              		.global	HAL_PWM_GetCCR
+ 264              		.syntax unified
+ 265              		.thumb
+ 266              		.thumb_func
+ 268              	HAL_PWM_GetCCR:
+ 269              	.LVL17:
+ 270              	.LFB137:
+ 134:Core/Src/servo_hal.c **** 
+ 135:Core/Src/servo_hal.c **** /**
+ 136:Core/Src/servo_hal.c ****  * @brief Get current PWM CCR value
+ 137:Core/Src/servo_hal.c ****  * @param htim Timer handle pointer
+ 138:Core/Src/servo_hal.c ****  * @param channel PWM channel number
+ 139:Core/Src/servo_hal.c ****  * @return Current CCR value
+ 140:Core/Src/servo_hal.c ****  */
+ 141:Core/Src/servo_hal.c **** uint16_t HAL_PWM_GetCCR(void *htim, uint32_t channel)
+ 142:Core/Src/servo_hal.c **** {
+ 271              		.loc 1 142 1 is_stmt 1 view -0
+ 272              		.cfi_startproc
+ 273              		@ args = 0, pretend = 0, frame = 0
+ 274              		@ frame_needed = 0, uses_anonymous_args = 0
+ 275              		@ link register save eliminated.
+ 143:Core/Src/servo_hal.c ****     if (!htim) {
+ 276              		.loc 1 143 5 view .LVU65
+ 277              		.loc 1 143 8 is_stmt 0 view .LVU66
+ 278 0000 58B1     		cbz	r0, .L27
+ 144:Core/Src/servo_hal.c ****         return 0;
+ 145:Core/Src/servo_hal.c ****     }
+ 146:Core/Src/servo_hal.c ****     return __HAL_TIM_GET_COMPARE((TIM_HandleTypeDef *)htim, channel);
+ 279              		.loc 1 146 5 is_stmt 1 view .LVU67
+ 280              		.loc 1 146 12 is_stmt 0 view .LVU68
+ 281 0002 19B9     		cbnz	r1, .L28
+ 282              		.loc 1 146 12 discriminator 1 view .LVU69
+ 283 0004 0368     		ldr	r3, [r0]
+ 284 0006 586B     		ldr	r0, [r3, #52]
+ 285              	.LVL18:
+ 286              		.loc 1 146 12 discriminator 1 view .LVU70
+ 287 0008 80B2     		uxth	r0, r0
+ 288 000a 7047     		bx	lr
+ 289              	.LVL19:
+ 290              	.L28:
+ 291              		.loc 1 146 12 discriminator 2 view .LVU71
+ 292 000c 0429     		cmp	r1, #4
+ 293 000e 05D0     		beq	.L32
+ 294              		.loc 1 146 12 discriminator 4 view .LVU72
+ 295 0010 0829     		cmp	r1, #8
+ 296 0012 07D0     		beq	.L33
+ 297              		.loc 1 146 12 discriminator 6 view .LVU73
+ 298 0014 0368     		ldr	r3, [r0]
+ 299 0016 186C     		ldr	r0, [r3, #64]
+ 300              	.LVL20:
+ 301              		.loc 1 146 12 discriminator 6 view .LVU74
+ 302 0018 80B2     		uxth	r0, r0
+ 303              	.L27:
+ 147:Core/Src/servo_hal.c **** }
+ 304              		.loc 1 147 1 view .LVU75
+ 305 001a 7047     		bx	lr
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccqulNYz.s 			page 9
+
+
+ 306              	.LVL21:
+ 307              	.L32:
+ 146:Core/Src/servo_hal.c **** }
+ 308              		.loc 1 146 12 discriminator 3 view .LVU76
+ 309 001c 0368     		ldr	r3, [r0]
+ 310 001e 986B     		ldr	r0, [r3, #56]
+ 311              	.LVL22:
+ 146:Core/Src/servo_hal.c **** }
+ 312              		.loc 1 146 12 discriminator 3 view .LVU77
+ 313 0020 80B2     		uxth	r0, r0
+ 314 0022 7047     		bx	lr
+ 315              	.LVL23:
+ 316              	.L33:
+ 146:Core/Src/servo_hal.c **** }
+ 317              		.loc 1 146 12 discriminator 5 view .LVU78
+ 318 0024 0368     		ldr	r3, [r0]
+ 319 0026 D86B     		ldr	r0, [r3, #60]
+ 320              	.LVL24:
+ 146:Core/Src/servo_hal.c **** }
+ 321              		.loc 1 146 12 discriminator 5 view .LVU79
+ 322 0028 80B2     		uxth	r0, r0
+ 323 002a 7047     		bx	lr
+ 324              		.cfi_endproc
+ 325              	.LFE137:
+ 327              		.section	.text.HAL_PWM_Stop,"ax",%progbits
+ 328              		.align	1
+ 329              		.global	HAL_PWM_Stop
+ 330              		.syntax unified
+ 331              		.thumb
+ 332              		.thumb_func
+ 334              	HAL_PWM_Stop:
+ 335              	.LVL25:
+ 336              	.LFB138:
+ 148:Core/Src/servo_hal.c **** 
+ 149:Core/Src/servo_hal.c **** /**
+ 150:Core/Src/servo_hal.c ****  * @brief Stop PWM output on specified channel
+ 151:Core/Src/servo_hal.c ****  * @param htim Timer handle pointer
+ 152:Core/Src/servo_hal.c ****  * @param channel PWM channel number
+ 153:Core/Src/servo_hal.c ****  * @return SERVO_HAL_OK on success, error code on failure
+ 154:Core/Src/servo_hal.c ****  */
+ 155:Core/Src/servo_hal.c **** int HAL_PWM_Stop(void *htim, uint32_t channel)
+ 156:Core/Src/servo_hal.c **** {
+ 337              		.loc 1 156 1 is_stmt 1 view -0
+ 338              		.cfi_startproc
+ 339              		@ args = 0, pretend = 0, frame = 0
+ 340              		@ frame_needed = 0, uses_anonymous_args = 0
+ 157:Core/Src/servo_hal.c ****     if (!htim) {
+ 341              		.loc 1 157 5 view .LVU81
+ 342              		.loc 1 157 8 is_stmt 0 view .LVU82
+ 343 0000 20B1     		cbz	r0, .L36
+ 156:Core/Src/servo_hal.c ****     if (!htim) {
+ 344              		.loc 1 156 1 view .LVU83
+ 345 0002 08B5     		push	{r3, lr}
+ 346              	.LCFI8:
+ 347              		.cfi_def_cfa_offset 8
+ 348              		.cfi_offset 3, -8
+ 349              		.cfi_offset 14, -4
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccqulNYz.s 			page 10
+
+
+ 158:Core/Src/servo_hal.c ****         return SERVO_HAL_ERR_NULL_PTR;
+ 159:Core/Src/servo_hal.c ****     }
+ 160:Core/Src/servo_hal.c **** 
+ 161:Core/Src/servo_hal.c ****     if (HAL_TIM_PWM_Stop((TIM_HandleTypeDef *)htim, channel) != HAL_OK) {
+ 350              		.loc 1 161 5 is_stmt 1 view .LVU84
+ 351              		.loc 1 161 9 is_stmt 0 view .LVU85
+ 352 0004 FFF7FEFF 		bl	HAL_TIM_PWM_Stop
+ 353              	.LVL26:
+ 354              		.loc 1 161 8 discriminator 1 view .LVU86
+ 355 0008 18B9     		cbnz	r0, .L37
+ 356              	.L34:
+ 162:Core/Src/servo_hal.c ****         return SERVO_HAL_ERR_HARDWARE;
+ 163:Core/Src/servo_hal.c ****     }
+ 164:Core/Src/servo_hal.c **** 
+ 165:Core/Src/servo_hal.c ****     return SERVO_HAL_OK;
+ 166:Core/Src/servo_hal.c **** }
+ 357              		.loc 1 166 1 view .LVU87
+ 358 000a 08BD     		pop	{r3, pc}
+ 359              	.LVL27:
+ 360              	.L36:
+ 361              	.LCFI9:
+ 362              		.cfi_def_cfa_offset 0
+ 363              		.cfi_restore 3
+ 364              		.cfi_restore 14
+ 158:Core/Src/servo_hal.c ****         return SERVO_HAL_ERR_NULL_PTR;
+ 365              		.loc 1 158 16 view .LVU88
+ 366 000c 4FF0FF30 		mov	r0, #-1
+ 367              	.LVL28:
+ 368              		.loc 1 166 1 view .LVU89
+ 369 0010 7047     		bx	lr
+ 370              	.LVL29:
+ 371              	.L37:
+ 372              	.LCFI10:
+ 373              		.cfi_def_cfa_offset 8
+ 374              		.cfi_offset 3, -8
+ 375              		.cfi_offset 14, -4
+ 162:Core/Src/servo_hal.c ****         return SERVO_HAL_ERR_HARDWARE;
+ 376              		.loc 1 162 16 view .LVU90
+ 377 0012 6FF00200 		mvn	r0, #2
+ 378 0016 F8E7     		b	.L34
+ 379              		.cfi_endproc
+ 380              	.LFE138:
+ 382              		.text
+ 383              	.Letext0:
+ 384              		.file 2 "D:/vscode-tool-chains/arm-none-eabi-gcc/arm-none-eabi/include/machine/_default_types.h"
+ 385              		.file 3 "D:/vscode-tool-chains/arm-none-eabi-gcc/arm-none-eabi/include/sys/_stdint.h"
+ 386              		.file 4 "Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f407xx.h"
+ 387              		.file 5 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_def.h"
+ 388              		.file 6 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_dma.h"
+ 389              		.file 7 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_tim.h"
+ 390              		.file 8 "Core/Inc/servo_hal.h"
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\ccqulNYz.s 			page 11
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 servo_hal.c
+C:\Users\xuchen\AppData\Local\Temp\ccqulNYz.s:21     .text.HAL_PWM_Init:00000000 $t
+C:\Users\xuchen\AppData\Local\Temp\ccqulNYz.s:27     .text.HAL_PWM_Init:00000000 HAL_PWM_Init
+C:\Users\xuchen\AppData\Local\Temp\ccqulNYz.s:157    .text.HAL_PWM_SetCCR:00000000 $t
+C:\Users\xuchen\AppData\Local\Temp\ccqulNYz.s:163    .text.HAL_PWM_SetCCR:00000000 HAL_PWM_SetCCR
+C:\Users\xuchen\AppData\Local\Temp\ccqulNYz.s:207    .text.HAL_PWM_Start:00000000 $t
+C:\Users\xuchen\AppData\Local\Temp\ccqulNYz.s:213    .text.HAL_PWM_Start:00000000 HAL_PWM_Start
+C:\Users\xuchen\AppData\Local\Temp\ccqulNYz.s:262    .text.HAL_PWM_GetCCR:00000000 $t
+C:\Users\xuchen\AppData\Local\Temp\ccqulNYz.s:268    .text.HAL_PWM_GetCCR:00000000 HAL_PWM_GetCCR
+C:\Users\xuchen\AppData\Local\Temp\ccqulNYz.s:328    .text.HAL_PWM_Stop:00000000 $t
+C:\Users\xuchen\AppData\Local\Temp\ccqulNYz.s:334    .text.HAL_PWM_Stop:00000000 HAL_PWM_Stop
+
+UNDEFINED SYMBOLS
+HAL_TIM_PWM_Init
+HAL_TIM_PWM_ConfigChannel
+HAL_TIM_PWM_Start
+HAL_TIM_PWM_Stop

@@ -1,0 +1,173 @@
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\cc9Nv0NF.s 			page 1
+
+
+   1              		.cpu cortex-m4
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 1
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"system_config.c"
+  16              		.text
+  17              	.Ltext0:
+  18              		.cfi_sections	.debug_frame
+  19              		.file 1 "Core/Src/system_config.c"
+  20              		.section	.text.System_GetTick,"ax",%progbits
+  21              		.align	1
+  22              		.global	System_GetTick
+  23              		.syntax unified
+  24              		.thumb
+  25              		.thumb_func
+  27              	System_GetTick:
+  28              	.LFB134:
+   1:Core/Src/system_config.c **** /* USER CODE BEGIN Header */
+   2:Core/Src/system_config.c **** /**
+   3:Core/Src/system_config.c ****   ******************************************************************************
+   4:Core/Src/system_config.c ****   * @file    system_config.c
+   5:Core/Src/system_config.c ****   * @brief   System Configuration Implementation
+   6:Core/Src/system_config.c ****   * @version 1.0
+   7:Core/Src/system_config.c ****   * @date    2026-03-24
+   8:Core/Src/system_config.c ****   ******************************************************************************
+   9:Core/Src/system_config.c ****   * @attention
+  10:Core/Src/system_config.c ****   *
+  11:Core/Src/system_config.c ****   * This file provides system-wide configuration functions.
+  12:Core/Src/system_config.c ****   *
+  13:Core/Src/system_config.c ****   ******************************************************************************
+  14:Core/Src/system_config.c ****   */
+  15:Core/Src/system_config.c **** /* USER CODE END Header */
+  16:Core/Src/system_config.c **** 
+  17:Core/Src/system_config.c **** /* Includes ------------------------------------------------------------------*/
+  18:Core/Src/system_config.c **** #include "system_config.h"
+  19:Core/Src/system_config.c **** 
+  20:Core/Src/system_config.c **** /* USER CODE BEGIN Includes */
+  21:Core/Src/system_config.c **** 
+  22:Core/Src/system_config.c **** /* USER CODE END Includes */
+  23:Core/Src/system_config.c **** 
+  24:Core/Src/system_config.c **** /* Private typedef -----------------------------------------------------------*/
+  25:Core/Src/system_config.c **** 
+  26:Core/Src/system_config.c **** /* USER CODE BEGIN PTD */
+  27:Core/Src/system_config.c **** 
+  28:Core/Src/system_config.c **** /* USER CODE END PTD */
+  29:Core/Src/system_config.c **** 
+  30:Core/Src/system_config.c **** /* Private define ------------------------------------------------------------*/
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\cc9Nv0NF.s 			page 2
+
+
+  31:Core/Src/system_config.c **** 
+  32:Core/Src/system_config.c **** /* USER CODE BEGIN PD */
+  33:Core/Src/system_config.c **** 
+  34:Core/Src/system_config.c **** /* USER CODE END PD */
+  35:Core/Src/system_config.c **** 
+  36:Core/Src/system_config.c **** /* Private macro -------------------------------------------------------------*/
+  37:Core/Src/system_config.c **** 
+  38:Core/Src/system_config.c **** /* USER CODE BEGIN PM */
+  39:Core/Src/system_config.c **** 
+  40:Core/Src/system_config.c **** /* USER CODE END PM */
+  41:Core/Src/system_config.c **** 
+  42:Core/Src/system_config.c **** /* Private variables ---------------------------------------------------------*/
+  43:Core/Src/system_config.c **** 
+  44:Core/Src/system_config.c **** /* USER CODE BEGIN PV */
+  45:Core/Src/system_config.c **** 
+  46:Core/Src/system_config.c **** /* USER CODE END PV */
+  47:Core/Src/system_config.c **** 
+  48:Core/Src/system_config.c **** /* Private function prototypes -----------------------------------------------*/
+  49:Core/Src/system_config.c **** 
+  50:Core/Src/system_config.c **** /* USER CODE BEGIN PFP */
+  51:Core/Src/system_config.c **** 
+  52:Core/Src/system_config.c **** /* USER CODE END PFP */
+  53:Core/Src/system_config.c **** 
+  54:Core/Src/system_config.c **** /* Private user code ---------------------------------------------------------*/
+  55:Core/Src/system_config.c **** 
+  56:Core/Src/system_config.c **** /* USER CODE BEGIN 0 */
+  57:Core/Src/system_config.c **** 
+  58:Core/Src/system_config.c **** /* USER CODE END 0 */
+  59:Core/Src/system_config.c **** 
+  60:Core/Src/system_config.c **** /* Exported functions --------------------------------------------------------*/
+  61:Core/Src/system_config.c **** 
+  62:Core/Src/system_config.c **** /**
+  63:Core/Src/system_config.c ****  * @brief Get system tick count
+  64:Core/Src/system_config.c ****  */
+  65:Core/Src/system_config.c **** uint32_t System_GetTick(void)
+  66:Core/Src/system_config.c **** {
+  29              		.loc 1 66 1 view -0
+  30              		.cfi_startproc
+  31              		@ args = 0, pretend = 0, frame = 0
+  32              		@ frame_needed = 0, uses_anonymous_args = 0
+  33 0000 08B5     		push	{r3, lr}
+  34              	.LCFI0:
+  35              		.cfi_def_cfa_offset 8
+  36              		.cfi_offset 3, -8
+  37              		.cfi_offset 14, -4
+  67:Core/Src/system_config.c ****     return HAL_GetTick();
+  38              		.loc 1 67 5 view .LVU1
+  39              		.loc 1 67 12 is_stmt 0 view .LVU2
+  40 0002 FFF7FEFF 		bl	HAL_GetTick
+  41              	.LVL0:
+  68:Core/Src/system_config.c **** }
+  42              		.loc 1 68 1 view .LVU3
+  43 0006 08BD     		pop	{r3, pc}
+  44              		.cfi_endproc
+  45              	.LFE134:
+  47              		.section	.text.System_Delay,"ax",%progbits
+  48              		.align	1
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\cc9Nv0NF.s 			page 3
+
+
+  49              		.global	System_Delay
+  50              		.syntax unified
+  51              		.thumb
+  52              		.thumb_func
+  54              	System_Delay:
+  55              	.LVL1:
+  56              	.LFB135:
+  69:Core/Src/system_config.c **** 
+  70:Core/Src/system_config.c **** /**
+  71:Core/Src/system_config.c ****  * @brief System delay
+  72:Core/Src/system_config.c ****  */
+  73:Core/Src/system_config.c **** void System_Delay(uint32_t ms)
+  74:Core/Src/system_config.c **** {
+  57              		.loc 1 74 1 is_stmt 1 view -0
+  58              		.cfi_startproc
+  59              		@ args = 0, pretend = 0, frame = 0
+  60              		@ frame_needed = 0, uses_anonymous_args = 0
+  61              		.loc 1 74 1 is_stmt 0 view .LVU5
+  62 0000 08B5     		push	{r3, lr}
+  63              	.LCFI1:
+  64              		.cfi_def_cfa_offset 8
+  65              		.cfi_offset 3, -8
+  66              		.cfi_offset 14, -4
+  75:Core/Src/system_config.c ****     HAL_Delay(ms);
+  67              		.loc 1 75 5 is_stmt 1 view .LVU6
+  68 0002 FFF7FEFF 		bl	HAL_Delay
+  69              	.LVL2:
+  76:Core/Src/system_config.c **** }
+  70              		.loc 1 76 1 is_stmt 0 view .LVU7
+  71 0006 08BD     		pop	{r3, pc}
+  72              		.cfi_endproc
+  73              	.LFE135:
+  75              		.text
+  76              	.Letext0:
+  77              		.file 2 "D:/vscode-tool-chains/arm-none-eabi-gcc/arm-none-eabi/include/machine/_default_types.h"
+  78              		.file 3 "D:/vscode-tool-chains/arm-none-eabi-gcc/arm-none-eabi/include/sys/_stdint.h"
+  79              		.file 4 "Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h"
+ARM GAS  C:\Users\xuchen\AppData\Local\Temp\cc9Nv0NF.s 			page 4
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 system_config.c
+C:\Users\xuchen\AppData\Local\Temp\cc9Nv0NF.s:21     .text.System_GetTick:00000000 $t
+C:\Users\xuchen\AppData\Local\Temp\cc9Nv0NF.s:27     .text.System_GetTick:00000000 System_GetTick
+C:\Users\xuchen\AppData\Local\Temp\cc9Nv0NF.s:48     .text.System_Delay:00000000 $t
+C:\Users\xuchen\AppData\Local\Temp\cc9Nv0NF.s:54     .text.System_Delay:00000000 System_Delay
+
+UNDEFINED SYMBOLS
+HAL_GetTick
+HAL_Delay

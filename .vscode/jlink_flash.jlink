@@ -1,0 +1,5 @@
+connect
+loadbin build/Qoder_f407zgt6_mc11.bin 0x8000000
+r
+g
+exit
